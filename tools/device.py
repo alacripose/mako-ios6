@@ -127,7 +127,10 @@ def fastboot_state() -> dict:
 
 
 def fastboot_vars() -> dict:
-    """`fastboot getvar all`, parsed. The bootloader answers, this tool does not guess."""
+    """`fastboot getvar all`, parsed.
+
+    Every value here came from the bootloader in this call; a missing key stays missing.
+    """
     done = _run(FASTBOOT, ["getvar", "all"], timeout=30.0)
     values = {}
     for line in (done.stdout + done.stderr).splitlines():

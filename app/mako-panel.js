@@ -1,5 +1,4 @@
 // The workbench window's panel: stages, refusals and the device line.
-//
 // The panel reads one receipt from its own origin. It never runs adb: the workbench tool owns the
 // refusal codes, and a page that measures the device would be a second authority beside it.
 const STATUS = "/api/mako/status.json";
