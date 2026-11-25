@@ -1,0 +1,60 @@
+{
+  "schema": "mako.port-status/1",
+  "at": "2026-11-25T23:20:59+00:00",
+  "device": "mako",
+  "stages": [
+    {
+      "stage": "device",
+      "title": "the phone answers adb as mako",
+      "state": "passed",
+      "evidence": [
+        "artifacts/receipts/device-status.json"
+      ],
+      "detail": "01acf2a84f107762 \u00b7 Android 9 \u00b7 msm8960"
+    },
+    {
+      "stage": "bootloader",
+      "title": "the bootloader is unlocked and reachable",
+      "state": "passed",
+      "evidence": [
+        "artifacts/receipts/fastboot-status.json"
+      ],
+      "detail": "mako \u00b7 mako 8GB \u00b7 bootloader MAKOZ30f \u00b7 unlocked"
+    },
+    {
+      "stage": "shim",
+      "title": "an ARMv7 loader starts XNU on mako",
+      "state": "refused",
+      "code": "shim-source-absent",
+      "detail": "no loader source: an ARMv7 image that builds an Apple device tree for mako and jumps into XNU",
+      "evidence": []
+    },
+    {
+      "stage": "kernel",
+      "title": "XNU 2107 (iOS 6) builds for mako",
+      "state": "blocked",
+      "code": "kernel-not-built",
+      "detail": "xnu: ARMv7 sources with 13 board files (pe_apq8060.c, pe_bcm2835.c, pe_bcm2836.c, pe_imx53.c\u2026); no mako kernelcache is built",
+      "evidence": [
+        "sources\\xnu-hd2\\xnu"
+      ]
+    },
+    {
+      "stage": "userspace",
+      "title": "an iOS 6 system image is staged and read",
+      "state": "refused",
+      "code": "ipsw-absent",
+      "detail": "no iOS 6 system image in images/; the owner supplies one",
+      "evidence": []
+    },
+    {
+      "stage": "boot",
+      "title": "the chain reaches SpringBoard",
+      "state": "pending",
+      "code": "boot-not-attempted",
+      "detail": "a boot needs the shim, the kernel and a system image first",
+      "evidence": []
+    }
+  ],
+  "next": "shim"
+}

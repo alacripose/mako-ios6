@@ -1,0 +1,13 @@
+# Host tool binaries and the OS images they talk to are not source.
+host/
+images/
+sources/
+runlogs/
+runlogs-serve.log
+
+# A self-signed development certificate is generated, not shared.
+certs/
+
+# Python bytecode from the tool checks.
+__pycache__/
+*.pyc

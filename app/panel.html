@@ -1,0 +1,16 @@
+  <!-- The workbench's body. It is this window's one mutation: the bar, the frame and the motion
+       above and around it are the settings window's. -->
+  <section id="mako-panel" class="mako" data-contour="card" role="region"
+           aria-label="Port workbench" hidden>
+    <div class="mako-head">
+      <strong>Port</strong>
+      <span id="mako-state" class="mako-state">reading</span>
+      <span id="mako-spinner" class="mako-spinner" hidden></span>
+      <button id="mako-measure" type="button" data-contour="card"
+              title="Read the device and the stage table again">Measure</button>
+      <button id="mako-close" type="button" data-contour="card" aria-label="Close the workbench">×</button>
+    </div>
+    <p class="mako-device" id="mako-device" data-refused="false">device —</p>
+    <div class="mako-table" id="mako-table" role="table" aria-label="Port stages"></div>
+  </section>
+

@@ -1,0 +1,38 @@
+{
+  "schema": "mako.device-status/1",
+  "model": "mako",
+  "adb": "F:\\Documents\\mako-ios6\\host\\platform-tools\\adb.exe",
+  "devices": [
+    {
+      "serial": "01acf2a84f107762",
+      "state": "device",
+      "codename": "mako",
+      "model": "Nexus_4",
+      "product": "occam",
+      "transport_id": "4"
+    }
+  ],
+  "device": {
+    "serial": "01acf2a84f107762",
+    "state": "device",
+    "codename": "mako",
+    "model": "Nexus_4",
+    "product": "occam",
+    "transport_id": "4",
+    "model_note": "the ROM calls this Nexus_4; the codename is mako"
+  },
+  "facts": {
+    "ro.product.device": "mako",
+    "ro.product.model": "Nexus 4",
+    "ro.build.version.release": "9",
+    "ro.build.version.sdk": "28",
+    "ro.board.platform": "msm8960",
+    "ro.bootloader": "MAKOZ30f",
+    "ro.serialno": "01acf2a84f107762",
+    "ro.debuggable": "1",
+    "ro.secure": "1"
+  },
+  "fastboot": {
+    "devices": []
+  }
+}

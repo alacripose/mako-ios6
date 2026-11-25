@@ -1,0 +1,24 @@
+{
+  "schema": "mako.fastboot-status/1",
+  "devices": [
+    {
+      "serial": "01acf2a84f107762",
+      "mode": " fastboot"
+    }
+  ],
+  "vars": {
+    "version-hardware": "rev_11",
+    "version-baseband": "M9615A-CEFWMAZM-2.0.1701.07",
+    "version-bootloader": "MAKOZ30f",
+    "version-cdma": "N/A",
+    "variant": "mako 8GB",
+    "serialno": "01acf2a84f107762",
+    "carrier": "None",
+    "secure-boot": "yes",
+    "unlocked": "yes",
+    "product": "mako",
+    "partition-size": "persist: 1000000",
+    "partition-type": "persist: ext4"
+  },
+  "at": "2026-11-25T23:17:31+00:00"
+}

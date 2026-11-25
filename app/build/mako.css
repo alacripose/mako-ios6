@@ -1,0 +1,92 @@
+/* The workbench body. Colours and type come from the settings package's tokens; this sheet adds
+   no palette, no frame and no motion of its own. */
+
+#mako-panel {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 14px;
+  min-height: 0;
+}
+
+#mako-panel .mako-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#mako-panel .mako-head strong {
+  letter-spacing: 0.08em;
+  color: var(--popit-brass, #d9a85f);
+}
+
+#mako-panel .mako-state {
+  margin-left: auto;
+  font: inherit;
+  opacity: 0.75;
+}
+
+#mako-panel .mako-device {
+  font-family: var(--popit-mono, monospace);
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+#mako-panel .mako-device[data-refused="true"] {
+  color: var(--popit-danger, #e07a5f);
+}
+
+#mako-panel .mako-table {
+  display: grid;
+  gap: 4px;
+  overflow: auto;
+  min-height: 0;
+}
+
+#mako-panel .mako-row {
+  display: grid;
+  grid-template-columns: 92px 64px 160px 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 6px;
+  background: var(--popit-ground-raised, rgba(217, 168, 95, 0.06));
+  border-left: 2px solid transparent;
+  font-size: 12px;
+}
+
+#mako-panel .mako-row[data-state="passed"] {
+  border-left-color: var(--popit-ok, #6fbf73);
+}
+
+#mako-panel .mako-row[data-state="refused"] {
+  border-left-color: var(--popit-danger, #e07a5f);
+}
+
+#mako-panel .mako-row[data-state="blocked"] {
+  border-left-color: var(--popit-brass, #d9a85f);
+}
+
+#mako-panel .mako-stage {
+  font-family: var(--popit-mono, monospace);
+  letter-spacing: 0.04em;
+}
+
+#mako-panel .mako-chip {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+#mako-panel .mako-spinner {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border: 1px solid var(--popit-brass, #d9a85f);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: mako-spin 900ms linear infinite;
+}
+
+@keyframes mako-spin {
+  to { transform: rotate(360deg); }
+}
