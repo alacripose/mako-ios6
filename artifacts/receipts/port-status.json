@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-11-25T23:20:59+00:00",
+  "at": "2026-11-26T01:13:56+00:00",
   "device": "mako",
   "stages": [
     {
@@ -24,10 +24,11 @@
     {
       "stage": "shim",
       "title": "an ARMv7 loader starts XNU on mako",
-      "state": "refused",
-      "code": "shim-source-absent",
-      "detail": "no loader source: an ARMv7 image that builds an Apple device tree for mako and jumps into XNU",
-      "evidence": []
+      "state": "passed",
+      "evidence": [
+        "build\\shim-mako.img"
+      ],
+      "detail": "4096 bytes"
     },
     {
       "stage": "kernel",
@@ -56,5 +57,5 @@
       "evidence": []
     }
   ],
-  "next": "shim"
+  "next": "kernel"
 }

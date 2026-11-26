@@ -46,8 +46,8 @@
 
   <div class="facts">
     <div class="fact"><b>device</b><span>01acf2a84f107762 · codename mako · Android 9 · msm8960</span></div>
-    <div class="fact"><b>stages passed</b><span>2 of 6</span></div>
-    <div class="fact"><b>next stage</b><span>shim</span></div>
+    <div class="fact"><b>stages passed</b><span>3 of 6</span></div>
+    <div class="fact"><b>next stage</b><span>kernel</span></div>
     <div class="fact"><b>package</b><span>app-mako@1+blake3:92ef806c</span></div>
   </div>
 
@@ -57,7 +57,7 @@
     <tbody>
 <tr data-state="passed"><td class="stage">device</td><td><span class="chip">passed</span></td><td class="code"></td><td>01acf2a84f107762 · Android 9 · msm8960</td></tr>
 <tr data-state="passed"><td class="stage">bootloader</td><td><span class="chip">passed</span></td><td class="code"></td><td>mako · mako 8GB · bootloader MAKOZ30f · unlocked</td></tr>
-<tr data-state="refused"><td class="stage">shim</td><td><span class="chip">refused</span></td><td class="code">shim-source-absent</td><td>no loader source: an ARMv7 image that builds an Apple device tree for mako and jumps into XNU</td></tr>
+<tr data-state="passed"><td class="stage">shim</td><td><span class="chip">passed</span></td><td class="code"></td><td>4096 bytes</td></tr>
 <tr data-state="blocked"><td class="stage">kernel</td><td><span class="chip">blocked</span></td><td class="code">kernel-not-built</td><td>xnu: ARMv7 sources with 13 board files (pe_apq8060.c, pe_bcm2835.c, pe_bcm2836.c, pe_imx53.c…); no mako kernelcache is built</td></tr>
 <tr data-state="refused"><td class="stage">userspace</td><td><span class="chip">refused</span></td><td class="code">ipsw-absent</td><td>no iOS 6 system image in images/; the owner supplies one</td></tr>
 <tr data-state="pending"><td class="stage">boot</td><td><span class="chip">pending</span></td><td class="code">boot-not-attempted</td><td>a boot needs the shim, the kernel and a system image first</td></tr>

@@ -1,0 +1,22 @@
+{
+  "schema": "mako.shim-build/1",
+  "source": {
+    "start.S": "b067ee8bf602496f870e9ea9aedaf15826fda82a91b4654a9b3fab365550746b",
+    "link.ld": "26a086fa157867668e7da50360025c362774eb3c7ac141c4db4431e0f3093853"
+  },
+  "toolchain": "arm-linux-gnueabihf-gcc (Debian 14.2.0-19) 14.2.0",
+  "kernel_bytes": 360,
+  "kernel_digest": "79e35e1e826e9e91b33b94e4a08940d01ee5f5b43bd3ab61ae30f077dfadfdcd",
+  "image_bytes": 4096,
+  "image_digest": "599a07ac3b0d8bdffbfd09816473eae9c7d4d22a0f4c113deadbaf7b5a9f9766",
+  "header": {
+    "magic": "ANDROID!",
+    "page": 2048,
+    "kernel_addr": 2149613568,
+    "tags_addr": 2149581056,
+    "cmdline": "console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug",
+    "kernel_size_on_phone": 4376112,
+    "digest": "8a8cc845271045ea204edf30ce7919d1a3e86faf59edad3f461662d7f03a40d9"
+  },
+  "image": "build\\shim-mako.img"
+}
