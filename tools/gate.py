@@ -15,7 +15,8 @@ import re
 import subprocess
 import sys
 
-from blake3 import blake3
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from blake3_pure import blake3  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PROSE = pathlib.Path(r"F:\Documents\portal-shell\tools\ui_prose.py")
