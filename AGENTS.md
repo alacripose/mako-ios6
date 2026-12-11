@@ -217,3 +217,4 @@ This block is generated from `civilian-restore/probes/family_project_audit.py`.
 Refresh it from the canonical record. Do not hand-edit it.
 Block digest: `blake3:a5bfccd60184`.
 **family-project-audit:end**
+**Register digest:** `blake3:fbec54cb5c944a1f90ebf11032bd75140faf51f05597b15bc3b91f4cc78d455a`
