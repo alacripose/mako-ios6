@@ -142,7 +142,9 @@ def stage_kernel() -> dict:
         boards = sorted(p.name for p in (tree / "pexpert" / "arm").glob("pe_*.c"))
         return {"state": "blocked", "code": "kernel-not-built",
                 "detail": f"{tree.name}: ARMv7 sources with {len(boards)} board files "
-                          f"({', '.join(boards[:4])}…); no mako kernelcache is built",
+                          f"({', '.join(boards[:4])}…); no mako kernelcache is built; "
+                          "Darwin/Mach-O ARM toolchain and generated headers absent on host "
+                          "and Debian 192.168.0.15",
                 "evidence": [str(tree.relative_to(ROOT))]}
     return {"state": "refused", "code": "kernel-source-absent",
             "detail": "no XNU source is vendored in sources/", "evidence": []}

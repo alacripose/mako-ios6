@@ -24,13 +24,67 @@ touch bus/IRQ remain named refusals.
 The receipt reports all board markers true.
 
 - `build/kernelcache.mako`: absent, 0 bytes, state blocked.
-- Refusal: `kernel-toolchain-absent` — no `clang`, `arm-linux-gnueabihf-gcc`, `arm-none-eabi-gcc`, `ld.lld` or `xcodebuild` on the host; the xnu-hd2 tree is source only and needs generated XNU headers.
+- Refusal: `kernel-toolchain-absent` — the host has no `clang`, `arm-linux-gnueabihf-gcc`, `arm-none-eabi-gcc`, `ld.lld` or `xcodebuild`; Debian 192.168.0.15 has no `clang`, `ld64`, `ld.lld` or `cctools`, only Linux-target `gcc-arm-linux-gnueabihf` and the `libllvm19` runtime; Debian xnu-hd2 is source only and lacks generated XNU headers.
 - `ram-map`: evidence-present.
 - `timer-gic`: evidence-present.
 - `uart-console`: evidence-present.
 - `mdp-panel`: refused, `mdp-panel-timings-absent`.
 - `touch`: refused, `mako-touch-bus-irq-absent`.
 - `sdcc`: evidence-present.
+
+## Debian machine check
+
+The door Debian routes reached `192.168.0.15` through
+`wsl.exe -d Debian -u root -- ssh root@192.168.0.15`.
+
+- `/etc/hostname`: `cua-driver`, 11 bytes,
+  blake3:856e243f04196b711b820f185af958392194bcf1311d8e0d2245a296a56efad3
+- `/etc/os-release`: `PRETTY_NAME="Debian GNU/Linux 13 (trixie)"`, 286 bytes,
+  blake3:d23b2bc9b14f1e18b5fa208ae2a145dfc7e09bacd1edb9063e6a6277eadc36d9
+- `debian-run /usr/bin/find /usr -maxdepth 5 -type f` for `clang*`, `ld64*`, `ld.lld*`,
+  `*cctools*` and `*arm-apple-darwin*`: exit 0, empty stdout.
+- `debian-run /usr/bin/dpkg-query -l`, filtered for `clang`, `llvm`, `lld`, `darwin`,
+  `cctools`, `xnu`, `ios`, `iphone` and `mako`: `gcc-arm-linux-gnueabihf` 4:14.2.0-1 and
+  `libllvm19:amd64` 1:19.1.7-3+b1 (runtime library only). No `clang`, `lld` or `cctools` package.
+- `arm-linux-gnueabihf-gcc -dumpmachine` answered `arm-linux-gnueabihf`; `gcc -dumpmachine`
+  answered `x86_64-linux-gnu`; `ld -V` answered GNU ld 2.44 with emulations `elf_x86_64`,
+  `elf32_x86_64`, `elf_i386`, `elf_iamcu`, `i386pep` and `i386pe`. No Mach-O target.
+- `ls /usr/lib/llvm-19 ... /usr/bin/clang /usr/bin/ld.lld /usr/bin/ld64 /usr/bin/cctools`:
+  exit 2; only `/usr/bin/arm-linux-gnueabihf-gcc -> arm-linux-gnueabihf-gcc-14` and
+  `/usr/bin/gcc -> gcc-14` exist. `/usr/local/bin` has only `basement-desk`, `cloudflared`,
+  `ollama` and `popit-call`; `/root/kitvenv/bin` has only Python and pip entry points.
+- Search of `/home/alacrity/civilian-restore`, `/home/alacrity/cua-devkit`,
+  `/home/alacrity/popit-driver`, `/home/alacrity/buffy-duty`, `/srv/popit-shell`,
+  `/srv/scratch/family-ingest`, `/srv/scratch/prose-staging/mako-ios6`, `/opt`, `/root/kitvenv`,
+  `/usr/local`, `/srv/packages`, `/srv/packages/system-backup-2026-12-14` and `/mnt/f` found no
+  `clang`, `ld64`, `ld.lld`, `cctools`, iOS 6 or xnu build kit.
+- Debian does hold a backup source tree at
+  `/srv/packages/f-backup-2026-12-13/Documents/mako-ios6/sources`: `xnu-2050.48.11.tar.gz`,
+  `xnu-hd2`, and `xnu-xnu-2050.48.11`. `xnu-hd2/tools/` contains only
+  `check_source_completeness.py` (11,371 bytes); no build kit.
+- `xnu-hd2/README.md`: 1,512 bytes,
+  blake3:d3d17c4c84b7afb9357793db95f06c81d7f70cda811369790332362b80d8472f. It answers:
+  "This is not a standalone build package: building requires an external Darwin/Mach-O ARM
+  toolchain, generated XNU headers, and the matching target configuration." It also says:
+  "This repository contains source only. Apple userland, root filesystems, caches, firmware, boot
+  images, SDKs, toolchain binaries, runtime logs, and card identities are excluded."
+- `xnu-hd2/SOURCE-AUDIT.md`: 12,402 bytes,
+  blake3:2a804d9aa3f6f926868885a8f056c808b349b704121cc1a66d0ac36f53ce2533. It answers that
+  reproducing generated outputs "requires the matching target configuration and Darwin/Mach-O
+  ARM toolchain, which are not part of this source export", and that the generated header tree
+  "is not included in the source archive".
+- `xnu-hd2/xnu/pexpert/arm` has no `*mako*` file; the Debian copy is the 25 November source
+  backup before the mako board commit. A content search for `LH467`, `S7020`, `Synaptics`,
+  `MDP4`, `mdp-panel` and `touch.*irq` across the Debian backup and family projects returned
+  only HD2/QSD8250/APQ8060 sources and this repo's
+  `data/probes/2026-11-25-kernel-source-evidence.md` rows naming mako panel timings and touch
+  controller as inputs. No mako panel timing register sequence, touch I2C controller base, slave
+  address or GPIO IRQ number was found.
+
+The kernel refusal is therefore `kernel-toolchain-absent` after checking both the host and
+Debian 192.168.0.15; `build/kernelcache.mako` remains absent. The panel and touch refusals
+`mdp-panel-timings-absent` and `mako-touch-bus-irq-absent` stand after the Debian search. No
+fastboot or keyevent was run this pass.
 
 ## Userspace image read
 

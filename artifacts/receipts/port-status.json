@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-17T23:00:15+00:00",
+  "at": "2026-12-17T23:24:14+00:00",
   "device": "mako",
   "stages": [
     {
@@ -35,7 +35,7 @@
       "title": "XNU 2107 (iOS 6) builds for mako",
       "state": "blocked",
       "code": "kernel-not-built",
-      "detail": "xnu: ARMv7 sources with 14 board files (pe_apq8060.c, pe_apq8064_mako.c, pe_bcm2835.c, pe_bcm2836.c\u2026); no mako kernelcache is built",
+      "detail": "xnu: ARMv7 sources with 14 board files (pe_apq8060.c, pe_apq8064_mako.c, pe_bcm2835.c, pe_bcm2836.c\u2026); no mako kernelcache is built; Darwin/Mach-O ARM toolchain and generated headers absent on host and Debian 192.168.0.15",
       "evidence": [
         "sources/xnu-hd2/xnu"
       ]

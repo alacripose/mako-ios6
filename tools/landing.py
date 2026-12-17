@@ -137,7 +137,9 @@ def render() -> str:
   <p>The phone answers the adb route as <code>mako</code> and the bootloader is unlocked. The
   APQ8064 board now carries verified RAM, GIC, timer, UART and SDCC values, with named refusals
   for panel timings and touch bus or IRQ. The iPhone4,1 iOS 6.1.3 restore image BuildManifest
-  has been read; it is a 32-bit ARMv7 Apple A5 product, not a mako kernel. The kernel build
+  has been read; it is a 32-bit ARMv7 Apple A5 product, not a mako kernel. Debian at
+  192.168.0.15 was read through the door: its xnu-hd2 copy is source only and has no clang,
+  ld64, ld.lld or cctools and no mako panel timings or touch bus/IRQ values. The kernel build
   still needs a Darwin or Mach-O ARM toolchain and generated headers.</p>
   <p class="muted">Nothing here claims a boot. The stage table says which artifact is missing for
   the next one.</p>

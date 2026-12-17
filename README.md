@@ -11,7 +11,7 @@ claims more than its receipt shows.
 | device | passed | the door `adb-mako` route answered serial `01acf2a84f107762` with an Android page; facts `mako`, Android 9, msm8960 (`artifacts/receipts/device-status.json`) |
 | bootloader | passed | `mako 8GB`, `MAKOZ30f`, `unlocked: yes` (`artifacts/receipts/fastboot-status.json`) |
 | shim | passed | `build/shim-mako.img`, 4096 bytes |
-| kernel | blocked | `kernel-not-built` (xnu-hd2 ARMv7 sources with 14 board files, including `pe_apq8064_mako.c`; `artifacts/receipts/kernel-build.json` records `kernel-toolchain-absent`) |
+| kernel | blocked | `kernel-not-built` (xnu-hd2 ARMv7 sources with 14 board files, including `pe_apq8064_mako.c`; `artifacts/receipts/kernel-build.json` records `kernel-toolchain-absent` from the host and Debian 192.168.0.15) |
 | userspace | passed | `userspace-staged` (`images/iPhone4,1_6.1.3_10B329_Restore.ipsw`: iOS 6.1.3 build 10B329, product iPhone4,1, Apple A5 32-bit ARMv7 Cortex-A9 class, BuildManifest read; `artifacts/receipts/ipsw-status.json`) |
 | boot | pending | `boot-not-attempted` (needs a mako kernelcache first; no boot attempted this pass) |
 
@@ -33,14 +33,30 @@ bindings, and the mainline `msm_serial` and Qualcomm timer code before use.
 | RAM map | evidence-present | `memory@80000000` reg `<0x80000000 0x80000000>` = one 2 GiB range; ramoops reserved at `0x88d00000` is noted in the board |
 | timer/GIC | evidence-present | GIC `qcom,msm-qgic2` at `0x02000000` and `0x02002000` (size `0x1000` each); KPSS timer `0x0200a000` size `0x100`, `clock-frequency` 27 MHz, `cpu-offset` `0x80000`; GPT0 `0x0200a004` at 32768 Hz PPI2/IRQ 18, CPU0 DGT0 `0x0208a024` at 27 MHz / 4 = 6.75 MHz PPI3/IRQ 19; board uses DGT0 for timebase and compare |
 | UART console | evidence-present | `gsbi4_serial` `serial@16340000` size `0x100`, GIC_SPI 152, `stdout-path = "serial2:115200n8"`; mainline UARTDM TX FIFO offset `0x70`, status `0x08`; board maps `0x16340000` and writes the bootloader-configured 115200n8 line |
-| MDP panel | refused | `mdp-panel-timings-absent`: MDP4 `0x05100000` size `0xf0000`, GIC_SPI 75 and DSI0 `0x04700000` size `0x200` are present; the panel is the LG LH467WX1 768x1280 (1280x768 WXGA IPS) 4.7-inch unit; panel init registers and timing sequence are absent, so `framebuffer_init` is a named no-op |
-| touch | refused | `mako-touch-bus-irq-absent`: the controller is the Synaptics S7020A ClearPad; the I2C controller base, slave address and GPIO IRQ number are absent |
+| MDP panel | refused | `mdp-panel-timings-absent`: MDP4 `0x05100000` size `0xf0000`, GIC_SPI 75 and DSI0 `0x04700000` size `0x200` are present; the panel is the LG LH467WX1 768x1280 (1280x768 WXGA IPS) 4.7-inch unit; panel init registers and timing sequence are absent, so `framebuffer_init` is a named no-op; Debian 192.168.0.15 search found no mako panel timings |
+| touch | refused | `mako-touch-bus-irq-absent`: the controller is the Synaptics S7020A ClearPad; the I2C controller base, slave address and GPIO IRQ number are absent; Debian 192.168.0.15 search found no mako touch bus/IRQ values |
 | SDCC | evidence-present | SDCC1 `mmc@12400000` size `0x2000`, GIC_SPI 104; BAM `0x12402000`, GIC_SPI 98; mako dts keeps `&sdcc1 status = "okay"`; board records the constants, with no clock or card-detect driver yet |
 
 `build/kernelcache.mako` is not built. The host has no `clang`, `arm-linux-gnueabihf-gcc`,
-`arm-none-eabi-gcc`, `ld.lld` or `xcodebuild`, and the xnu-hd2 tree is source only and needs an
-external Darwin/Mach-O ARM toolchain plus generated XNU headers; the receipt names this
-`kernel-toolchain-absent`.
+`arm-none-eabi-gcc`, `ld.lld` or `xcodebuild`. The door Debian routes reached host
+`192.168.0.15` (`/etc/hostname` = `cua-driver`, 11 bytes,
+blake3:856e243f04196b711b820f185af958392194bcf1311d8e0d2245a296a56efad3; `/etc/os-release` =
+Debian GNU/Linux 13 (trixie), 286 bytes,
+blake3:d23b2bc9b14f1e18b5fa208ae2a145dfc7e09bacd1edb9063e6a6277eadc36d9). A search of
+`/usr`, `/usr/local`, `/opt`, `/srv`, `/root`, `/home/alacrity` and `/mnt/f` found no `clang`,
+`ld64`, `ld.lld` or `cctools`. `dpkg-query` shows `gcc-arm-linux-gnueabihf` (target
+`arm-linux-gnueabihf`, Linux ELF) and the `libllvm19` runtime; GNU `ld -V` offers only
+`elf_x86_64`, `elf32_x86_64`, `elf_i386`, `elf_iamcu`, `i386pep` and `i386pe`. Debian's backup
+`sources/xnu-hd2` is source only: `README.md` (1,512 bytes,
+blake3:d3d17c4c84b7afb9357793db95f06c81d7f70cda811369790332362b80d8472f) says building
+"requires an external Darwin/Mach-O ARM toolchain, generated XNU headers, and the matching
+target configuration", and `SOURCE-AUDIT.md` (12,402 bytes,
+blake3:2a804d9aa3f6f926868885a8f056c808b349b704121cc1a66d0ac36f53ce2533) says the generated
+header tree is not included in the source archive. A content search on Debian for `LH467`,
+`S7020`, `Synaptics`, `MDP4`, `mdp-panel` and `touch.*irq` found only HD2, QSD8250 and APQ8060
+sources and this repo's own probe note, so the MDP panel timings and touch bus/IRQ refusals
+stand. The receipt names this `kernel-toolchain-absent` and records the Debian check. Exact paths
+and command answers are in `data/probes/2026-12-17-mako-board-kernel-and-boot.md`.
 
 ## Userspace image
 
@@ -83,9 +99,10 @@ python tools/gate.py
 The kernel side has a verified APQ8064 board covering RAM, GIC, timer, UART and SDCC constants,
 with named refusals for panel timings and touch bus/IRQ. The next kernel artifact is
 `build/kernelcache.mako` built from that board; it needs a Darwin/Mach-O ARM toolchain and
-generated XNU headers on the host. The userspace stage has read the iPhone4,1 6.1.3 restore
-manifest. No boot is claimed until a mako kernel exists and a recovery route is proven. The
-evidence for the source base is in `data/probes/2026-11-25-kernel-source-evidence.md`.
+generated XNU headers, which are absent on the host and on Debian 192.168.0.15. The userspace
+stage has read the iPhone4,1 6.1.3 restore manifest. No boot is claimed until a mako kernel exists
+and a recovery route is proven. The evidence for the source base is in
+`data/probes/2026-11-25-kernel-source-evidence.md`.
 
 ## Reading
 

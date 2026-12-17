@@ -1,6 +1,6 @@
 {
   "schema": "mako.kernel-build/1",
-  "at": "2026-12-17T22:46:57+00:00",
+  "at": "2026-12-17T23:24:05+00:00",
   "tree": "sources/xnu-hd2",
   "source_only": true,
   "board": {
@@ -52,9 +52,60 @@
       "xcodebuild": null
     }
   },
+  "debian_check": {
+    "host": "192.168.0.15",
+    "hostname": "cua-driver",
+    "hostname_digest": "blake3:856e243f04196b711b820f185af958392194bcf1311d8e0d2245a296a56efad3",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "os_release_digest": "blake3:d23b2bc9b14f1e18b5fa208ae2a145dfc7e09bacd1edb9063e6a6277eadc36d9",
+    "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+    "searched": [
+      "/usr /usr/local /opt /srv /root /home/alacrity /mnt/f",
+      "/srv/packages/f-backup-2026-12-13/Documents/mako-ios6/sources",
+      "/srv/scratch/family-ingest",
+      "/home/alacrity/civilian-restore",
+      "/srv/packages/system-backup-2026-12-14"
+    ],
+    "toolchains": {
+      "clang": null,
+      "ld64": null,
+      "ld.lld": null,
+      "cctools": null,
+      "arm-linux-gnueabihf-gcc": "/usr/bin/arm-linux-gnueabihf-gcc",
+      "gcc": "/usr/bin/gcc"
+    },
+    "llvm_runtime": "libllvm19:amd64 1:19.1.7-3+b1 runtime library only; no clang or lld package",
+    "gcc_targets": {
+      "arm-linux-gnueabihf-gcc": "arm-linux-gnueabihf",
+      "gcc": "x86_64-linux-gnu"
+    },
+    "ld_emulations": [
+      "elf_x86_64",
+      "elf32_x86_64",
+      "elf_i386",
+      "elf_iamcu",
+      "i386pep",
+      "i386pe"
+    ],
+    "xnu_sources": {
+      "tree": "/srv/packages/f-backup-2026-12-13/Documents/mako-ios6/sources/xnu-hd2",
+      "readme": "README.md",
+      "readme_bytes": 1512,
+      "readme_digest": "blake3:d3d17c4c84b7afb9357793db95f06c81d7f70cda811369790332362b80d8472f",
+      "source_audit": "SOURCE-AUDIT.md",
+      "source_audit_bytes": 12402,
+      "source_audit_digest": "blake3:2a804d9aa3f6f926868885a8f056c808b349b704121cc1a66d0ac36f53ce2533",
+      "tools": [
+        "tools/check_source_completeness.py"
+      ],
+      "answer": "source only; requires an external Darwin/Mach-O ARM toolchain, generated XNU headers and the matching target configuration; the generated header tree is not included"
+    },
+    "panel_touch_search": "grep over the Debian xnu backup and family projects found only HD2/QSD8250/APQ8060 references and the repo probe note; no mako MDP panel timings or touch bus/IRQ values",
+    "result": "kernel-toolchain-absent"
+  },
   "refusal": {
     "code": "kernel-toolchain-absent",
-    "detail": "no Darwin/Mach-O ARM toolchain on the host: missing clang, arm-linux-gnueabihf-gcc, arm-none-eabi-gcc, ld.lld, xcodebuild; the xnu-hd2 tree is source only and also needs generated XNU headers"
+    "detail": "no Darwin/Mach-O ARM toolchain on the host or on Debian 192.168.0.15: host is missing clang, arm-linux-gnueabihf-gcc, arm-none-eabi-gcc, ld.lld, xcodebuild; Debian has only Linux-target gcc-arm-linux-gnueabihf and the libllvm19 runtime, with no clang, ld64, ld.lld or cctools and GNU ld supports only ELF/PE emulations; Debian xnu-hd2 is source only (README blake3:d3d17c4c84b7afb9357793db95f06c81d7f70cda811369790332362b80d8472f, SOURCE-AUDIT blake3:2a804d9aa3f6f926868885a8f056c808b349b704121cc1a66d0ac36f53ce2533) and the generated XNU header tree is not included"
   },
   "subitems": {
     "ram-map": {
@@ -88,7 +139,7 @@
         "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
         "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
       ],
-      "detail": "MDP4 0x05100000 size 0xf0000 GIC_SPI 75 and DSI0 0x04700000 size 0x200 verified from mainline dtsi; LG LH467WX1 768x1280 (1280x768 WXGA IPS) panel verified via iFixit/LG/Lineage; panel init registers and timings absent, framebuffer_init is a named no-op"
+      "detail": "MDP4 0x05100000 size 0xf0000 GIC_SPI 75 and DSI0 0x04700000 size 0x200 verified from mainline dtsi; LG LH467WX1 768x1280 (1280x768 WXGA IPS) panel verified via iFixit/LG/Lineage; panel init registers and timings absent, framebuffer_init is a named no-op; Debian 192.168.0.15 search found no mako panel timings"
     },
     "touch": {
       "state": "refused",
@@ -97,7 +148,7 @@
         "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
         "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
       ],
-      "detail": "Synaptics S7020A ClearPad verified via iFixit teardown and LG service manual (TOUCH_I2C_SDA/SCL, TOUCH_INT_N); I2C controller base, slave address and GPIO IRQ number absent"
+      "detail": "Synaptics S7020A ClearPad verified via iFixit teardown and LG service manual (TOUCH_I2C_SDA/SCL, TOUCH_INT_N); I2C controller base, slave address and GPIO IRQ number absent; Debian 192.168.0.15 search found no mako touch bus/IRQ values"
     },
     "sdcc": {
       "state": "evidence-present",
