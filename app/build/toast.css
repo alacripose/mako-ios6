@@ -53,6 +53,26 @@
   clip-path: var(--clip, none);
 }
 
+/* A phone home-screen window draws under its status bar and home indicator. Safari and Chrome
+   report both through env() when the browser reserves them, and on the phone this page was
+   read on the browser reserved nothing while the status bar still drew over the page. The
+   window therefore reserves its own margin: env() when it says more, a measured allowance when
+   it says nothing. On the desk every inset resolves to zero. */
+:root {
+  --popit-safe-top: env(safe-area-inset-top, 0px);
+  --popit-safe-right: env(safe-area-inset-right, 0px);
+  --popit-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --popit-safe-left: env(safe-area-inset-left, 0px);
+}
+@media (display-mode: standalone) and (pointer: coarse) {
+  :root {
+    --popit-safe-top: max(env(safe-area-inset-top, 0px), 48px);
+    --popit-safe-right: max(env(safe-area-inset-right, 0px), 0px);
+    --popit-safe-bottom: max(env(safe-area-inset-bottom, 0px), 28px);
+    --popit-safe-left: max(env(safe-area-inset-left, 0px), 0px);
+  }
+}
+
 html, body {
   margin: 0;
   height: 100%;
@@ -69,14 +89,21 @@ html[data-host="browser"], html[data-host="browser"] body {
   min-height: 100dvh;
   overflow: auto;
 }
+/* A phone reads the browser rule, below. Its status bar and home bar are margins of the page:
+   the body carries them, so the window keeps its own width and nothing is pushed sideways. */
+html[data-host="browser"] body {
+  padding: var(--popit-safe-top) var(--popit-safe-right)
+    var(--popit-safe-bottom) var(--popit-safe-left);
+  background: #0a1418;
+}
 html[data-host="browser"] .toast {
   position: relative;
   inset: auto;
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--popit-safe-top) - var(--popit-safe-bottom));
 }
 html[data-host="browser"] .body { overflow-y: auto; }
 
-button { font: inherit; color: inherit; }
+button { font: inherit; color: var(--control-ink); }
 button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
   outline: 1px solid var(--brass-lit);
   outline-offset: 2px;
@@ -84,7 +111,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 
 .toast {
   position: absolute;
-  inset: 0;
+  /* The same window is read on a phone, where the browser draws over the page. The notch and
+     the home bar inset the whole drawn window, not only its contents: padding moved the text
+     and left the frame's own top edge under the status bar. On the desk every inset is zero. */
+  inset: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
   display: flex;
   flex-direction: column;
   padding: calc(var(--u) * 2.4) calc(var(--u) * 3) calc(var(--u) * 2.2);
@@ -119,9 +150,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .bar {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  row-gap: calc(var(--u) * 0.8);
-  gap: calc(var(--u) * 1.4);
+  /* One row: the title gives way before a control does. The buttons are the pinned baseline's
+     size, so the bar's own spacing is what has to fit, not the controls. */
+  flex-wrap: nowrap;
+  gap: calc(var(--u) * 0.9);
   padding: 0 calc(var(--u) * 1.2) calc(var(--u) * 1.6);
   border-bottom: 1px solid var(--line);
   user-select: none;
@@ -159,9 +191,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 
 .icon {
   flex: none;
-  width: 22px;
   height: 22px;
-  padding: 0;
+  padding: 0 8px;
+  white-space: nowrap;
   background: none;
   border: 1px solid transparent;
   color: var(--dim);
@@ -169,6 +201,19 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   line-height: 18px;
 }
 .icon:hover { color: var(--brass-lit); border-color: var(--line); }
+
+/* The home control is the SpringBoard's own key, not a word that only resembles it: the same
+   outlined diamond the home page paints, inside the pinned control's own padding and hit
+   area, so the bar's buttons still move, size and press as one family. */
+.bar .home-key { display: inline-flex; align-items: center; justify-content: center; }
+.bar .home-key .diamond {
+  display: block;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  border: 1.5px solid currentColor;
+  box-shadow: 0 0 12px rgba(240, 196, 120, 0.32);
+}
 
 .tabs {
   display: flex;
@@ -738,6 +783,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .contact-name { display: block; color: var(--paper); font: 8px/1.3 Consolas, ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .contact-meta { display: block; color: #71817d; font: 6.5px/1.3 Consolas, ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .contact-row[data-active="true"] .contact-name { color: var(--brass-lit); }
+.contact-row[data-witness="witnessed"] .contact-meta:last-of-type { color: var(--lime); }
+.contact-row[data-witness="stale"] .contact-meta:last-of-type { color: var(--alert); }
 .contact-actions { display: flex; gap: 2px; }
 .contact-actions button { padding: 1px 4px 0; background: none; border: 1px solid var(--line); color: var(--brass-lit); font: 8px/1.4 "Segoe UI", system-ui, sans-serif; cursor: pointer; }
 .contact-actions button:hover { border-color: var(--brass); color: var(--paper); }
@@ -906,15 +953,15 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .theme-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: 5px; max-height: 214px; overflow: auto; overscroll-behavior: contain; padding-right: 2px; }
 .theme-group { grid-column: 1 / -1; margin-top: 3px; padding-bottom: 2px; border-bottom: 1px solid var(--line); color: var(--title); font-family: "Segoe UI", system-ui, sans-serif; font-size: 6px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .theme-group:first-child { margin-top: 0; }
-.theme-choice { display: flex; align-items: center; gap: 5px; min-width: 0; min-height: 30px; padding: 3px 4px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.20); color: var(--text); font: inherit; font-size: 8px; text-align: left; cursor: pointer; transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-pop); }
-.theme-choice:hover { transform: translateY(-1px); border-color: var(--emphasis); background: rgba(255, 255, 255, 0.09); }
-.theme-choice[aria-pressed="true"] { border-color: var(--primary); background: rgba(255, 255, 255, 0.12); color: var(--title); }
+/* Layout only: border, padding, motion and every state of this control are the pinned
+   baseline's (/controls.css), so a choice button cannot carry a look of its own. */
+.theme-choice { display: flex; align-items: center; gap: 5px; min-width: 0; font: inherit; font-size: 8px; text-align: left; }
 .theme-swatch { display: flex; flex: 0 0 24px; height: 18px; overflow: hidden; border: 1px solid var(--line); }
 .theme-swatch i { flex: 1 1 0; background: var(--swatch); }
 .theme-copy { display: grid; gap: 1px; min-width: 0; }
 .theme-copy b { overflow: hidden; color: inherit; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .theme-copy small { overflow: hidden; color: var(--muted); font-family: "Segoe UI", system-ui, sans-serif; font-size: 6px; letter-spacing: 0.04em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
-.theme-choice[aria-pressed="true"] .theme-copy small { color: var(--text); }
+.theme-choice[aria-pressed="true"] .theme-copy small { color: var(--control-pressed-ink); }
 .settings-shape { margin-top: 6px; color: var(--muted); font-family: "Segoe UI", system-ui, sans-serif; font-size: 7px; letter-spacing: 0.08em; text-transform: uppercase; }
 .settings-material { margin-top: 3px; color: var(--muted); font-family: "Segoe UI", system-ui, sans-serif; font-size: 7px; letter-spacing: 0.04em; }
 .settings-material b { color: var(--title); font-weight: 500; }
@@ -1038,12 +1085,12 @@ html[data-motion-profile="sweep"] .settings { animation-name: settings-sweep; }
 #contour-frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .style-subhead { display: flex; justify-content: space-between; gap: 4px; margin-top: 8px; padding-top: 5px; border-top: 1px dashed var(--line); color: var(--muted); font-family: "Segoe UI", system-ui, sans-serif; font-size: 6px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; }
 .style-subhead b { color: var(--title); font-weight: 500; letter-spacing: 0; text-transform: none; }
-.style-option { display: flex; align-items: center; gap: 4px; min-width: 0; min-height: 29px; padding: 3px; border: 1px solid var(--line); background: rgba(0, 0, 0, 0.20); color: var(--text); text-align: left; cursor: pointer; transition: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-pop); }
-.frame-option { min-height: 26px; }
+/* Layout only. This is the family's best button; its look is no longer authored here but in the
+   baseline every app subscribes to (/controls.css), which regenerates from app_base.CONTROLS. */
+.style-option { display: flex; align-items: center; gap: 4px; min-width: 0; text-align: left; }
 .frame-glyph { flex: 0 0 16px; color: var(--title); font: 13px/1 "Iowan Old Style", Georgia, serif; text-align: center; }
 .frame-option .style-copy small { font-size: 5px; }
-.style-option:hover { transform: translateY(-1px); border-color: var(--emphasis); background: rgba(255, 255, 255, 0.09); }
-.style-option[aria-pressed="true"] { border-color: var(--primary); background: rgba(255, 255, 255, 0.12); color: var(--title); }
+
 .style-swatch { flex: 0 0 16px; width: 16px; height: 22px; border: 1px solid var(--line); }
 .style-copy { display: grid; gap: 1px; min-width: 0; line-height: 1.05; }
 .style-copy b { overflow: hidden; font-size: 7px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
@@ -1118,11 +1165,14 @@ html[data-motion-profile="sweep"] .settings { animation-name: settings-sweep; }
 @media (max-width: 460px) {
   .settings {
     position: fixed !important;
-    inset: 0 !important;
+    /* A fixed panel ignores the page's margin, so it names the phone's own insets itself: at
+       inset 0 its tabs sat under the status bar and could not be pressed. */
+    inset: var(--popit-safe-top) var(--popit-safe-right)
+      var(--popit-safe-bottom) var(--popit-safe-left) !important;
     width: auto;
-    max-height: 100dvh;
+    max-height: calc(100dvh - var(--popit-safe-top) - var(--popit-safe-bottom));
     overflow: auto;
-    padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
+    padding: 12px 14px calc(18px + var(--popit-safe-bottom));
   }
   .settings-head { flex-wrap: wrap; row-gap: 6px; }
   .settings-head > * { min-width: 0; }
@@ -1157,6 +1207,10 @@ body[data-window-mode="settings"] .settings {
 }
 /* The window is the frame"s bar and the settings panel, nothing else: the desk"s surfaces are
    not part of this window, including the springboard drawer it embeds. */
+body[data-window-mode="settings"] .bar .home-key {
+  display: none;
+}
+
 body[data-window-mode="settings"] .toast > *:not(.bar):not(#settings-panel) {
   display: none;
 }
@@ -1164,14 +1218,74 @@ body[data-window-mode="settings"] .toast > *:not(.bar):not(#settings-panel) {
 /* The prose app is this page in its prose-window mode: the same bar and frame, and the prose
    panel as the body. Nothing here re-authors the window; it hides the desk surfaces and lays
    out the rows the shell's receipts provide. */
+body[data-window-mode="store"] .tabs,
+body[data-window-mode="store"] .body,
+body[data-window-mode="store"] .live,
+body[data-window-mode="store"] .springboard,
+body[data-window-mode="store"] .prose,
+body[data-window-mode="store"] .session:not(#store-panel) {
+  display: none;
+}
+
+body[data-window-mode="store"] .toast > *:not(.bar):not(#app-body):not(#settings-panel) {
+  display: none;
+}
+
+#app-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#app-body[hidden] {
+  display: none;
+}
+
+body[data-window-mode="store"] #store-panel,
+body[data-window-mode="refusal"] #refusal-panel,
+body[data-window-mode="prose"] #prose-panel,
+body[data-window-mode="archive"] #archive-panel,
+body[data-window-mode="evidence"] #evidence-panel,
+body[data-window-mode="misalignment"] #misalignment-panel {
+  display: flex;
+}
+
+/* The store owns its panel only in its own floating window. Another app's mode cannot
+   paint it, even if a script unhides the node. */
+body:not([data-window-mode="store"]) #store-panel {
+  display: none !important;
+}
+
+body[data-window-mode="refusal"] .tabs,
+body[data-window-mode="refusal"] .body,
+body[data-window-mode="refusal"] .live,
+body[data-window-mode="refusal"] .springboard,
+body[data-window-mode="refusal"] .prose,
+body[data-window-mode="refusal"] .session:not(#refusal-panel) {
+  display: none;
+}
+
+body[data-window-mode="refusal"] .toast > *:not(.bar):not(#app-body):not(#settings-panel) {
+  display: none;
+}
+
+body[data-window-mode="refusal"] #refusal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 16px 16px;
+  overflow: auto;
+}
+
 body[data-window-mode="prose"] .tabs,
 body[data-window-mode="prose"] .body,
 body[data-window-mode="prose"] .live,
-body[data-window-mode="prose"] .settings,
 body[data-window-mode="prose"] .springboard {
   display: none;
 }
-body[data-window-mode="prose"] .toast > *:not(.bar):not(#prose-panel) {
+body[data-window-mode="prose"] .toast > *:not(.bar):not(#app-body):not(#settings-panel) {
   display: none;
 }
 body[data-window-mode="prose"] #prose-panel {
@@ -1206,6 +1320,56 @@ body[data-window-mode="prose"] #prose-panel {
 }
 @keyframes prose-spin { to { transform: rotate(360deg); } }
 .prose-row a { color: var(--brass-lit, #f0c454); }
+
+/* The session archive and the evidence backup are this page in their own window modes: the
+   same bar and frame, and one panel as the body. The panels paint with the baseline tokens
+   only, so a window that changes its material changes them too. */
+body[data-window-mode="archive"] .tabs,
+body[data-window-mode="archive"] .body,
+body[data-window-mode="archive"] .live,
+body[data-window-mode="archive"] .springboard,
+body[data-window-mode="archive"] .prose,
+body[data-window-mode="evidence"] .tabs,
+body[data-window-mode="evidence"] .body,
+body[data-window-mode="evidence"] .live,
+body[data-window-mode="evidence"] .springboard,
+body[data-window-mode="evidence"] .prose {
+  display: none;
+}
+body[data-window-mode="archive"] .toast > *:not(.bar):not(#app-body):not(#settings-panel),
+body[data-window-mode="evidence"] .toast > *:not(.bar):not(#app-body):not(#settings-panel) {
+  display: none;
+}
+body[data-window-mode="archive"] #archive-panel,
+body[data-window-mode="evidence"] #evidence-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 16px 16px;
+  overflow: auto;
+}
+.session-head, .session-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 1.4fr) 64px 78px 78px 74px minmax(110px, 1.5fr);
+  gap: 6px;
+  align-items: center;
+  font: 12px/1.4 "IBM Plex Mono", monospace;
+}
+.session-head {
+  color: var(--muted, #8d8a80);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.session-row { padding: 4px 0; border-bottom: 1px solid var(--rule, rgba(255,255,255,.08)); }
+.session-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.session-root { color: var(--muted, #8d8a80); overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; }
+.session-table { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.session-row[data-refused="true"] .session-evidence { color: var(--bad, #e2765f); }
+.session-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.session-actions button { min-height: 24px; padding: 0 8px; }
 
 /* Narrow windows: the bar and the tab strip wrap before they clip a control, and the signed
    identity names its own truncation instead of pushing the window wider than its frame. These
@@ -1267,4 +1431,13 @@ body[data-package-refused] .toast > *:not(.bar):not(.grip) {
 body[data-window-state="pending"] .toast,
 body[data-window-state="pending"] .springboard {
   visibility: hidden;
+}
+
+@media (max-width: 560px) {
+  .session-head, .session-row {
+    grid-template-columns: minmax(0, 1.4fr) 52px 60px 60px 56px minmax(0, 1.2fr);
+    gap: 4px;
+    font-size: 10px;
+  }
+  .session { padding: 10px 10px 12px; }
 }

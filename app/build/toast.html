@@ -25,6 +25,7 @@ window.addEventListener("error", (event) => {
 <link rel="apple-touch-icon" href="/popit-icon-512.png" />
 <link rel="stylesheet" href="/contour-theme.css" />
 <link rel="stylesheet" href="/mako.css" />
+<link rel="stylesheet" href="/controls.css" />
 <link rel="stylesheet" href="/toast.css" />
 </head>
 <body data-window-state="pending" data-window="popit-settings-package">
@@ -33,10 +34,13 @@ window.addEventListener("error", (event) => {
     <span class="mark" aria-hidden="true">◆</span>
     <h1 id="window-name"></h1>
     <span id="status" class="status" data-contour="card" data-state="waiting">waiting</span>
-    <button id="settings" class="icon" type="button" data-contour="card" title="Popit settings · family theme, motion and size" aria-label="Settings">⚙</button>
-    <button id="pin" class="icon" type="button" data-contour="card" title="Pin above other windows" aria-label="Pin">⌖</button>
-    <button id="close" class="icon" type="button" data-contour="card" title="Close" aria-label="Close">×</button>
+    <button id="home" class="icon home-key" type="button" data-contour="card" data-control-size="tight" title="Springboard" aria-label="Springboard"><span class="diamond" aria-hidden="true"></span></button>
+    <button id="settings" class="icon" type="button" data-contour="card" data-control-size="tight" title="Popit settings · family theme, motion and size" aria-label="Settings">Settings</button>
+    <button id="pin" class="icon" type="button" data-contour="card" data-control-size="tight" title="Pin above other windows" aria-label="Pin">Pin</button>
+    <button id="close" class="icon" type="button" data-contour="card" data-control-size="tight" title="Close" aria-label="Close">Close</button>
   </header>
+
+  <div id="app-body" class="app-body" data-contour="card" aria-label="App body" hidden></div>
 
   <section id="settings-panel" class="settings" data-contour="card" role="dialog" aria-label="Popit settings" hidden>
     <div class="settings-head">
@@ -139,27 +143,14 @@ window.addEventListener("error", (event) => {
   <!-- Prose is an app window built from this page: the family's written surface, one row per
        project. The panel is the app's one mutation; the bar, the frame, the palette and the
        motion are the settings window's. -->
-  <section id="prose-panel" class="prose" data-contour="card" role="region"
-           aria-label="Family prose" hidden>
-    <div class="settings-head">
-      <span>Prose</span>
-      <span id="prose-state" class="settings-register">reading</span>
-      <button id="prose-run" type="button" data-contour="card"
-              title="Read every family project again">Read family</button>
-      <button id="prose-close" type="button" data-contour="card" aria-label="Close prose">×</button>
-    </div>
-    <p class="settings-note">One rule set, from the family checker. A project is documented when
-       its page is written and the box has staged it.</p>
-    <div class="prose-head" aria-hidden="true">
-      <span>project</span><span>progress</span><span>phase</span><span>extractors</span>
-      <span>drawn</span><span>hits</span><span>driver</span><span>document</span>
-    </div>
-    <div id="prose-table" class="prose-table" role="table" aria-label="Family prose per project">
-      <div class="prose-row" id="prose-reading"><span class="prose-spinner"></span>
-        <span>reading the family…</span></div>
-    </div>
-    <p class="settings-note" id="prose-driver">driver —</p>
-  </section>
+
+
+  <!-- The session archive and the evidence backup are desk windows built from this page: the
+       settings window's bar, frame and motion, and one panel as the app's body. Their rows come
+       from the shell's own reading; the page holds no walk of its own. -->
+
+
+
 
   <!-- The workbench's body. It is this window's one mutation: the bar, the frame and the motion
        above and around it are the settings window's. -->
@@ -202,8 +193,6 @@ window.addEventListener("error", (event) => {
   </section>
 
   <section id="springboard" class="springboard" aria-label="Home" hidden>
-    <!-- The home is the phone's own SpringBoard, loaded from the same origin. It is not a
-         second launcher: the phone page is the surface, and its tiles are its apps. -->
     <iframe id="springboard-frame" class="springboard-frame" data-src="/phone.html?embedded=1" title="Home"></iframe>
   </section>
 
@@ -283,12 +272,20 @@ window.addEventListener("error", (event) => {
         <div class="doc-foot"><span id="doc-cursor">caret · idle</span><span id="doc-count">0 lines</span></div>
       </div>
       <div class="voice-heard axis"><span>Axis</span><b id="axis-line">connecting</b></div>
-      <div class="voice-heard harness"><span>Harness</span><b id="harness-state" data-state="waiting">unprobed</b><span id="harness-age"></span></div>
+      <div class="voice-heard harness"><span>Shell</span><b id="harness-state" data-state="waiting">unprobed</b><span id="harness-age"></span></div>
     </section>
 
     <section class="windows" data-contour="card" aria-label="Windows">
       <div class="windows-head"><span>Windows</span><span>live surfaces</span></div>
       <div id="window-list" class="window-list"></div>
+    </section>
+
+    <section id="bridge-toast-panel" hidden>
+      <h2>Bridge toast</h2>
+      <p class="drawer-note">One job: hand the Steam login to Debian</p>
+      <p class="drawer-note" id="bridge-toast-state">secure surface · https://127.0.0.1:5247/</p>
+      <a class="action" href="https://127.0.0.1:5247/" target="_blank" rel="noopener">Open secure bridge</a>
+      <p class="drawer-note" id="bridge-toast-wish">wish · none</p>
     </section>
   </div>
 
@@ -309,7 +306,9 @@ window.addEventListener("error", (event) => {
 </section>
 <svg class="clips" aria-hidden="true" width="0" height="0"><defs id="clips"></defs></svg>
 <script type="module" src="/ui-audit.js"></script>
+<script type="module" src="/family-audio.js"></script>
 <script type="module" src="/mako-panel.js"></script>
 <script type="module" src="/mako-window.js"></script>
+<script src="/chrome.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-11-26T01:13:56+00:00",
+  "at": "2026-12-17T23:00:15+00:00",
   "device": "mako",
   "stages": [
     {
@@ -26,7 +26,7 @@
       "title": "an ARMv7 loader starts XNU on mako",
       "state": "passed",
       "evidence": [
-        "build\\shim-mako.img"
+        "build/shim-mako.img"
       ],
       "detail": "4096 bytes"
     },
@@ -35,18 +35,21 @@
       "title": "XNU 2107 (iOS 6) builds for mako",
       "state": "blocked",
       "code": "kernel-not-built",
-      "detail": "xnu: ARMv7 sources with 13 board files (pe_apq8060.c, pe_bcm2835.c, pe_bcm2836.c, pe_imx53.c\u2026); no mako kernelcache is built",
+      "detail": "xnu: ARMv7 sources with 14 board files (pe_apq8060.c, pe_apq8064_mako.c, pe_bcm2835.c, pe_bcm2836.c\u2026); no mako kernelcache is built",
       "evidence": [
-        "sources\\xnu-hd2\\xnu"
+        "sources/xnu-hd2/xnu"
       ]
     },
     {
       "stage": "userspace",
       "title": "an iOS 6 system image is staged and read",
-      "state": "refused",
-      "code": "ipsw-absent",
-      "detail": "no iOS 6 system image in images/; the owner supplies one",
-      "evidence": []
+      "state": "passed",
+      "code": "userspace-staged",
+      "detail": "iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest",
+      "evidence": [
+        "images/iPhone4,1_6.1.3_10B329_Restore.ipsw",
+        "artifacts/receipts/ipsw-status.json"
+      ]
     },
     {
       "stage": "boot",

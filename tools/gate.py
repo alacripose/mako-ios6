@@ -19,7 +19,18 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from blake3_pure import blake3  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PROSE = pathlib.Path(r"F:\Documents\portal-shell\tools\ui_prose.py")
+def _family_path(text: str) -> pathlib.Path:
+    path = pathlib.Path(text)
+    if path.exists():
+        return path
+    if len(text) > 2 and text[1] == ":" and text[2] in "/\\":
+        mounted = pathlib.Path("/mnt") / text[0].lower() / text[3:].replace("\\", "/")
+        if mounted.exists():
+            return mounted
+    return path
+
+
+PROSE = _family_path(r"F:\Documents\portal-shell\tools\ui_prose.py")
 BUILD = ROOT / "app" / "build"
 PACKAGES = ROOT / "packages"
 CHECKS: list[tuple[str, str, bool, str]] = []
@@ -98,7 +109,7 @@ def leg_package() -> None:
 def verify(record: dict) -> bool:
     if not record.get("signature"):
         return False
-    shell = pathlib.Path(r"F:\Documents\popit-shell")
+    shell = _family_path(r"F:\Documents\popit-shell")
     sys.path.insert(0, str(shell))
     try:
         import envelope  # noqa: PLC0415

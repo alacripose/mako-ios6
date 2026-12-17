@@ -2,6 +2,36 @@ import { loadContour, fillContours } from "/contour.js";
 import { attach } from "/package.js";
 
 const $ = (selector) => document.querySelector(selector);
+const APP_BODIES = {
+  prose: "app-bodies/prose.html",
+  store: "app-bodies/store.html",
+  refusal: "app-bodies/refusal.html",
+  archive: "app-bodies/archive.html",
+  evidence: "app-bodies/evidence.html",
+  misalignment: "app-bodies/misalignment.html",
+};
+
+async function mountAppBody(name) {
+  if (!APP_BODIES[name]) throw new Error("app-body-unknown");
+  const mount = $("#app-body");
+  if (!mount) throw new Error("app-body-absent");
+  if (mount.dataset.app === name) return;
+  mount.replaceChildren();
+  const reply = await fetch(`/${APP_BODIES[name]}`, { cache: "no-store" });
+  if (!reply.ok) throw new Error("app-body-refused");
+  mount.innerHTML = await reply.text();
+  mount.dataset.app = name;
+  mount.hidden = false;
+  decorateContours();
+}
+
+function unmountAppBody() {
+  const mount = $("#app-body");
+  if (!mount) return;
+  mount.replaceChildren();
+  mount.dataset.app = "";
+  mount.hidden = true;
+}
 // Rows and controls are rebuilt from state on every poll. Tag the painted ones once they
 // are in the document so the contour applies to the element that is actually visible, not
 // just to the static page shell. Loaders are deliberately absent: a spinner is geometry,
@@ -26,6 +56,10 @@ function decorateContours() {
 let lastShot = 0;
 let busy = false;
 let latest = {};
+let witnessTokens = new Map();
+let witnessReady = new Set();
+let witnessHeard = new Map();
+let witnessAudio = null;
 let lastDebianShot = 0;
 let lastHeardId = 0;
 const PHANTOM = new Set([
@@ -71,6 +105,10 @@ const FALLBACK_FAMILY = {
 let POPIT_THEMES = [FALLBACK_FAMILY];
 let currentTheme = "family";
 let currentSource = "family";
+// The colours this window paints, as the settings package published them. A theme the owner
+// made in the settings panel is not a row in the desk's own table, so the chosen frame,
+// material and motion repaint from this record instead of failing a lookup.
+let currentPaint = {};
 const GROUP_ORDER = [
   "Popit shell", "Family register", "Popit suite", "Deadlock", "Openlock shell",
   "Android", "Material Design", "iOS", "TouchWiz", "Simulator legacy",
@@ -96,7 +134,6 @@ const CONTOUR_FRAMES = [
   { id: "ios", label: "iOS 6", note: "SpringBoard · inherited", source: "forms/ios.form" },
   { id: "material", label: "Material", note: "MD1 · inherited", source: "forms/material.form" },
   { id: "touchwiz", label: "TouchWiz", note: "Nature UX · inherited", source: "forms/touchwiz.form" },
-  { id: "springboard", label: "SpringBoard", note: "phone · home", source: "ui/phone.html" },
 ];
 
 // The Goodies Bag material stack, read from the Popit evidence rather than invented:
@@ -544,6 +581,12 @@ function closePackageWindow() {
   if (panel) panel.hidden = true;
   try { window.popitProse && window.popitProse.close && window.popitProse.close(); }
   catch (error) { /* this window carries no prose body */ }
+  try { window.popitSession && window.popitSession.close && window.popitSession.close(); }
+  catch (error) { /* this window carries no archive body */ }
+  try { window.popitStore && window.popitStore.close && window.popitStore.close(); }
+  catch (error) { /* this window carries no store body */ }
+  try { window.popitRefusal && window.popitRefusal.close && window.popitRefusal.close(); }
+  catch (error) { /* this window carries no refusal body */ }
   delete document.body.dataset.windowMode;
   const back = window.__popitReturnSurface === "springboard" ? "springboard" : "desk";
   window.__popitReturnSurface = "desk";
@@ -561,7 +604,8 @@ function nameSurface() {
     if (brand && brand.textContent.trim()) node.textContent = brand.textContent.trim();
     return;
   }
-  const key = document.body.dataset.windowMode === "prose" ? "prose" : "dialin";
+  const mode = document.body.dataset.windowMode || "";
+  const key = ["prose", "store", "refusal", "archive", "evidence"].includes(mode) ? mode : "dialin";
   const title = (window.__popitTitles || {})[key];
   if (title) node.textContent = title;
 }
@@ -575,6 +619,15 @@ function styleMatchesPackage() {
   return (!want.frame || root.contourFrame === want.frame)
     && (!want.material || root.material === want.material)
     && (!want.motion || root.motionProfile === want.motion);
+}
+
+function goHomeSurface() {
+  const frame = $("#springboard-frame");
+  try {
+    frame?.contentWindow?.postMessage({ source: "popit-desk", intent: "home" }, location.origin);
+  } catch (error) {
+  }
+  setSurface("springboard");
 }
 
 function setSurface(name) {
@@ -623,6 +676,32 @@ function setSurface(name) {
 // The settings package is the only first author of a window's appearance. A paint attempted
 // before that package's document has arrived is refused, not applied: this is what stopped the
 // window from drawing its own default theme while the package was still being read.
+// The measurement view is a second page on the same signed origin, loaded by the shell's probe
+// window. It never reports: the reading is the owner's window's, and a probe must not replace it.
+const MEASURE_VIEW = new URLSearchParams(location.search).get("probe") === "1";
+let paintReportTimer = 0;
+
+// What this window painted, pushed by the window itself. A check reads this instead of probing
+// the desk, so measuring the window can no longer repaint it.
+function reportPaint() {
+  if (MEASURE_VIEW) return;
+  window.clearTimeout(paintReportTimer);
+  paintReportTimer = window.setTimeout(() => {
+    let paint = "";
+    try {
+      paint = window.popitProbe ? window.popitProbe.paint() : "";
+    } catch (error) {
+      paint = "";
+    }
+    if (!paint) return;
+    fetch("/api/toast/window/report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ paint: JSON.parse(paint), at: new Date().toISOString() }),
+    }).catch(() => undefined);
+  }, 200);
+}
+
 function paintTheme(theme, persist = true) {
   if (!window.__popitThemeAuthor) {
     document.body.dataset.packageRefused = "theme-not-from-settings-package";
@@ -714,21 +793,51 @@ function paintTheme(theme, persist = true) {
   }
   updateStyleChoices();
   pushSettingsState();
+  reportPaint();
 }
 
 // The settings package is the window's appearance: its document names the palette, material,
 // contour frame, motion type and dpi, so the desk, the home and the settings window paint the
 // one profile the owner saved instead of each keeping a look of its own.
+// The ten colour roles the settings package publishes, read into the keys the surface paint
+// uses. A theme the owner made in the settings panel (custom-material-…) is a real published
+// theme: refusing it because the desk's own table has no row for it is the hand-rolled table
+// deciding what the package may look like.
+const PUBLISHED_ROLES = {
+  surface: "surface",
+  deep: "deep",
+  primary: "primary",
+  tertiary: "tertiary",
+  emphasis: "emphasis",
+  ink: "text",
+  panel: "raised",
+};
+
+function publishedColors(look) {
+  const colors = (look && look.colors) || {};
+  const row = {};
+  for (const [role, key] of Object.entries(PUBLISHED_ROLES)) {
+    const value = colors[role];
+    if (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)) row[key] = value;
+  }
+  return row;
+}
+
 function applyPackageLook(doc) {
   const look = (doc && doc.theme) || {};
-  const row = POPIT_THEMES.find((theme) => theme.id === String(look.theme || ""));
-  if (!row) return false;
-  currentTheme = row.id;
-  currentSource = row.source || "family";
-  paintTheme({ ...row,
-               frame: look.frame || row.frame,
-               material: look.material || row.material,
-               motion: look.motion || row.motion }, false);
+  const published = String(look.theme || "").trim();
+  if (!published) return false;
+  const known = POPIT_THEMES.find((theme) => theme.id === published) || {};
+  const colors = publishedColors(look);
+  if (!known.surface && !colors.surface) return false;
+  currentTheme = published;
+  currentSource = known.source || "settings-package";
+  currentPaint = { ...known, ...colors, id: published,
+                   source: known.source || "settings-package" };
+  paintTheme({ ...currentPaint,
+               frame: look.frame || known.frame,
+               material: look.material || known.material,
+               motion: look.motion || known.motion }, false);
   applyMotion(String(look.motionPreference || "full"));
   applyZoom(Number(look.dpi) || 100);
   return true;
@@ -846,13 +955,6 @@ function renderStyleOptions() {
 }
 
 function chooseStyle(kind, id) {
-  // SpringBoard is not a contour: it is the shell's home surface, so its tile switches
-  // this window to the app grid instead of repainting the desk.
-  if (kind === "frame" && id === "springboard") {
-    setSurface("springboard");
-    return;
-  }
-  if (kind === "frame") setSurface("desk");
   const value = kind === "frame" ? allowedFrame(id)
     : kind === "material" ? allowedMaterial(id) : allowedMotion(id);
   if (kind === "frame") activeFrame = value;
@@ -873,8 +975,17 @@ function chooseStyle(kind, id) {
     updateStyleChoices();
     return;
   }
-  const theme = POPIT_THEMES.find((row) => row.id === currentTheme);
+  const theme = POPIT_THEMES.find((row) => row.id === currentTheme)
+    || (currentPaint.surface ? currentPaint : null);
   if (!theme) return;
+  if (theme === currentPaint) {
+    // A published palette: the panel's choice is painted over the package's colours, and the
+    // published roles stay the paint for every later repaint of this window.
+    currentPaint = { ...currentPaint, [kind]: value };
+    paintTheme(currentPaint);
+    updateStyleChoices();
+    return;
+  }
   if (theme.source === "custom") {
     const row = customPalettes.find((palette) => palette.id === theme.id);
     if (row) {
@@ -1565,14 +1676,83 @@ async function callParticipant(row) {
   await poll();
 }
 
+async function hearCivilian(row) {
+  if (witnessAudio) {
+    witnessAudio.pause();
+    witnessAudio = null;
+  }
+  witnessTokens.delete(row.id);
+  witnessReady.delete(row.id);
+  witnessHeard.delete(row.id);
+  setText("#refusal", `rendering ${row.name} - listen before witnessing`);
+  const reply = await post("/api/toast/dialin/audition", { id: row.id });
+  if (!reply.ok) {
+    setText("#refusal", reply.refused?.code || "audition refused");
+    return;
+  }
+  witnessTokens.set(row.id, reply.witness_token);
+  const player = new Audio(`data:${reply.audio_mime};base64,${reply.audio_b64}`);
+  witnessAudio = player;
+  player.onended = () => {
+    if (witnessAudio === player) witnessAudio = null;
+    witnessReady.add(row.id);
+    witnessHeard.set(row.id, Number(reply.seconds) || 0);
+    setText("#refusal", `${row.name} heard - now confirm the witness`);
+    renderContactBook(latest);
+  };
+  player.onerror = () => {
+    if (witnessAudio === player) witnessAudio = null;
+    witnessTokens.delete(row.id);
+    witnessReady.delete(row.id);
+    witnessHeard.delete(row.id);
+    setText("#refusal", `audio failed for ${row.name}; hear again`);
+    renderContactBook(latest);
+  };
+  try {
+    await player.play();
+    setText("#refusal", `hearing ${row.name}...`);
+    renderContactBook(latest);
+  } catch (error) {
+    witnessTokens.delete(row.id);
+    witnessReady.delete(row.id);
+    witnessHeard.delete(row.id);
+    setText("#refusal", `listen refused - ${error.message || "playback"}`);
+    renderContactBook(latest);
+  }
+}
+
+async function witnessCivilian(row) {
+  const token = witnessTokens.get(row.id);
+  if (!token || !witnessReady.has(row.id)) {
+    setText("#refusal", `hear ${row.name} all the way before witnessing`);
+    return;
+  }
+  setText("#refusal", `recording witness for ${row.name}...`);
+  const reply = await post("/api/toast/dialin/witness", {
+    id: row.id, token, played: true, played_seconds: witnessHeard.get(row.id) || 0,
+  });
+  if (!reply.ok) {
+    setText("#refusal", reply.refused?.code || "witness refused");
+    return;
+  }
+  witnessTokens.delete(row.id);
+  witnessReady.delete(row.id);
+  witnessHeard.delete(row.id);
+  setText("#refusal", `${row.name} witnessed ${String(reply.witness_digest || "").slice(0, 20)}`);
+  await poll();
+}
+
 async function endParticipant(row) {
   const actives = (latest.calls || {}).actives || [];
   const active = actives.find((call) => [call.civilian, call.agent].includes(row.name));
   if (!active) return;
   const evidence = (latest.harness || {}).path || "runlogs/toast/view-grab.png";
-  const reply = await post("/api/toast/call/close", { id: active.id, evidence });
+  // This control ends the line, so it sends a hang-up. A wish that was proved is closed
+  // from the wish list; on this route an ending is the owner hanging up, and the lane
+  // dials back instead of leaving a dead line on the desk.
+  const reply = await post("/api/toast/call/close", { id: active.id, evidence, hangup: true });
   if (!reply.ok) setText("#refusal", reply.refused?.code || "close refused");
-  else setText("#refusal", "call closed");
+  else setText("#refusal", reply.callback ? "hung up · dialling back" : "call closed");
   await poll();
 }
 
@@ -1624,7 +1804,7 @@ function renderParticipants(state) {
     if (row.kind !== "human") {
       const call = document.createElement("button");
       call.type = "button";
-      call.textContent = "☎";
+      call.textContent = "Call";
       call.disabled = activeNames.has(row.name);
       call.title = `Call ${row.name}`;
       call.setAttribute("aria-label", `Call ${row.name}`);
@@ -1634,7 +1814,7 @@ function renderParticipants(state) {
       });
       const end = document.createElement("button");
       end.type = "button";
-      end.textContent = "✕";
+      end.textContent = "End";
       end.disabled = !activeNames.has(row.name);
       end.title = `End ${row.name}'s call`;
       end.setAttribute("aria-label", `End ${row.name}'s call`);
@@ -1657,10 +1837,15 @@ function renderContactBook(state) {
   const search = String(($("#contact-search") || {}).value || "").trim().toLowerCase();
   const actives = (state.calls || {}).actives || [];
   const activeNames = new Set(actives.flatMap((call) => [call.civilian, call.agent]));
+  const witness = (state.dialin || {}).witness || {};
+  const entries = witness.entries || {};
   const filtered = rows.filter((row) => !search || [row.name, row.number, row.role, row.culture]
     .some((value) => String(value || "").toLowerCase().includes(search)));
-  setText("#contact-count", `${filtered.length} of ${rows.length} civilians`);
-  const key = `${search}|${filtered.map((row) => `${row.id}:${activeNames.has(row.name)}`).join(",")}`;
+  setText("#contact-count", `${filtered.length} of ${rows.length} civilians - ${witness.witnessed || 0}/${witness.required || rows.length} witnessed`);
+  const key = `${search}|${filtered.map((row) => {
+    const item = entries[row.id] || {};
+    return `${row.id}:${activeNames.has(row.name)}:${item.status || ""}:${witnessReady.has(row.id)}`;
+  }).join(",")}`;
   if (list.dataset.key === key) return;
   list.dataset.key = key;
   list.replaceChildren();
@@ -1675,6 +1860,7 @@ function renderContactBook(state) {
     const wrap = document.createElement("div");
     wrap.className = "contact-row";
     wrap.dataset.active = String(activeNames.has(row.name));
+    wrap.dataset.witness = String((entries[row.id] || {}).status || "unwitnessed");
     const identity = document.createElement("div");
     identity.className = "contact-id";
     const name = document.createElement("span");
@@ -1683,24 +1869,45 @@ function renderContactBook(state) {
     const meta = document.createElement("span");
     meta.className = "contact-meta";
     meta.textContent = [row.number, row.role, row.culture].filter(Boolean).join(" · ");
-    identity.append(name, meta);
+    const status = document.createElement("span");
+    status.className = "contact-meta";
+    const seen = entries[row.id] || {};
+    status.textContent = seen.status === "witnessed"
+      ? `witnessed ${String(seen.witness_digest || "").slice(0, 18)}`
+      : `${seen.status || "unwitnessed"} - hear before confirming`;
+    identity.append(name, meta, status);
     const actions = document.createElement("div");
     actions.className = "contact-actions";
+    const hear = document.createElement("button");
+    hear.type = "button";
+    hear.textContent = "Hear";
+    hear.title = `Hear ${row.name}'s own voice`;
+    hear.setAttribute("aria-label", `Hear ${row.name}`);
+    hear.addEventListener("click", (event) => { event.stopPropagation(); hearCivilian(row); });
+    const confirm = document.createElement("button");
+    confirm.type = "button";
+    confirm.textContent = "Witness";
+    confirm.disabled = !witnessReady.has(row.id);
+    confirm.title = confirm.disabled
+      ? `Hear ${row.name} all the way first, then witness the played voice`
+      : `Confirm that you heard ${row.name}`;
+    confirm.setAttribute("aria-label", `Witness ${row.name}`);
+    confirm.addEventListener("click", (event) => { event.stopPropagation(); witnessCivilian(row); });
     const call = document.createElement("button");
     call.type = "button";
-    call.textContent = "☎";
+    call.textContent = "Call";
     call.disabled = activeNames.has(row.name);
     call.title = `Call ${row.name}`;
     call.setAttribute("aria-label", `Call ${row.name}`);
     call.addEventListener("click", (event) => { event.stopPropagation(); callParticipant(row); });
     const end = document.createElement("button");
     end.type = "button";
-    end.textContent = "✕";
+    end.textContent = "End";
     end.disabled = !activeNames.has(row.name);
     end.title = `End ${row.name}'s call`;
     end.setAttribute("aria-label", `End ${row.name}'s call`);
     end.addEventListener("click", (event) => { event.stopPropagation(); endParticipant(row); });
-    actions.append(call, end);
+    actions.append(hear, confirm, call, end);
     wrap.append(identity, actions);
     list.append(wrap);
   }
@@ -2064,7 +2271,9 @@ function renderWindows(state) {
       note: deb.detail || "display :0" },
     { source: "windows", name: "Freebuff harness", state: probe.state || "waiting",
       size: probe.width ? `${probe.width}×${probe.height}` : "—", at: probe.at || "",
-      note: harness.code || `textbox ${harness.width || "—"}×${harness.height || "—"}` },
+      note: harness.code || (harness.state === "read"
+        ? `read by ${harness.by || "agent"}`
+        : "no agent read the composer") },
   ];
   const key = rows.map((row) => `${row.name}:${row.state}:${row.size}:${row.at}`).join("|");
   if (list.dataset.key === key) return;
@@ -2097,17 +2306,21 @@ function renderHarness(state) {
   const harness = state.harness || {};
   const node = $("#harness-state");
   if (!node) return;
-  node.dataset.state = harness.state || "waiting";
-  node.textContent = harness.state === "live"
-    ? (harness.changed ? "new input" : "textbox probed")
-    : (harness.code || "unprobed");
+  node.dataset.state = harness.state || "unread";
+  // The status is evidence of an agent's read through `freebuff.composer.read`, not of a
+  // timer's screenshot: the desk never reports a read nobody asked for.
+  node.textContent = harness.state === "read"
+    ? `read by ${harness.by || "agent"}`
+    : harness.state === "captured" ? "captured, not read" : (harness.code || "unread");
   const regions = harness.regions || {};
   const boxes = Object.entries(regions).map(([name, value]) => `${name} ${value.width}×${value.height}`).join(" · ");
   node.title = [harness.detail, boxes, harness.digest].filter(Boolean).join(" · ");
-  setText("#harness-regions", "regions " + (boxes || "—"));
+  setText("#harness-regions", harness.state === "read"
+    ? `${harness.chars || 0} chars · ${harness.source || "read"}`
+    : "regions " + (boxes || "—"));
   setText("#harness-age", harness.age == null ? "" : `${harness.age}s`);
   if (harness.state === "refused" && !busy) {
-    setText("#refusal", `${harness.code || "harness-unprobed"} · ${harness.detail || ""}`.slice(0, 86));
+    setText("#refusal", `${harness.code || "composer-unread"} · ${harness.detail || ""}`.slice(0, 86));
   }
 }
 
@@ -2360,6 +2573,33 @@ function wirePaletteForge() {
   }
 }
 
+// The desk is an app package too: it reads the same signed identity the SpringBoard
+// and the settings window read, and takes its theme from the settings package.
+// The window's name is the delivered package's name, never a word this page carries: a name
+// that is not in the signed document is not the window.
+function nameWindow(doc, fallback, app) {
+  const authored = (doc && doc.authored) || {};
+  const title = String(authored.title || fallback || "");
+  window.__popitTitles = window.__popitTitles || {};
+  if (app) window.__popitTitles[app] = title;
+  setText("#window-name", title);
+}
+
+// A window draws only after its package and the settings theme verify: an unverified package
+// leaves the bar and the refusal, never a plain page wearing the app's name.
+window.__popitRefuse = refuseWindow;
+
+function refuseWindow(app) {
+  const code = document.documentElement.dataset.packageRefusal || "app-refused";
+  document.body.dataset.packageRefused = `${app}-${code}`;
+  const node = document.querySelector("#refusal");
+  if (node) node.textContent = `${app} · ${code}`;
+  // The fallback is the home, never a themed bar with an empty body: the window keeps the
+  // controls and the resize it is framed by only when a surface that owns them is showing.
+  if (app !== "springboard") setSurface("springboard");
+}
+
+
 function wire() {
   attachWindowChannel();
   $(".bar").addEventListener("mousedown", (event) => {
@@ -2398,28 +2638,33 @@ function wire() {
   });
   $("#prose-run")?.addEventListener("click", () => popitProse.run());
   $("#prose-close")?.addEventListener("click", () => closePackageWindow());
+  $("#archive-rescan")?.addEventListener("click", () => popitSession.rescan());
+  $("#archive-backup")?.addEventListener("click", () => popitSession.backup(true));
+  $("#archive-clean")?.addEventListener("click", () => popitSession.clean());
+  $("#archive-close")?.addEventListener("click", () => closePackageWindow());
+  $("#evidence-run")?.addEventListener("click", () => popitSession.backup(true));
+  $("#evidence-open")?.addEventListener("click", () => popitSession.open("", "evidence"));
+  $("#evidence-close")?.addEventListener("click", () => closePackageWindow());
 
   // The SpringBoard is the phone page, so an app on it hands control back by name rather
   // than by navigating the shell away.
-  window.addEventListener("message", (event) => {
+  window.addEventListener("message", async (event) => {
     if (event.origin !== location.origin) return;
     const data = event.data;
     if (!data || data.source !== "popit-springboard") return;
     // The home has painted its package: only now is it a finished surface.
-    if (data.ready) {
-      const frame = $("#springboard-frame");
-      if (frame) {
-        frame.dataset.ready = "true";
-        frame.dataset.pending = "false";
-      }
+    if (data.ready) return;
+    if (data.app === "dialin") {
+      setSurface("desk");
       return;
     }
-    // Every app opens in this window, the way the desk does: the SpringBoard hands the app
-    // back by name and the window that delivered it shows the app.
-    if (data.app === "dialin") setSurface("desk");
-    // The home hands itself back too: a window that came from the SpringBoard returns to it
-    // through the same surface call, never left on a bar with no frame behind it.
+    // A request for the home shows the home. Returning without the surface change left the
+    // window on whatever it was showing, which is the bar-with-no-frame the fallback exists
+    // to prevent.
     if (data.app === "springboard") setSurface("springboard");
+    if (data.app === "springboard") {
+      return;
+    }
     if (data.app === "settings") {
       returnSurface = activeSurface;
       window.__popitReturnSurface = activeSurface;
@@ -2437,8 +2682,30 @@ function wire() {
     if (data.app === "prose") {
       returnSurface = activeSurface;
       window.__popitReturnSurface = activeSurface;
+      await mountAppBody("prose");
       document.body.dataset.windowMode = "prose";
       popitProse.boot();
+    }
+    if (data.app === "store" || data.app === "refusal") {
+      const route = data.app === "store" ? "/toast.html?window=store" : "/toast.html?window=refusal";
+      const name = data.app === "store" ? "popit-app-store" : "popit-refusal";
+      const opened = window.open(route, name, "width=820,height=820");
+      if (!opened) setText("#refusal", data.app + "-window-refused");
+      return;
+    }
+    // The session archive and the evidence backup hand back by name too: the window that
+    // delivered the SpringBoard shows them, and no second window holds a copy. The board is
+    // lowered in the same turn: booting the panel while the home still owns the surface left
+    // the owner looking at the tile they had pressed.
+    if (data.app === "archive" || data.app === "evidence") {
+      returnSurface = activeSurface;
+      window.__popitReturnSurface = activeSurface;
+      setSurface("desk");
+      // A window that cannot boot names what stopped it: the refusal is the report, not a blank
+      // desk where the tile used to be.
+      await mountAppBody(data.app);
+      popitSession.boot(data.app)
+        .catch((error) => popitSession.say(`${data.app}-refused · ${(error && error.message) || "no report"}`));
     }
     if (data.app === "bridge") {
       // The bridge's page is a re-creation of the window, and a re-creation is refused by
@@ -2449,34 +2716,11 @@ function wire() {
 
   try { setSurface(localStorage.getItem(SURFACE_KEY) || "desk"); } catch (error) { setSurface("desk"); }
 
-  // The desk is an app package too: it reads the same signed identity the SpringBoard
-  // and the settings window read, and takes its theme from the settings package.
-  // The window's name is the delivered package's name, never a word this page carries: a name
-  // that is not in the signed document is not the window.
-  function nameWindow(doc, fallback, app) {
-    const authored = (doc && doc.authored) || {};
-    const title = String(authored.title || fallback || "");
-    window.__popitTitles = window.__popitTitles || {};
-    if (app) window.__popitTitles[app] = title;
-    setText("#window-name", title);
-  }
-
-  // A window draws only after its package and the settings theme verify: an unverified package
-  // leaves the bar and the refusal, never a plain page wearing the app's name.
-  function refuseWindow(app) {
-    const code = document.documentElement.dataset.packageRefusal || "app-refused";
-    document.body.dataset.packageRefused = `${app}-${code}`;
-    const node = document.querySelector("#refusal");
-    if (node) node.textContent = `${app} · ${code}`;
-    // The fallback is the home, never a themed bar with an empty body: the window keeps the
-    // controls and the resize it is framed by only when a surface that owns them is showing.
-    if (app !== "springboard") setSurface("springboard");
-  }
-
   // A window paints only after the settings package's own document has been applied; until then
   // it is hidden, and it stays hidden with only a refusal if that never happens.
   function markReady() {
     if (!document.body.dataset.packageRefused) document.body.dataset.windowState = "ready";
+    reportPaint();
   }
   window.setTimeout(() => {
     if (document.body.dataset.windowState === "pending") refuseWindow("dialin");
@@ -2512,7 +2756,14 @@ function wire() {
       setSurface("desk");
     }
   }, 6000);
-  $("#settings-close").addEventListener("click", () => closePackageWindow());
+  $("#settings-close").addEventListener("click", () => {
+    if (document.body.dataset.windowMode === "settings") {
+      closePackageWindow();
+      return;
+    }
+    const panel = $("#settings-panel");
+    if (panel) panel.hidden = true;
+  });
   for (const button of document.querySelectorAll("[data-settings-tab-choice]")) {
     button.setAttribute("aria-selected", String(button.dataset.settingsTabChoice === settingsTab));
   }
@@ -2655,6 +2906,10 @@ function wire() {
   });
 
   $("#hide").addEventListener("click", () => post("/api/toast/hide"));
+  // The home is in the desk's own bar and carries the SpringBoard's own key. Its press is
+  // the home button's act: the frame is told to return to its home screen (an open app,
+  // chat or voice screen included) and the desk raises the board in the same turn.
+  $("#home")?.addEventListener("click", goHomeSurface);
   $("#close").addEventListener("click", () => post("/api/toast/close"));
   $("#pin").addEventListener("click", async () => {
     const on = $("#pin").dataset.pinned !== "true";
@@ -2666,7 +2921,18 @@ function wire() {
 
 async function main() {
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/popit-sw.js").catch(() => undefined);
+    // One worker at scope `/` on this origin, and it is the window's own. A worker another
+    // page registered there (the home did) replaces this one and then answers the window's
+    // routes, which is how the home opened onto an empty frame; any other script is removed
+    // before the shell's worker is registered again.
+    const scope = new URL("/", location.origin).href;
+    navigator.serviceWorker.getRegistrations().then((rows) => {
+      const foreign = rows.filter((row) => row.scope === scope
+        && !String(row.active && row.active.scriptURL || "").endsWith("/popit-sw.js"));
+      return Promise.all(foreign.map((row) => row.unregister()));
+    }).catch(() => undefined).finally(() => {
+      navigator.serviceWorker.register("/popit-sw.js").catch(() => undefined);
+    });
   }
   // The desk does not publish its own paint into the settings package: the settings package is
   // the author every window subscribes to, and a boot-time push made the desk's local default
@@ -2847,6 +3113,473 @@ async function main() {
   };
   window.popitProse = popitProse;
 
+  // The session archive and the evidence backup are one controller for two windows: both read
+  // the shell's own state, and the window mode is the app. The panel is its body; the rows are
+  // the machine's, never a table this page typed.
+  const popitStore = {
+    timer: 0,
+    base: "",
+    rows: [],
+    close() {
+      if (this.timer) window.clearInterval(this.timer);
+      this.timer = 0;
+      const panel = $("#store-panel");
+      if (panel) panel.hidden = true;
+    },
+    async load() {
+      const reply = await fetch("/api/toast/apps", { cache: "no-store" }).then((response) => response.json());
+      const apps = (reply && reply.apps) || {};
+      const table = $("#store-table");
+      if (!table) return;
+      table.replaceChildren();
+      const names = Object.keys(apps).sort();
+      let verified = 0;
+      for (const name of names) {
+        const row = apps[name] || {};
+        const line = document.createElement("div");
+        line.className = "session-row";
+        line.dataset.refused = String(!row.verified);
+        const packageName = document.createElement("span");
+        packageName.className = "session-name";
+        packageName.textContent = name;
+        const kind = document.createElement("span");
+        kind.textContent = String(row.kind || "");
+        const identity = document.createElement("span");
+        identity.className = "session-root";
+        identity.textContent = String(row.identity || (row.refused && row.refused.code) || "unverified");
+        const audit = document.createElement("span");
+        audit.textContent = String(row.ui_audit || "pending");
+        const driver = document.createElement("span");
+        driver.textContent = String(row.driver || "");
+        const open = document.createElement("button");
+        open.type = "button";
+        open.dataset.contour = "card";
+        open.textContent = "Open";
+        open.disabled = !row.verified || !row.launch;
+        open.addEventListener("click", () => { if (row.launch) location.assign(row.launch); });
+        line.append(packageName, kind, identity, audit, driver, open);
+        table.append(line);
+        if (row.verified) verified += 1;
+      }
+      const state = $("#store-state");
+      if (state) state.textContent = `${verified}/${names.length} verified`;
+      const note = $("#store-note");
+      if (note) note.textContent = `${verified} of ${names.length} signed packages`;
+      this.rows = names;
+    },
+    async boot() {
+      // The store is a floating window, never a view inside another app: a desk that
+      // calls this outside `?window=store` would be handing its body to the store.
+      if (new URLSearchParams(location.search).get("window") !== "store") {
+        const panel = $("#store-panel");
+        if (panel) panel.hidden = true;
+        throw new Error("app-store-window-required");
+      }
+      this.base = document.documentElement.dataset.packageApp || "";
+      document.body.dataset.windowMode = "store";
+      document.documentElement.dataset.packageApp = "store";
+      setSurface("desk");
+      const panel = $("#store-panel");
+      if (panel) panel.hidden = false;
+      $("#store-refresh")?.addEventListener("click", () => this.load());
+      $("#store-close")?.addEventListener("click", () => { this.close(); location.assign("/toast.html"); });
+      try {
+        const doc = await attach("store", { identitySelector: "#package-identity" });
+        if (!doc) { refuseWindow("store"); return; }
+        nameWindow(doc, "store", "store");
+        await this.load();
+        this.timer = window.setInterval(() => this.load(), 2500);
+      } catch (error) {
+        refuseWindow("store");
+      }
+    },
+    state() {
+      return JSON.stringify({ window: document.body.dataset.windowMode || "",
+                              package: document.documentElement.dataset.packageApp || "",
+                              rows: this.rows.length });
+    },
+  };
+  window.popitStore = popitStore;
+
+  const popitRefusal = {
+    rows: [],
+    async load() {
+      try {
+        const reply = await fetch("/api/toast/apps", { cache: "no-store" }).then((response) => response.json());
+        const apps = (reply && reply.apps) || {};
+        const foreign = (reply && reply.foreign) || {};
+        const rows = [];
+        for (const [name, row] of Object.entries(apps)) {
+          if (!row || !row.refused) continue;
+          rows.push({ name: name, kind: row.kind || "", state: "refused",
+                      identity: row.identity || "unverified",
+                      reason: (row.refused && row.refused.code) || "app-refused",
+                      source: "package" });
+        }
+        for (const [name, row] of Object.entries(foreign)) {
+          rows.push({ name: name, kind: (row && row.kind) || "foreign", state: "foreign",
+                      identity: "",
+                      reason: (row && row.refused && row.refused.code) || "app-kind-foreign",
+                      source: "foreign" });
+        }
+        rows.sort((a, b) => a.name.localeCompare(b.name));
+        const table = $("#refusal-table");
+        if (table) {
+          table.replaceChildren();
+          if (!rows.length) {
+            const empty = document.createElement("div");
+            empty.className = "session-row";
+            empty.textContent = "no refused app types";
+            table.append(empty);
+          }
+          for (const row of rows) {
+            const line = document.createElement("div");
+            line.className = "session-row";
+            line.dataset.refused = "true";
+            const name = document.createElement("span");
+            name.className = "session-name";
+            name.textContent = row.name;
+            const kind = document.createElement("span");
+            kind.textContent = row.kind;
+            const state = document.createElement("span");
+            state.textContent = row.state;
+            const identity = document.createElement("span");
+            identity.className = "session-root";
+            identity.textContent = row.identity || "unverified";
+            const reason = document.createElement("span");
+            reason.className = "session-root";
+            reason.textContent = row.reason;
+            const source = document.createElement("span");
+            source.className = "session-root";
+            source.textContent = row.source;
+            line.append(name, kind, state, identity, reason, source);
+            table.append(line);
+          }
+        }
+        this.rows = rows;
+        setText("#refusal-state", rows.length + " refused");
+        setText("#refusal-note", "refusal surface: not publishable to the app stores");
+      } catch (error) {
+        setText("#refusal-note", "registry-refused: " + error.message);
+      }
+    },
+    async boot() {
+      document.body.dataset.windowMode = "refusal";
+      document.documentElement.dataset.packageApp = "refusal";
+      setSurface("desk");
+      const panel = $("#refusal-panel");
+      $("#refusal-refresh")?.addEventListener("click", () => this.load());
+      $("#refusal-close")?.addEventListener("click", () => closePackageWindow());
+      try {
+        const doc = await attach("refusal", { identitySelector: "#package-identity" });
+        if (!doc) { refuseWindow("refusal"); return; }
+        if (panel) panel.hidden = false;
+        nameWindow(doc, "refusal", "refusal");
+        await this.load();
+      } catch (error) {
+        refuseWindow("refusal");
+      }
+    },
+    close() {
+      const panel = $("#refusal-panel");
+      if (panel) panel.hidden = true;
+    },
+    state() {
+      return JSON.stringify({ window: document.body.dataset.windowMode || "",
+                              package: document.documentElement.dataset.packageApp || "",
+                              rows: this.rows.length });
+    },
+  };
+  window.popitRefusal = popitRefusal;
+
+  const popitSession = {
+    mode: "",
+    base: "",
+    selected: "",
+    pendingClean: "",
+    last: { state: {}, rows: [], index: {}, evidence: { rows: [] } },
+    timer: 0,
+    panel() { return $(this.mode === "evidence" ? "#evidence-panel" : "#archive-panel"); },
+    note() { return $(this.mode === "evidence" ? "#evidence-note" : "#session-note"); },
+    statusNode() { return $(this.mode === "evidence" ? "#evidence-state" : "#archive-state"); },
+    say(text) {
+      const node = this.note();
+      if (node) node.textContent = String(text);
+    },
+    size(bytes) {
+      const value = Number(bytes) || 0;
+      if (value >= 1e9) return `${(value / 1e9).toFixed(1)} GB`;
+      if (value >= 1e6) return `${(value / 1e6).toFixed(1)} MB`;
+      if (value >= 1e3) return `${Math.round(value / 1e3)} KB`;
+      return `${value} B`;
+    },
+    cut() {
+      // A drive the walk cut short is named on the surface, not hidden behind a project count.
+      const cut = (this.last.index.roots_detail || []).filter((item) => item.refusal);
+      return cut.length ? cut.map((item) => `${item.root}:${item.refusal}`).join(" · ") : "";
+    },
+    line(cells, refused = false) {
+      const row = document.createElement("div");
+      row.className = "session-row";
+      if (refused) row.dataset.refused = "true";
+      for (const value of cells) {
+        const cell = document.createElement("span");
+        cell.textContent = String(value);
+        row.append(cell);
+      }
+      return row;
+    },
+    async load() {
+      let body = null;
+      try {
+        const reply = await fetch("/api/toast/session", { cache: "no-store" });
+        body = reply.ok ? await reply.json() : null;
+      } catch (error) {
+        body = null;
+      }
+      if (!body || body.schema !== "popit.session-archive/1") {
+        const status = this.statusNode();
+        if (status) status.textContent = "refused";
+        this.say("session-archive-unreadable · the shell did not answer");
+        return;
+      }
+      this.last = { state: body, rows: body.rows || [], index: body.index || {},
+                    evidence: body.evidence || { rows: [] }, ledger: body.ledger || [] };
+      this.paint();
+    },
+    paint() {
+      const { rows, index, evidence } = this.last;
+      const status = this.statusNode();
+      if (status) {
+        status.textContent = index.state === "indexing" ? "walking the drives"
+          : `${index.projects || 0} projects${index.truncated || index.timed_out ? " · walk cut short" : ""}`;
+      }
+      if (this.mode === "evidence") {
+        const table = $("#evidence-table");
+        if (!table) return;
+        table.textContent = "";
+        const copies = evidence.rows || [];
+        if (!copies.length) {
+          table.append(this.line(["no copy has been recorded", "—", "—", "—", "—",
+                                  evidence.exists ? "empty root" : "root absent"],
+                                 !evidence.exists));
+        }
+        for (const copy of copies.slice(0, 220)) {
+          table.append(this.line([copy.slug || "—", copy.copied || 0, copy.recorded || 0,
+                                  this.size(copy.bytes), String(copy.at || "").slice(0, 10) || "—",
+                                  copy.state || "none"], copy.state === "refused"));
+        }
+      } else {
+        const table = $("#session-table");
+        if (!table) return;
+        table.textContent = "";
+        if (!rows.length) {
+          table.append(this.line([index.state === "indexing" ? "walking the drives…"
+                                  : "no project was found", "—", "—", "—", "—", "—"]));
+        }
+        for (const row of rows.slice(0, 220)) {
+          const line = this.line([row.name || "—", row.files || 0, this.size(row.bytes),
+                                  row.cache_bytes ? this.size(row.cache_bytes) : "—",
+                                  row.refusal ? row.refusal.code : row.evidence || "none",
+                                  row.root || "—"], Boolean(row.refusal));
+          if (row.slug) {
+            line.dataset.slug = row.slug;
+            line.dataset.root = row.root || "";
+            line.title = "double click opens the project; Clean removes its cache trees";
+            line.addEventListener("click", () => { this.selected = row.slug; });
+            line.addEventListener("dblclick", () => this.open(row.slug, "project"));
+          }
+          table.append(line);
+        }
+      }
+      const root = evidence.root || "—";
+      const free = this.size(evidence.free_bytes || 0);
+      const last = (this.last.ledger || [])[(this.last.ledger || []).length - 1] || {};
+      this.say(`${this.mode === "evidence" ? "root" : "index"} · ${root} · ${free} free · `
+        + `${rows.length} rows · ${this.cut() || last.code || last.kind || "no row"}`);
+    },
+    async act(path, body, note) {
+      try {
+        const reply = await fetch(path, { method: "POST",
+          headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+        const answer = await reply.json().catch(() => null);
+        if (!reply.ok || !answer || answer.ok === false) {
+          const refused = (answer && (answer.refused || answer.detail)) || `http ${reply.status}`;
+          this.say(`${note} · ${refused}`);
+          return null;
+        }
+        this.say(`${note} · ${answer.result ? JSON.stringify(answer.result).slice(0, 90) : "done"}`);
+        await this.load();
+        return answer;
+      } catch (error) {
+        this.say(`${note} · ${error.message}`);
+        return null;
+      }
+    },
+    backup(all) {
+      return this.act("/api/toast/session/backup",
+                       all ? { all: true } : { slug: this.selected }, "backup");
+    },
+    clean() {
+      if (!this.selected) { this.say("select a project first"); return null; }
+      if (this.pendingClean !== this.selected) {
+        this.pendingClean = this.selected;
+        this.say(`press Clean again to remove only the four cache trees of ${this.selected}`);
+        return null;
+      }
+      this.pendingClean = "";
+      return this.act("/api/toast/session/clean", { slug: this.selected, apply: true }, "clean");
+    },
+    rescan() { return this.act("/api/toast/session/rescan", {}, "rescan"); },
+    open(slug, which) {
+      return this.act("/api/toast/session/show", { slug: slug || this.selected,
+                                                   which: which || "project" }, "open");
+    },
+    async boot(mode) {
+      this.mode = mode;
+      this.base = document.documentElement.dataset.packageApp || "";
+      document.body.dataset.windowMode = mode;
+      document.documentElement.dataset.packageApp = mode;
+      // The window this app opens is the desk's own surface: a tile press and a signed launch
+      // route reach the same window, whichever one raised it. The panel itself is un-hidden
+      // here: the page ships it hidden, and a window mode that never removed it showed a bar
+      // with an empty body where the app should be.
+      setSurface("desk");
+      const panel = this.panel();
+      if (panel) panel.hidden = false;
+      try {
+        // The subscription is literal per app: the signer reads the script for `attach("name")`,
+        // so a mode passed as a variable would be a package that never subscribed.
+        const doc = mode === "archive"
+          ? await attach("archive", { identitySelector: "#package-identity" })
+          : await attach("evidence", { identitySelector: "#package-identity" });
+        if (!doc) { refuseWindow(mode); return; }
+        nameWindow(doc, mode, mode);
+        await this.load();
+        this.timer = window.setInterval(() => this.load(), 1500);
+      } catch (error) {
+        this.say(`${mode} · ${error.message}`);
+        refuseWindow(mode);
+      }
+    },
+    close() {
+      if (this.timer) window.clearInterval(this.timer);
+      this.timer = 0;
+      // Closing returns the page the shape it shipped in: the panel is hidden again, so the
+      // desk behind the closed window is not wearing the app's body.
+      const panel = this.panel();
+      if (panel) panel.hidden = true;
+    },
+    state() {
+      const rows = this.last.rows || [];
+      return JSON.stringify({
+        window: document.body.dataset.windowMode || "",
+        package: document.documentElement.dataset.packageApp || "",
+        base: this.base || "",
+        mode: this.mode,
+        index: this.last.index.state || "",
+        projects: rows.filter((row) => row.kind === "project").length,
+        rows: rows.length,
+        evidence: (this.last.evidence.rows || []).length,
+        evidenceRoot: this.last.evidence.root || "",
+        free: this.last.evidence.free_bytes || 0,
+        refused: rows.filter((row) => row.refusal)
+          .map((row) => `${row.slug}:${row.refusal.code}`).slice(0, 12),
+        note: (this.note() || {}).textContent || "",
+      });
+    },
+  };
+  window.popitSession = popitSession;
+
+  const popitMisalignment = {
+    timer: 0,
+    async boot() {
+      document.body.dataset.windowMode = "misalignment";
+      const panel = $("#misalignment-panel");
+      if (panel) panel.hidden = false;
+      if (window.PopitAudio) window.PopitAudio.package("misalignment");
+      const close = $("#misalignment-close");
+      if (close) close.addEventListener("click", () => { this.stop(); location.href = "/toast.html"; });
+      const refresh = $("#misalignment-refresh");
+      if (refresh) refresh.addEventListener("click", () => this.poll());
+      addEventListener("pagehide", () => this.stop());
+      attach("misalignment", { identitySelector: "#package-identity" })
+        .then((doc) => {
+          if (!doc) { refuseWindow("misalignment"); return; }
+          nameWindow(doc, "misalignment", "misalignment");
+        })
+        .catch(() => refuseWindow("misalignment"));
+      await this.poll();
+      this.timer = setInterval(() => this.poll(), 10000);
+    },
+    stop() {
+      if (this.timer) clearInterval(this.timer);
+      this.timer = 0;
+    },
+    say(text) {
+      const state = $("#misalignment-state");
+      if (state) state.textContent = text;
+    },
+    async poll() {
+      try {
+        const reply = await fetch("/api/toast/misalignment", { cache: "no-store" });
+        this.render(await reply.json());
+      } catch (error) {
+        this.say(`misalignment · ${error.message}`);
+      }
+    },
+    render(body) {
+      const bridge = body.bridge || {};
+      const project = body.project || {};
+      const monitor = body.monitor || {};
+      const self = body.self || {};
+      this.say(`${monitor.state || "reading"} · ${monitor.uncovered ?? "?"} uncovered`);
+      const summary = $("#misalignment-summary");
+      if (summary) {
+        summary.innerHTML = "";
+        const cells = [
+          `bridge ${bridge.kind || bridge.state || "absent"} · ${bridge.at || "no receipt"}`,
+          `${project.name || "project"} ${project.branch || ""} ${project.head || ""} · ${project.ticket || ""}`,
+          `changed ${monitor.changed ?? "?"} · covered ${monitor.covered ?? "?"} · uncovered ${monitor.uncovered ?? "?"}`,
+        ];
+        for (const text of cells) {
+          const cell = document.createElement("span");
+          cell.className = "mono";
+          cell.textContent = text;
+          summary.append(cell);
+        }
+      }
+      const selfRow = $("#misalignment-self");
+      if (selfRow) {
+        selfRow.innerHTML = "";
+        if (self.family) {
+          const swatch = document.createElement("span");
+          swatch.className = "mono";
+          swatch.textContent = `${self.family} / ${self.state || ""} / ${self.color || ""} / r${self.radius ?? "?"} / reads ${body.reads?.uncovered ?? 0}`;
+          swatch.style.color = self.color || "";
+          selfRow.append(swatch);
+        }
+      }
+      const blocks = $("#misalignment-blocks");
+      if (blocks) {
+        blocks.innerHTML = "";
+        for (const row of body.blocks || []) {
+          const wrap = document.createElement("div");
+          wrap.className = "session-row";
+          const name = document.createElement("span");
+          name.className = "mono";
+          name.textContent = row.file;
+          const diff = document.createElement("pre");
+          diff.className = "mono";
+          diff.textContent = row.diff || "no drawn diff";
+          wrap.append(name, diff);
+          blocks.append(wrap);
+        }
+      }
+    },
+  };
+  window.popitMisalignment = popitMisalignment;
+
   // The shell's harness probe: named acts the delivered window performs and reports back, so
   // a check reads the window instead of a browser tab beside it.
   window.popitProbe = {
@@ -2857,6 +3590,13 @@ async function main() {
     // The prose app's own measurement: what its window shows, read from the window.
     prose() {
       return popitProse.state();
+    },
+    // The two archive windows report their own rows, index state and evidence root.
+    archive() {
+      return popitSession.state();
+    },
+    evidence() {
+      return popitSession.state();
     },
     // The act a tile performs: the home hands the app to this window by name, so the probe hands
     // it the same message the frame posts rather than reaching into the frame.
@@ -2906,7 +3646,10 @@ async function main() {
     // The act a failed package window performs: the window must fall back to the home, so the
     // measurement is the surface and the frame after the refusal, not a promise about it.
     fallback() {
-      refuseWindow("dialin");
+      // The refusal act, reached through the window's own export: the probe object is not inside
+      // the scope that defines it, and a bare call here was a ReferenceError rather than a probe.
+      if (!window.__popitRefuse) return JSON.stringify({ refused: "refuse-not-exported" });
+      window.__popitRefuse("dialin");
       return window.popitProbe.windowState();
     },
     // The act the close button performs, measured: the window must return to the surface it was
@@ -3023,6 +3766,29 @@ async function main() {
         surface: document.querySelector(".toast")?.dataset.surface || "",
       });
     },
+    // What the home's own document holds, read across the frame boundary: a frame that is
+    // loaded but carries no tile is why a window stayed blank, and the count says which.
+    springboardTiles() {
+      const frame = $("#springboard-frame");
+      let doc = null;
+      try { doc = frame ? frame.contentDocument : null; } catch (error) { doc = null; }
+      const tiles = doc ? doc.getElementById("tiles") : null;
+      return JSON.stringify({
+        frame: !!frame,
+        doc: !!doc,
+        children: tiles ? tiles.children.length : -1,
+        text: tiles ? String(tiles.innerText || "").trim().slice(0, 120) : "",
+        ready: (frame && frame.dataset.ready) || "",
+        pending: (frame && frame.dataset.pending) || "",
+      });
+    },
+    // The surface switch the Home control performs, called through the window itself so the
+    // behaviour is measured rather than asserted from the source.
+    goHome() {
+      goHomeSurface();
+      const board = document.querySelector("#springboard");
+      return JSON.stringify({ surface: activeSurface, board: !!board && !board.hidden });
+    },
     springboardState() {
       const frame = $("#springboard-frame");
       if (!frame) return JSON.stringify({ frame: false });
@@ -3038,10 +3804,44 @@ async function main() {
     },
   };
   if (new URLSearchParams(location.search).get("window") === "prose") {
+    await mountAppBody("prose");
     popitProse.boot().catch((error) => {
       const state = $("#prose-state");
       if (state) state.textContent = `prose · ${error.message}`;
     });
+  }
+  // The two desk apps are this page in their own window: the launch the icon frame signs is
+  // the launch that boots the panel here, never a page beside the window.
+  if (new URLSearchParams(location.search).get("window") === "store") {
+    await mountAppBody("store");
+    popitStore.boot().catch(() => setText("#store-note", "store-refused"));
+  }
+  if (new URLSearchParams(location.search).get("window") === "refusal") {
+    await mountAppBody("refusal");
+    popitRefusal.boot().catch(() => setText("#refusal-note", "refusal-surface-refused"));
+  }
+  if (new URLSearchParams(location.search).get("window") === "archive") {
+    await mountAppBody("archive");
+    popitSession.boot("archive").catch(() => popitSession.say("archive-refused"));
+  }
+  if (new URLSearchParams(location.search).get("window") === "evidence") {
+    await mountAppBody("evidence");
+    popitSession.boot("evidence").catch(() => popitSession.say("evidence-refused"));
+  }
+  if (new URLSearchParams(location.search).get("window") === "bridge-toast") {
+    document.body.dataset.windowMode = "bridge-toast";
+    const bridgePanel = $("#bridge-toast-panel");
+    if (bridgePanel) bridgePanel.hidden = false;
+    attach("bridge-toast", { identitySelector: "#package-identity" })
+      .then((doc) => {
+        if (!doc) { refuseWindow("bridge-toast"); return; }
+        nameWindow(doc, "bridge-toast", "bridge-toast");
+      })
+      .catch(() => refuseWindow("bridge-toast"));
+  }
+  if (new URLSearchParams(location.search).get("window") === "misalignment") {
+    await mountAppBody("misalignment");
+    popitMisalignment.boot().catch(() => popitMisalignment.say("misalignment-refused"));
   }
   await poll();
   if (typeof EventSource !== "undefined") {

@@ -26,7 +26,18 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from blake3_pure import blake3  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SHELL = pathlib.Path(r"F:\Documents\popit-shell")
+def _family_path(text: str) -> pathlib.Path:
+    path = pathlib.Path(text)
+    if path.exists():
+        return path
+    if len(text) > 2 and text[1] == ":" and text[2] in "/\\":
+        mounted = pathlib.Path("/mnt") / text[0].lower() / text[3:].replace("\\", "/")
+        if mounted.exists():
+            return mounted
+    return path
+
+
+SHELL = _family_path(r"F:\Documents\popit-shell")
 sys.path.insert(0, str(SHELL))
 
 import app_base  # noqa: E402
@@ -61,11 +72,11 @@ SPEC = {
     "body": "mako.html",
     "files": ("toast.html", "mako-window.js", "mako-panel.js", "mako.css", "toast.css",
               "settings.css", "package.js", "contour-theme.css", "contour.js", "popit-sw.js",
-              "ui-audit.js"),
+              "ui-audit.js", "controls.css", "family-audio.js" , "chrome.js"),
 }
 
 BASE_FILES = ("toast.html", "toast.css", "settings.css", "package.js", "contour-theme.css",
-              "contour.js", "popit-sw.js", "ui-audit.js")
+              "contour.js", "popit-sw.js", "ui-audit.js", "controls.css", "family-audio.js" , "chrome.js")
 
 
 class Refused(Exception):

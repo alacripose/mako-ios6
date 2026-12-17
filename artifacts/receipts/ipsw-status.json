@@ -1,0 +1,146 @@
+{
+  "schema": "mako.ipsw-status/1",
+  "at": "2026-12-17T23:00:15+00:00",
+  "image": "images/iPhone4,1_6.1.3_10B329_Restore.ipsw",
+  "bytes": 965016471,
+  "state": "passed",
+  "code": "userspace-staged",
+  "detail": "iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest",
+  "zip_entries": 30,
+  "build_manifest": {
+    "entry": "BuildManifest.plist",
+    "bytes": 21216,
+    "digest": "blake3:16d723fb7c169991c4c91699fca98d950cb63c979543050256c8c01647ab31e2"
+  },
+  "top_level_keys": [
+    "BuildIdentities",
+    "ManifestVersion",
+    "ProductBuildVersion",
+    "ProductVersion",
+    "SupportedProductTypeIDs",
+    "SupportedProductTypes"
+  ],
+  "manifest": {
+    "product_version": "6.1.3",
+    "product_build_version": "10B329",
+    "supported_product_types": [
+      "iPhone4,1"
+    ],
+    "identities": [
+      {
+        "info": {
+          "DeviceClass": "n94ap",
+          "Variant": "Customer Erase Install (IPSW)",
+          "RestoreBehavior": "Erase",
+          "BuildNumber": "10B329",
+          "BuildTrain": "BrightonMaps"
+        },
+        "manifest_keys": [
+          "AppleLogo",
+          "BasebandFirmware",
+          "BatteryCharging",
+          "BatteryCharging0",
+          "BatteryCharging1",
+          "BatteryFull",
+          "BatteryLow0",
+          "BatteryLow1",
+          "BatteryPlugin",
+          "DeviceTree",
+          "KernelCache",
+          "LLB",
+          "OS",
+          "RecoveryMode",
+          "RestoreDeviceTree",
+          "RestoreKernelCache",
+          "RestoreLogo",
+          "RestoreRamDisk",
+          "iBEC",
+          "iBSS",
+          "iBoot"
+        ],
+        "kernelcache": {
+          "KernelCache": {
+            "path": "kernelcache.release.n94",
+            "digest": "9666bccae4c1e62b8efb0dfb3efa8436ad5d8425"
+          },
+          "RestoreKernelCache": {
+            "path": "kernelcache.release.n94",
+            "digest": "9666bccae4c1e62b8efb0dfb3efa8436ad5d8425"
+          }
+        }
+      },
+      {
+        "info": {
+          "DeviceClass": "n94ap",
+          "Variant": "Customer Upgrade Install (IPSW)",
+          "RestoreBehavior": "Update",
+          "BuildNumber": "10B329",
+          "BuildTrain": "BrightonMaps"
+        },
+        "manifest_keys": [
+          "AppleLogo",
+          "BasebandFirmware",
+          "BatteryCharging",
+          "BatteryCharging0",
+          "BatteryCharging1",
+          "BatteryFull",
+          "BatteryLow0",
+          "BatteryLow1",
+          "BatteryPlugin",
+          "DeviceTree",
+          "KernelCache",
+          "LLB",
+          "OS",
+          "RecoveryMode",
+          "RestoreDeviceTree",
+          "RestoreKernelCache",
+          "RestoreLogo",
+          "RestoreRamDisk",
+          "iBEC",
+          "iBSS",
+          "iBoot"
+        ],
+        "kernelcache": {
+          "KernelCache": {
+            "path": "kernelcache.release.n94",
+            "digest": "9666bccae4c1e62b8efb0dfb3efa8436ad5d8425"
+          },
+          "RestoreKernelCache": {
+            "path": "kernelcache.release.n94",
+            "digest": "9666bccae4c1e62b8efb0dfb3efa8436ad5d8425"
+          }
+        }
+      }
+    ]
+  },
+  "kernelcache_entries": [
+    "kernelcache.release.n94"
+  ],
+  "kernelcache_head": {
+    "entry": "kernelcache.release.n94",
+    "magic_hex": "33676d49",
+    "magic_ascii": "3gmI",
+    "prefix_hex": "33676d492451760010517600b84876006c6e726b4550595420000000040000006c6e726b0000000000000000000000000000000041544144cc477600b74776009a82bd10112caa32d289b941e7e77c530ad69f073ea44d0a90f29460da3f215ae1d5c2bdd2b8b127f2d52dfc648641f06f75937bda2f7e6ca00c285576d3ae3f5afcd64fdaebb8b100abfd59570537651981761e2599ab0b39f20faec93ea74c",
+    "mach_header": null,
+    "arch": "unparsed"
+  },
+  "cpu_class": {
+    "product": "iPhone4,1",
+    "isa": "armv7",
+    "detail": "Apple A5, 32-bit ARMv7 Cortex-A9 class"
+  },
+  "checks": {
+    "ios6": true,
+    "armv7_product": true,
+    "single_product": true,
+    "build_version": true,
+    "kernelcache": true
+  },
+  "architecture_note": "BuildManifest has no architecture key; the kernelcache is IMG3-wrapped ('3gmI') and its first 256 KiB is not a raw Mach-O header; iPhone4,1 is Apple A5, 32-bit ARMv7 Cortex-A9 class, matching mako's ARMv7-A Krait CPU class",
+  "available_images": [
+    {
+      "name": "iPhone4,1_6.1.3_10B329_Restore.ipsw",
+      "bytes": 965016471
+    }
+  ]
+}

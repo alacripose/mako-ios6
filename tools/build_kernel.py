@@ -1,0 +1,182 @@
+"""Measure the mako APQ8064 board inputs and the kernel build state.
+
+The xnu-hd2 tree is source only. Its README and SOURCE-AUDIT.md say a standalone
+rebuild needs an external Darwin/Mach-O ARM toolchain and generated XNU headers.
+This tool records the board file, checks the toolchain programs that actually
+exist here, and writes artifacts/receipts/kernel-build.json with the named
+refusal and the per-sub-item status.
+
+    python3 tools/build_kernel.py
+"""
+from __future__ import annotations
+
+import datetime
+import json
+import pathlib
+import shutil
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from blake3_pure import blake3  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+TREE = ROOT / "sources" / "xnu-hd2"
+BOARD_C = TREE / "xnu" / "pexpert" / "arm" / "pe_apq8064_mako.c"
+BOARD_H = TREE / "xnu" / "pexpert" / "arm" / "pe_apq8064_mako.h"
+FILES_ARM = TREE / "xnu" / "pexpert" / "conf" / "files.arm"
+README = TREE / "README.md"
+BUILD = ROOT / "build" / "kernelcache.mako"
+RECEIPT = ROOT / "artifacts" / "receipts" / "kernel-build.json"
+TOOLCHAINS = ("clang", "arm-linux-gnueabihf-gcc", "arm-none-eabi-gcc", "ld.lld", "xcodebuild")
+
+
+def now() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+
+
+def digest(path: pathlib.Path) -> str:
+    return "blake3:" + blake3(path.read_bytes()).hexdigest()
+
+
+def read_text(path: pathlib.Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
+
+def main() -> int:
+    if not BOARD_C.is_file() or not BOARD_H.is_file():
+        print(json.dumps({"ok": False, "refusal": "mako-board-file-absent"}, indent=2))
+        return 2
+    board_text = read_text(BOARD_C)
+    header_text = read_text(BOARD_H)
+    markers = {
+        "uart_base": "0x16340000U" in header_text,
+        "uart_baud": "115200U" in header_text,
+        "uart_tx_fifo": "MAKO_UART_TF 0x0070U" in header_text,
+        "gic_dist_base": "0x02000000U" in header_text,
+        "gic_cpu_base": "0x02002000U" in header_text,
+        "gic_frame_size": "MAKO_GIC_FRAME_SIZE 0x1000U" in header_text,
+        "timer_base": "0x0200A000U" in header_text,
+        "timer_cpu_offset": "MAKO_TIMER_CPU_OFFSET 0x80000U" in header_text,
+        "timer_clock_27mhz": "MAKO_TIMER_CLOCK_HZ 27000000U" in header_text,
+        "timer_dgt_base": "0x0208A000U" in header_text and "0x0024U" in header_text,
+        "timer_dgt_div4": "MAKO_DGT_CLK_DIV_4 0x00000003U" in header_text,
+        "timer_interrupts": "MAKO_INT_GPT0 18U" in header_text and "MAKO_INT_DGT0 19U" in header_text,
+        "ram_base": "MAKO_RAM_BASE 0x80000000ULL" in header_text,
+        "ram_size_2gib": "MAKO_RAM_SIZE 0x80000000ULL" in header_text,
+        "ramoops_reserved": "MAKO_RAMOOPS_RESERVED 0x88D00000ULL" in header_text,
+        "mdp4_base": "MAKO_MDP4_BASE 0x05100000U" in header_text,
+        "mdp4_size": "MAKO_MDP4_SIZE 0x000F0000U" in header_text,
+        "dsi0_base": "MAKO_DSI0_BASE 0x04700000U" in header_text,
+        "panel_size": "MAKO_PANEL_WIDTH 768U" in header_text and "MAKO_PANEL_HEIGHT 1280U" in header_text,
+        "touch_model": "Synaptics S7020A" in header_text,
+        "sdcc1_base": "MAKO_SDCC1_BASE 0x12400000U" in header_text,
+        "sdcc1_irq": "MAKO_SDCC1_IRQ_SPI 104U" in header_text,
+        "sdcc1_bam": "MAKO_SDCC1_BAM_BASE 0x12402000U" in header_text,
+        "files_arm_entry": "pe_apq8064_mako.c" in read_text(FILES_ARM),
+    }
+    available = {name: shutil.which(name) for name in TOOLCHAINS}
+    missing = [name for name, found in available.items() if not found]
+    readme = read_text(README)
+    source_only = "external Darwin/Mach-O ARM toolchain" in readme
+
+    built = BUILD.is_file()
+    if built:
+        build_state = "present"
+        refusal = None
+    else:
+        build_state = "blocked"
+        refusal = {
+            "code": "kernel-toolchain-absent",
+            "detail": "no Darwin/Mach-O ARM toolchain on the host: missing " + ", ".join(missing)
+                      + "; the xnu-hd2 tree is source only and also needs generated XNU headers",
+        }
+
+    subitems = {
+        "ram-map": {
+            "state": "evidence-present",
+            "evidence": [
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
+            ],
+            "detail": "mainline qcom-apq8064-lg-nexus4-mako.dts memory@80000000 reg <0x80000000 0x80000000> = 2 GiB; ramoops reserved at 0x88d00000; board presents one 2 GiB range with the reserved hole noted",
+        },
+        "timer-gic": {
+            "state": "evidence-present",
+            "evidence": [
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
+            ],
+            "detail": "qcom,msm-qgic2 GIC at 0x02000000/0x02002000 (0x1000 each); KPSS timer 0x0200a000 size 0x100, clock-frequency 27 MHz, cpu-offset 0x80000; GPT0 0x0200a004 32768 Hz PPI2 (IRQ 18), CPU0 DGT0 0x0208a024 27MHz/4=6.75 MHz PPI3 (IRQ 19); board uses DGT0 for timebase and compare",
+        },
+        "uart-console": {
+            "state": "evidence-present",
+            "evidence": [
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
+            ],
+            "detail": "gsbi4_serial serial@16340000 size 0x100, GIC_SPI 152, stdout-path serial2:115200n8; mainline msm_serial UARTDM TF=0x70 SR=0x08; board maps 0x16340000 and writes TX FIFO on the bootloader-configured 115200n8 line",
+        },
+        "mdp-panel": {
+            "state": "refused",
+            "code": "mdp-panel-timings-absent",
+            "evidence": [
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
+            ],
+            "detail": "MDP4 0x05100000 size 0xf0000 GIC_SPI 75 and DSI0 0x04700000 size 0x200 verified from mainline dtsi; LG LH467WX1 768x1280 (1280x768 WXGA IPS) panel verified via iFixit/LG/Lineage; panel init registers and timings absent, framebuffer_init is a named no-op",
+        },
+        "touch": {
+            "state": "refused",
+            "code": "mako-touch-bus-irq-absent",
+            "evidence": [
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
+            ],
+            "detail": "Synaptics S7020A ClearPad verified via iFixit teardown and LG service manual (TOUCH_I2C_SDA/SCL, TOUCH_INT_N); I2C controller base, slave address and GPIO IRQ number absent",
+        },
+        "sdcc": {
+            "state": "evidence-present",
+            "evidence": [
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+                "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
+            ],
+            "detail": "SDCC1 mmc@12400000 size 0x2000 GIC_SPI 104, BAM 0x12402000 GIC_SPI 98, mako dts &sdcc1 status okay; board records constants, no clock or card-detect driver yet",
+        },
+    }
+    receipt = {
+        "schema": "mako.kernel-build/1",
+        "at": now(),
+        "tree": "sources/xnu-hd2",
+        "source_only": source_only,
+        "board": {
+            "source": str(BOARD_C.relative_to(ROOT)),
+            "source_bytes": BOARD_C.stat().st_size,
+            "source_digest": digest(BOARD_C),
+            "header": str(BOARD_H.relative_to(ROOT)),
+            "header_bytes": BOARD_H.stat().st_size,
+            "header_digest": digest(BOARD_H),
+            "markers": markers,
+            "markers_ok": all(markers.values()),
+            "files_arm_entry": markers["files_arm_entry"],
+        },
+        "build": {
+            "path": str(BUILD.relative_to(ROOT)),
+            "state": build_state,
+            "bytes": BUILD.stat().st_size if built else 0,
+            "digest": digest(BUILD) if built else None,
+            "toolchains": available,
+        },
+        "refusal": refusal,
+        "subitems": subitems,
+    }
+    RECEIPT.parent.mkdir(parents=True, exist_ok=True)
+    RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(receipt, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

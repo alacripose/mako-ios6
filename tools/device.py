@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import socket
 import subprocess
 import sys
 
@@ -39,6 +40,86 @@ class Refused(Exception):
         return {"code": self.code, "detail": self.detail}
 
 
+def _recv_exact(sock: socket.socket, count: int) -> bytes:
+    data = bytearray()
+    while len(data) < count:
+        chunk = sock.recv(count - len(data))
+        if not chunk:
+            raise RuntimeError("adb server closed the socket")
+        data.extend(chunk)
+    return bytes(data)
+
+
+def _tcp_send(sock: socket.socket, payload: bytes) -> None:
+    sock.sendall(f"{len(payload):04x}".encode("ascii") + payload)
+    status = _recv_exact(sock, 4)
+    if status == b"OKAY":
+        return
+    if status == b"FAIL":
+        length = int(_recv_exact(sock, 4).decode("ascii"), 16)
+        message = _recv_exact(sock, length).decode("utf-8", "replace")
+        raise RuntimeError(f"adb server refused the request: {message}")
+    raise RuntimeError(f"adb server sent unexpected status {status!r}")
+
+
+def _adb_hosts() -> list[str]:
+    """Loopback first, then the WSL2 host resolver address for a Windows-side adb server."""
+    hosts = ["127.0.0.1", "::1"]
+    try:
+        for line in pathlib.Path("/etc/resolv.conf").read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.startswith("nameserver"):
+                fields = line.split()
+                if len(fields) > 1 and fields[1] not in hosts:
+                    hosts.append(fields[1])
+    except OSError:
+        pass
+    return hosts
+
+
+def _adb_connect(timeout: float = 10.0) -> socket.socket:
+    last: OSError | None = None
+    for host in _adb_hosts():
+        try:
+            sock = socket.create_connection((host, 5037), timeout=2.0)
+            sock.settimeout(timeout)
+            return sock
+        except OSError as error:
+            last = error
+    raise OSError(2, f"no adb server reached on 5037 ({last})")
+
+
+def _adb_tcp_devices() -> str:
+    with _adb_connect() as sock:
+        _tcp_send(sock, b"host:devices-l")
+        length = int(_recv_exact(sock, 4).decode("ascii"), 16)
+        return _recv_exact(sock, length).decode("utf-8", "replace")
+
+
+def _adb_tcp_shell(serial: str, command: str, timeout: float) -> str:
+    with _adb_connect(timeout) as sock:
+        _tcp_send(sock, f"host:transport:{serial}".encode("utf-8"))
+        _tcp_send(sock, f"shell:{command}".encode("utf-8"))
+        chunks: list[bytes] = []
+        while True:
+            try:
+                chunk = sock.recv(65536)
+            except socket.timeout:
+                break
+            if not chunk:
+                break
+            chunks.append(chunk)
+        return b"".join(chunks).decode("utf-8", "replace")
+
+
+def _shell_text(serial: str, command: str, timeout: float = 20.0) -> str:
+    """Talk to the local adb server over TCP when WSL cannot execute adb.exe."""
+    try:
+        return _adb_tcp_shell(serial, command, timeout)
+    except (OSError, RuntimeError, ValueError):
+        done = _run(ADB, ["-s", serial, "shell", command], timeout)
+        return done.stdout
+
+
 def _run(tool: pathlib.Path, args: list[str], timeout: float = 20.0) -> subprocess.CompletedProcess:
     if not tool.is_file():
         raise Refused("adb-absent", f"{tool} is not installed; run tools/fetch_tools.py")
@@ -46,13 +127,11 @@ def _run(tool: pathlib.Path, args: list[str], timeout: float = 20.0) -> subproce
                           timeout=timeout, errors="replace")
 
 
-def devices() -> list[dict]:
-    """Every serial adb lists, with its state, as adb prints it."""
-    done = _run(ADB, ["devices", "-l"])
+def _parse_devices(output: str) -> list[dict]:
     rows = []
-    for line in done.stdout.splitlines()[1:]:
+    for line in output.splitlines():
         line = line.strip()
-        if not line:
+        if not line or line.startswith("List of devices") or line.startswith("*"):
             continue
         head, _, rest = line.partition(" ")
         tokens = rest.split()
@@ -68,6 +147,25 @@ def devices() -> list[dict]:
                      "model": fields.get("model", ""), "product": fields.get("product", ""),
                      "transport_id": fields.get("transport_id", "")})
     return rows
+
+
+def devices() -> list[dict]:
+    """Every serial adb lists, with its state, as adb prints it.
+
+    Prefer the adb server on 127.0.0.1:5037 over TCP: the door script runs in WSL
+    where adb.exe is not executable (OSError errno 8), but the Windows adb server
+    speaks the same host protocol on localhost. Fall back to adb.exe directly.
+    """
+    try:
+        return _parse_devices(_adb_tcp_devices())
+    except (OSError, RuntimeError, ValueError):
+        try:
+            done = _run(ADB, ["devices", "-l"])
+        except OSError as error:
+            raise Refused("adb-exec-failed",
+                          f"{ADB} could not run here ({error}) and the adb server on "
+                          "127.0.0.1:5037 did not answer; start adb server on Windows")
+        return _parse_devices(done.stdout)
 
 
 def attached(require_model: bool = True) -> dict:
@@ -104,9 +202,9 @@ def facts(serial: str) -> dict:
     keys = ("ro.product.device", "ro.product.model", "ro.build.version.release",
             "ro.build.version.sdk", "ro.board.platform", "ro.bootloader", "ro.serialno",
             "ro.debuggable", "ro.secure")
-    done = _run(ADB, ["-s", serial, "shell", "getprop"])
+    output = _shell_text(serial, "getprop")
     props = {}
-    for line in done.stdout.splitlines():
+    for line in output.splitlines():
         line = line.strip()
         if not line.startswith("[") or "]: [" not in line:
             continue
@@ -120,7 +218,10 @@ FASTBOOT_RECEIPT = ROOT / "artifacts" / "receipts" / "fastboot-status.json"
 
 def fastboot_state() -> dict:
     """The bootloader, read back rather than assumed."""
-    done = _run(FASTBOOT, ["devices"], timeout=15.0)
+    try:
+        done = _run(FASTBOOT, ["devices"], timeout=15.0)
+    except OSError as error:
+        raise Refused("fastboot-exec-failed", f"{FASTBOOT} could not run here: {error}")
     attached_rows = [line.split("\t") for line in done.stdout.splitlines() if line.strip()]
     return {"devices": [{"serial": row[0], "mode": row[1] if len(row) > 1 else ""}
                         for row in attached_rows]}
@@ -131,7 +232,10 @@ def fastboot_vars() -> dict:
 
     Every value here came from the bootloader in this call; a missing key stays missing.
     """
-    done = _run(FASTBOOT, ["getvar", "all"], timeout=30.0)
+    try:
+        done = _run(FASTBOOT, ["getvar", "all"], timeout=30.0)
+    except OSError as error:
+        raise Refused("fastboot-exec-failed", f"{FASTBOOT} could not run here: {error}")
     values = {}
     for line in (done.stdout + done.stderr).splitlines():
         line = line.strip()
@@ -198,9 +302,8 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(facts(attached()["serial"]), indent=2))
             return 0
         if args.command == "shell":
-            done = _run(ADB, ["-s", attached()["serial"], "shell", args.argument or "true"], 60.0)
-            print(done.stdout)
-            return done.returncode
+            print(_shell_text(attached()["serial"], args.argument or "true", 60.0))
+            return 0
         if args.command == "fastboot":
             report = fastboot_status()
             print(json.dumps(report, indent=2))

@@ -1,0 +1,15 @@
+{
+  "app": "mako",
+  "app_standard": "popit.app/2",
+  "digest": "blake3:571a9fa28f1ee2bf0bbc5c4be2617314ebfd415fd9e066622f7a10e82f892494",
+  "driver": "cua-chat",
+  "identity": "app-mako@2+blake3:571a9fa28f1ee2bf0bbc5c4be2617314ebfd415fd9e066622f7a10e82f892494",
+  "payload_digest": "blake3:4da9f33b25209e877051499480664ef087deb2f6092dd55b6c70baae4e1162c4",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQAS0lRuoXic9DX43Gb77+n9KFjqAsyEERuHGGVhqjlk=\n-----END PUBLIC KEY-----",
+  "published_at": "2026-12-17T21:57:18Z",
+  "revision": 2,
+  "schema": "popit.app-package/2",
+  "signature": "x41l1l/4X8k4lXeQOIjpohLED4fGHjpjd98OGyxSVFsPsmawzmooZewtrcrXXj+6UZoBqWptFL0468BiZ/2OAA==",
+  "signature_algorithm": "ed25519",
+  "ui_audit": "pending"
+}

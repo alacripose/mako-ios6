@@ -134,18 +134,18 @@ def render() -> str:
   <code>https://127.0.0.1:5212/toast.html?window=mako</code></p>
 
   <h2>Where the port stands</h2>
-  <p>The phone answers adb as <code>mako</code>, root is available, and the bootloader is
-  unlocked. The kernel side has a real source base: the 32-bit ARMv7 XNU tree the HTC HD2 port
-  works from, which carries board support for Qualcomm MSM8960-family hardware and a
-  <code>QSD8250_LEO</code> board. mako is APQ8064, so it needs its own board file and its own
-  display, touch and storage paths.</p>
+  <p>The phone answers the adb route as <code>mako</code> and the bootloader is unlocked. The
+  APQ8064 board now carries verified RAM, GIC, timer, UART and SDCC values, with named refusals
+  for panel timings and touch bus or IRQ. The iPhone4,1 iOS 6.1.3 restore image BuildManifest
+  has been read; it is a 32-bit ARMv7 Apple A5 product, not a mako kernel. The kernel build
+  still needs a Darwin or Mach-O ARM toolchain and generated headers.</p>
   <p class="muted">Nothing here claims a boot. The stage table says which artifact is missing for
   the next one.</p>
 
   <h2>Evidence</h2>
   <ul>
     <li><code>artifacts/receipts/device-status.json</code>, <code>fastboot-status.json</code>,
-      <code>port-status.json</code></li>
+      <code>port-status.json</code>, <code>kernel-build.json</code>, <code>ipsw-status.json</code></li>
     <li><code>data/probes/</code> — one file per measurement</li>
     <li><code>logs/authority/</code> — dated instructions and what was measured against them</li>
     <li><code>ledger/ledger.jsonl</code> — every refused stage, with its artifact</li>

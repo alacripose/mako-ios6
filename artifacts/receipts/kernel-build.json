@@ -1,0 +1,111 @@
+{
+  "schema": "mako.kernel-build/1",
+  "at": "2026-12-17T22:46:57+00:00",
+  "tree": "sources/xnu-hd2",
+  "source_only": true,
+  "board": {
+    "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
+    "source_bytes": 12187,
+    "source_digest": "blake3:12fa61ea00899a20cce0d453d3a0cfcc20f9c592f1ec4952a71c9dece355c250",
+    "header": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+    "header_bytes": 3773,
+    "header_digest": "blake3:ac389af7521450ada12d7451520d9812bce23bbe3e9e1b37faa2014b2aa79077",
+    "markers": {
+      "uart_base": true,
+      "uart_baud": true,
+      "uart_tx_fifo": true,
+      "gic_dist_base": true,
+      "gic_cpu_base": true,
+      "gic_frame_size": true,
+      "timer_base": true,
+      "timer_cpu_offset": true,
+      "timer_clock_27mhz": true,
+      "timer_dgt_base": true,
+      "timer_dgt_div4": true,
+      "timer_interrupts": true,
+      "ram_base": true,
+      "ram_size_2gib": true,
+      "ramoops_reserved": true,
+      "mdp4_base": true,
+      "mdp4_size": true,
+      "dsi0_base": true,
+      "panel_size": true,
+      "touch_model": true,
+      "sdcc1_base": true,
+      "sdcc1_irq": true,
+      "sdcc1_bam": true,
+      "files_arm_entry": true
+    },
+    "markers_ok": true,
+    "files_arm_entry": true
+  },
+  "build": {
+    "path": "build/kernelcache.mako",
+    "state": "blocked",
+    "bytes": 0,
+    "digest": null,
+    "toolchains": {
+      "clang": null,
+      "arm-linux-gnueabihf-gcc": null,
+      "arm-none-eabi-gcc": null,
+      "ld.lld": null,
+      "xcodebuild": null
+    }
+  },
+  "refusal": {
+    "code": "kernel-toolchain-absent",
+    "detail": "no Darwin/Mach-O ARM toolchain on the host: missing clang, arm-linux-gnueabihf-gcc, arm-none-eabi-gcc, ld.lld, xcodebuild; the xnu-hd2 tree is source only and also needs generated XNU headers"
+  },
+  "subitems": {
+    "ram-map": {
+      "state": "evidence-present",
+      "evidence": [
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
+      ],
+      "detail": "mainline qcom-apq8064-lg-nexus4-mako.dts memory@80000000 reg <0x80000000 0x80000000> = 2 GiB; ramoops reserved at 0x88d00000; board presents one 2 GiB range with the reserved hole noted"
+    },
+    "timer-gic": {
+      "state": "evidence-present",
+      "evidence": [
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
+      ],
+      "detail": "qcom,msm-qgic2 GIC at 0x02000000/0x02002000 (0x1000 each); KPSS timer 0x0200a000 size 0x100, clock-frequency 27 MHz, cpu-offset 0x80000; GPT0 0x0200a004 32768 Hz PPI2 (IRQ 18), CPU0 DGT0 0x0208a024 27MHz/4=6.75 MHz PPI3 (IRQ 19); board uses DGT0 for timebase and compare"
+    },
+    "uart-console": {
+      "state": "evidence-present",
+      "evidence": [
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
+      ],
+      "detail": "gsbi4_serial serial@16340000 size 0x100, GIC_SPI 152, stdout-path serial2:115200n8; mainline msm_serial UARTDM TF=0x70 SR=0x08; board maps 0x16340000 and writes TX FIFO on the bootloader-configured 115200n8 line"
+    },
+    "mdp-panel": {
+      "state": "refused",
+      "code": "mdp-panel-timings-absent",
+      "evidence": [
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
+      ],
+      "detail": "MDP4 0x05100000 size 0xf0000 GIC_SPI 75 and DSI0 0x04700000 size 0x200 verified from mainline dtsi; LG LH467WX1 768x1280 (1280x768 WXGA IPS) panel verified via iFixit/LG/Lineage; panel init registers and timings absent, framebuffer_init is a named no-op"
+    },
+    "touch": {
+      "state": "refused",
+      "code": "mako-touch-bus-irq-absent",
+      "evidence": [
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
+      ],
+      "detail": "Synaptics S7020A ClearPad verified via iFixit teardown and LG service manual (TOUCH_I2C_SDA/SCL, TOUCH_INT_N); I2C controller base, slave address and GPIO IRQ number absent"
+    },
+    "sdcc": {
+      "state": "evidence-present",
+      "evidence": [
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
+        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
+      ],
+      "detail": "SDCC1 mmc@12400000 size 0x2000 GIC_SPI 104, BAM 0x12402000 GIC_SPI 98, mako dts &sdcc1 status okay; board records constants, no clock or card-detect driver yet"
+    }
+  }
+}

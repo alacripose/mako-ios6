@@ -1,12 +1,12 @@
 {
   "apps": {
     "mako": {
-      "digest": "blake3:92ef806cb99da8517f3d26fb11784b8df796d64525ebfb50abe9934687720db6",
-      "identity": "app-mako@1+blake3:92ef806cb99da8517f3d26fb11784b8df796d64525ebfb50abe9934687720db6",
-      "package": "F:\\Documents\\mako-ios6\\packages\\app-mako@1",
-      "payload_digest": "blake3:21a8cf1d99a73b4580d9759d34336af4c46682a99c101e11cf8607b36a3d94d1",
-      "published_at": "2026-11-25T23:14:15Z",
-      "revision": 1,
+      "digest": "blake3:6242a43224d40d2c752f1a6a6c8967877e97e8fc8b7cde3de1f088495dafc49f",
+      "identity": "app-mako@3+blake3:6242a43224d40d2c752f1a6a6c8967877e97e8fc8b7cde3de1f088495dafc49f",
+      "package": "/mnt/f/Documents/mako-ios6/packages/app-mako@3",
+      "payload_digest": "blake3:4da9f33b25209e877051499480664ef087deb2f6092dd55b6c70baae4e1162c4",
+      "published_at": "2026-12-17T22:56:17Z",
+      "revision": 3,
       "ui_audit": "pending"
     }
   },

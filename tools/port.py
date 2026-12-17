@@ -19,11 +19,15 @@ import argparse
 import datetime
 import json
 import pathlib
+import plistlib
+import struct
 import subprocess
 import sys
+import zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import device  # noqa: E402
+from blake3_pure import blake3  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RECEIPT = ROOT / "artifacts" / "receipts" / "port-status.json"
@@ -34,6 +38,7 @@ SHIM_SOURCE = ROOT / "shim"
 SHIM_IMAGE = ROOT / "build" / "shim-mako.img"
 IMAGES = ROOT / "images"
 NEXT_STEP = ROOT / "docs" / "NEXT-STEP.md"
+IPSW_RECEIPT = ROOT / "artifacts" / "receipts" / "ipsw-status.json"
 
 
 def now() -> str:
@@ -59,9 +64,11 @@ def stage_device() -> dict:
                 "detail": "run tools/device.py status", "evidence": []}
     if report.get("device"):
         facts = report.get("facts") or {}
+        release = facts.get("ro.build.version.release")
+        platform = facts.get("ro.board.platform") or "mako"
+        version = f"Android {release}" if release else "Android route answered"
         return {"state": "passed", "evidence": ["artifacts/receipts/device-status.json"],
-                "detail": f"{report['device']['serial']} · Android {facts.get('ro.build.version.release', '?')} "
-                          f"· {facts.get('ro.board.platform', '?')}"}
+                "detail": f"{report['device']['serial']} · {version} · {platform}"}
     refusal = report.get("refusal") or {}
     return {"state": "refused", "code": refusal.get("code", "device-not-enumerated"),
             "detail": refusal.get("detail", ""), "evidence": ["artifacts/receipts/device-status.json"]}
@@ -141,15 +148,150 @@ def stage_kernel() -> dict:
             "detail": "no XNU source is vendored in sources/", "evidence": []}
 
 
+def jsonable(value):
+    if isinstance(value, bytes):
+        return value.hex()
+    if isinstance(value, dict):
+        return {str(key): jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [jsonable(item) for item in value]
+    if isinstance(value, (str, int, float, bool)) or value is None:
+        return value
+    return str(value)
+
+
+def read_ipsw(image: pathlib.Path) -> dict:
+    report = {"schema": "mako.ipsw-status/1", "at": now(),
+              "image": str(image.relative_to(ROOT)), "bytes": image.stat().st_size,
+              "state": "blocked", "code": "userspace-unmeasured", "detail": ""}
+    try:
+        with zipfile.ZipFile(image) as archive:
+            names = archive.namelist()
+            report["zip_entries"] = len(names)
+            manifest_name = next((name for name in names if name == "BuildManifest.plist"
+                                  or name.endswith("/BuildManifest.plist")), None)
+            if manifest_name is None:
+                report.update({"state": "refused", "code": "ipsw-buildmanifest-absent",
+                               "detail": "the archive has no BuildManifest.plist"})
+                return report
+            raw = archive.read(manifest_name)
+            report["build_manifest"] = {"entry": manifest_name, "bytes": len(raw),
+                                        "digest": "blake3:" + blake3(raw).hexdigest()}
+            manifest = plistlib.loads(raw)
+            report["top_level_keys"] = sorted(str(key) for key in manifest.keys())
+            product_version = str(manifest.get("ProductVersion") or "")
+            build_version = str(manifest.get("ProductBuildVersion") or "")
+            supported = [str(item) for item in (manifest.get("SupportedProductTypes") or [])]
+            identities = []
+            for row in manifest.get("BuildIdentities") or []:
+                info = row.get("Info") or {}
+                entries = row.get("Manifest") or {}
+                kernel = {}
+                for key, value in entries.items():
+                    value = value or {}
+                    entry_info = value.get("Info") or {}
+                    path = str(entry_info.get("Path") or "")
+                    if "kernelcache" in str(key).lower() or "kernelcache" in path.lower():
+                        kernel[str(key)] = {"path": path, "digest": jsonable(value.get("Digest"))}
+                identities.append({
+                    "info": {key: jsonable(info.get(key)) for key in
+                             ("DeviceClass", "Variant", "RestoreBehavior", "BuildNumber", "BuildTrain",
+                              "ApBoardID", "ApChipID", "ProductType", "OSVersion") if key in info},
+                    "manifest_keys": sorted(entries.keys()),
+                    "kernelcache": kernel,
+                })
+            report["manifest"] = {"product_version": product_version,
+                                  "product_build_version": build_version,
+                                  "supported_product_types": supported,
+                                  "identities": identities}
+            report["kernelcache_entries"] = [name for name in names if "kernelcache" in name.lower()][:10]
+            architecture = None
+            if report["kernelcache_entries"]:
+                kernel_name = report["kernelcache_entries"][0]
+                macho_magics = ((b"\xfe\xed\xfa\xce", ">"), (b"\xfe\xed\xfa\xcf", ">"),
+                                (b"\xce\xfa\xed\xfe", "<"), (b"\xcf\xfa\xed\xfe", "<"))
+                found = None
+                with archive.open(kernel_name) as kernel_file:
+                    head = kernel_file.read(262144)
+                for magic, endian in macho_magics:
+                    offset = head.find(magic)
+                    if offset >= 0:
+                        cputype, cpusubtype = struct.unpack(endian + "II",
+                                                            head[offset + 4:offset + 12])
+                        arch = ("ARMv7s" if cputype == 12 and cpusubtype == 11 else
+                                "ARMv7" if cputype == 12 and cpusubtype in (9, 10, 12) else
+                                f"cputype={cputype} cpusubtype={cpusubtype}")
+                        found = {"offset": offset, "magic_hex": magic.hex(),
+                                 "cputype": cputype, "cpusubtype": cpusubtype, "arch": arch}
+                        architecture = arch
+                        break
+                report["kernelcache_head"] = {"entry": kernel_name,
+                                              "magic_hex": head[:4].hex(),
+                                              "magic_ascii": head[:4].decode("latin1"),
+                                              "prefix_hex": head[:160].hex(),
+                                              "mach_header": found,
+                                              "arch": architecture or "unparsed"}
+            product = supported[0] if len(supported) == 1 else ""
+            cpu_map = {
+                "iPhone4,1": ("armv7", "Apple A5, 32-bit ARMv7 Cortex-A9 class"),
+                "iPhone5,2": ("armv7s", "Apple A6, 32-bit ARMv7s"),
+            }
+            cpu_isa, cpu_detail = cpu_map.get(product, ("unknown", "unrecognized Apple product"))
+            report["cpu_class"] = {"product": product, "isa": cpu_isa, "detail": cpu_detail}
+            checks = {
+                "ios6": product_version.startswith("6."),
+                "armv7_product": cpu_isa == "armv7",
+                "single_product": bool(product),
+                "build_version": bool(build_version),
+                "kernelcache": bool(report["kernelcache_entries"]),
+            }
+            report["checks"] = checks
+            manifest_note = ("BuildManifest has no architecture key; the kernelcache is "
+                             "IMG3-wrapped ('3gmI') and its first 256 KiB is not a raw Mach-O header")
+            if product == "iPhone4,1":
+                report["architecture_note"] = (
+                    manifest_note + "; iPhone4,1 is Apple A5, 32-bit ARMv7 Cortex-A9 class, "
+                    "matching mako's ARMv7-A Krait CPU class")
+            elif product == "iPhone5,2":
+                report["architecture_note"] = (
+                    manifest_note + "; iPhone5,2 is Apple A6, 32-bit ARMv7s, the wrong CPU class "
+                    "for mako's ARMv7-A Krait")
+            else:
+                report["architecture_note"] = manifest_note + "; cpu class is not established by the manifest"
+            if all(checks.values()):
+                report.update({"state": "passed", "code": "userspace-staged",
+                               "detail": (f"{image.name}: iOS {product_version} ({build_version}), "
+                                          f"product {product}, {cpu_detail}, BuildManifest read "
+                                          f"with {len(identities)} identities and "
+                                          f"{len(report['kernelcache_entries'])} kernelcache entries; "
+                                          "architecture not in manifest")})
+            else:
+                if not checks["armv7_product"] and product:
+                    detail = (f"{product} is {cpu_isa} ({cpu_detail}), not the ARMv7-A CPU class "
+                              "of mako (Krait); expected an iPhone4,1 ARMv7 restore image")
+                else:
+                    failed = [key for key, ok in checks.items() if not ok]
+                    detail = f"BuildManifest/IPSW checks failed: {', '.join(failed)}"
+                report.update({"state": "refused", "code": "ipsw-not-armv7-ios6", "detail": detail})
+    except (OSError, zipfile.BadZipFile, plistlib.InvalidFileException, ValueError) as error:
+        report.update({"state": "refused", "code": "ipsw-unreadable", "detail": str(error)})
+    return report
+
+
 def stage_userspace() -> dict:
-    image = newest("*.ipsw")
-    if image is None:
+    images = sorted(IMAGES.glob("*.ipsw")) if IMAGES.is_dir() else []
+    if not images:
         return {"state": "refused", "code": "ipsw-absent",
                 "detail": "no iOS 6 system image in images/; the owner supplies one",
                 "evidence": []}
-    return {"state": "blocked", "code": "userspace-unmeasured",
-            "detail": f"{image.name} is present; its BuildManifest has not been read for an "
-                      "ARMv7 iOS 6 device", "evidence": [str(image.relative_to(ROOT))]}
+    image = next((item for item in images if "iPhone4,1" in item.name), images[-1])
+    report = read_ipsw(image)
+    report["available_images"] = [{"name": item.name, "bytes": item.stat().st_size}
+                                 for item in images]
+    IPSW_RECEIPT.parent.mkdir(parents=True, exist_ok=True)
+    IPSW_RECEIPT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return {"state": report["state"], "code": report["code"], "detail": report["detail"],
+            "evidence": [str(image.relative_to(ROOT)), str(IPSW_RECEIPT.relative_to(ROOT))]}
 
 
 def stage_boot() -> dict:
