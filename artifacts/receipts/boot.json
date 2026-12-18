@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-18T04:08:27Z",
+  "at": "2026-12-18T06:40:38Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "boot-watchdog-reset",
-  "detail": "final marker boot captured at 60 fps from the OBS virtual camera (Ala iPhone camera view): fastboot boot OKAY; camera frames: M0 all white at 2.267 s; M1 left half white (phone top) at 4.317 s; M2 right half white (phone bottom) at 5.100 s for 8 clean frames (0.133 s); M3 bottom half white (phone left) at 5.683 s; M4 top half white (phone right) at 6.250 s, held 959 frames (15.983 s) until the 20 s APCS watchdog reset at 22.233 s; adb mako online 40 s after boot and sys.boot_completed=1 78 s after boot; M4 is the arm_vm_init exit marker, so the kernel got through the early MMU fix, arm_init and arm_vm_init; the next code after M4 is the return from arm_vm_init then kernel_early_bootstrap() at arm_init.c:181, with no further marker before reset; XNU did not reach SpringBoard",
+  "code": "mako-gic-read-block",
+  "detail": "next fault localized after M4: markers M13-M21 paint and the second UART map/read succeeds; the next GIC distributor/CPU register read with the kernel MMU on does not return and the last marker (M16) holds until the 20 s APCS watchdog reset. Last usable captures are run20-run22 (60 fps from OBS virtual camera, Ala iPhone camera view). Runs 23-31 ruled out NS-bit, TRE, shared-device PTE and L1 section experiments; marker M15/M16/M22 are also used in pexpert/arm/common/pe_armsupport.c, so collision is recorded in the probe note. Run33 was cut off at 5.5 s and run34 was black because the iPhone camera battery died. The final cleanup image was built through Debian but not booted because the camera is dead; camera must charge before the next 60 fps capture. XNU did not reach SpringBoard.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:c48d0e132aabed3ea7c245e9c3ac80f5acb03aef2a14cc6c046cd06a1a93c4ed",
-  "image_sha256": "fa378c015dbefc6836a6c2c87b92936d15a7ca7c23d0b09db809c8c5114f8df0",
+  "image_blake3": "blake3:0118124938c45afaf598eddbfaffd825fcd70ecf5bddb09a51d6d23452a5031d",
+  "image_sha256": "587c1d548dd0df1dcbab813c84369b0a569d5674d7ef2827491f9458dac94f34",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:9e5b551cb60952095e2fb190acf166a6523ad892381b543bd925c9b9cf80a57a",
-  "kernel_sha256": "ac125b02fc847dc4c584f958aa6286d02c62fae4e05e11d786acd1fd3b889339",
+  "kernel_blake3": "blake3:de1c7476ef1284b7f6f8fecade53eed60a0aa994ff00ef7ed811b785a5c95571",
+  "kernel_sha256": "ccec509bb84ed9244394779fc642fb36053c8dec85c9f5bc9fe9551cd448b1d7",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9957376,
@@ -31,8 +31,8 @@
     "virt_base": "0x80000000",
     "entry_va": "0x8011a8e0",
     "entry_phys": "0x8041a8e0",
-    "bootargs_phys": "0x80c7e000",
-    "bootargs_virt_after_mmu": "0x8097e000",
+    "bootargs_phys": "0x80c7f000",
+    "bootargs_virt_after_mmu": "0x8097f000",
     "top_of_kernel_data_phys": "0x80c80000",
     "mem_size": "0x08000000",
     "kernel_phys": "0x80301000"
@@ -151,6 +151,19 @@
         "sys_boot_completed": "78 s after boot"
       },
       "recovered": true
+    },
+    {
+      "n": 33,
+      "image_sha256": "587c1d548dd0df1dcbab813c84369b0a569d5674d7ef2827491f9458dac94f34",
+      "result": "camera-died-mid-capture",
+      "fault": "iPhone camera battery died at 5.5 s; frames before that showed M0/M1 only",
+      "note": "else-branch marker changed to M19; result not visible"
+    },
+    {
+      "n": 34,
+      "image_sha256": "587c1d548dd0df1dcbab813c84369b0a569d5674d7ef2827491f9458dac94f34",
+      "result": "camera-dead-black",
+      "fault": "iPhone camera battery dead; all frames black"
     }
   ],
   "screen_observation": {
@@ -240,5 +253,16 @@
     "next_code_after_last_marker": "return from arm_vm_init then kernel_early_bootstrap() at arm_init.c:181; no later marker before the watchdog reset, so the next fault lies in that path",
     "usb": "adb mako online 40 s after boot; sys.boot_completed=1 78 s after boot",
     "phone_final": "Android sys.boot_completed=1; adb state=device"
+  },
+  "observe_fault": {
+    "runs": [
+      "artifacts/obs/run20.mp4",
+      "artifacts/obs/run21.mp4",
+      "artifacts/obs/run22.mp4"
+    ],
+    "last_usable_marker": "M16 after second UART map/read",
+    "blocked_at": "GIC distributor/CPU register read with MMU on",
+    "watchdog_reset_seconds": 20,
+    "camera_note": "run33 video stopped at 5.5 s and run34 was black because the iPhone camera died"
   }
 }

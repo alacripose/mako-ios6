@@ -1,69 +1,69 @@
 {
   "schema": "mako.boot-image/1",
   "kernel": "/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys",
-  "kernel_bytes": 9654440,
-  "kernel_sha256": "ac125b02fc847dc4c584f958aa6286d02c62fae4e05e11d786acd1fd3b889339",
+  "kernel_bytes": 9658628,
+  "kernel_sha256": "ccec509bb84ed9244394779fc642fb36053c8dec85c9f5bc9fe9551cd448b1d7",
   "segments": [
     {
       "name": "__TEXT",
       "vmaddr": 2147487744,
-      "vmsize": 6676480,
+      "vmsize": 6680576,
       "fileoff": 0,
-      "filesize": 6676480
+      "filesize": 6680576
     },
     {
       "name": "__DATA",
-      "vmaddr": 2154164224,
+      "vmaddr": 2154168320,
       "vmsize": 466944,
-      "fileoff": 6676480,
+      "fileoff": 6680576,
       "filesize": 172032
     },
     {
       "name": "__KLD",
-      "vmaddr": 2154631168,
+      "vmaddr": 2154635264,
       "vmsize": 8192,
-      "fileoff": 6852608,
+      "fileoff": 6856704,
       "filesize": 8192
     },
     {
       "name": "__LAST",
-      "vmaddr": 2154639360,
+      "vmaddr": 2154643456,
       "vmsize": 0,
       "fileoff": 0,
       "filesize": 0
     },
     {
       "name": "__PRELINK_TEXT",
-      "vmaddr": 2154639360,
+      "vmaddr": 2154643456,
       "vmsize": 0,
-      "fileoff": 6860800,
+      "fileoff": 6864896,
       "filesize": 0
     },
     {
       "name": "__PRELINK_STATE",
-      "vmaddr": 2154639360,
+      "vmaddr": 2154643456,
       "vmsize": 0,
-      "fileoff": 6860800,
+      "fileoff": 6864896,
       "filesize": 0
     },
     {
       "name": "__PRELINK_INFO",
-      "vmaddr": 2154639360,
+      "vmaddr": 2154643456,
       "vmsize": 0,
-      "fileoff": 6860800,
+      "fileoff": 6864896,
       "filesize": 0
     },
     {
       "name": "__LINKEDIT",
-      "vmaddr": 2154639360,
+      "vmaddr": 2154643456,
       "vmsize": 2797568,
-      "fileoff": 6860800,
-      "filesize": 2793640
+      "fileoff": 6864896,
+      "filesize": 2793732
     }
   ],
   "base": "0x80001000",
-  "end": "0x8097e000",
-  "flat_image_bytes": 9949184,
+  "end": "0x8097f000",
+  "flat_image_bytes": 9953280,
   "link_base": "0x80001000",
   "boot_virt_base": "0x80000000",
   "boot_phys_base": "0x80300000",
@@ -72,15 +72,15 @@
   "kernel_phys": "0x80301000",
   "entry_va": "0x8011a8e0",
   "entry_phys": "0x8041a8e0",
-  "bootargs_phys": "0x80c7e000",
-  "bootargs_virt_after_mmu": "0x8097e000",
+  "bootargs_phys": "0x80c7f000",
+  "bootargs_virt_after_mmu": "0x8097f000",
   "top_of_kernel_data_phys": "0x80c80000",
   "mem_size": "0x08000000",
   "trampoline_bytes": 784,
-  "trampoline_sha256": "3040916e9405d0d99d71c62c231367556d8b76e6407849dbf9843b9a42f6e541",
+  "trampoline_sha256": "d6b5e2d7f45a837545a81b8f5995b51f216046f164c5fa4a140aa2643f56075c",
   "header": {
     "magic": "ANDROID!",
-    "kernel_size": 9957376,
+    "kernel_size": 9961472,
     "kernel_addr": "0x80300000",
     "ramdisk_size": 0,
     "ramdisk_addr": "0x81800000",
@@ -92,9 +92,7 @@
   },
   "image": {
     "path": "/home/alacrity/mako-toolchain/mako-ios6/build/mako-boot-test.img",
-    "bytes": 9959424,
-    "sha256": "fa378c015dbefc6836a6c2c87b92936d15a7ca7c23d0b09db809c8c5114f8df0",
-    "blake3": "blake3:c48d0e132aabed3ea7c245e9c3ac80f5acb03aef2a14cc6c046cd06a1a93c4ed",
-    "local_bytes": 9959424
+    "bytes": 9963520,
+    "sha256": "587c1d548dd0df1dcbab813c84369b0a569d5674d7ef2827491f9458dac94f34"
   }
 }

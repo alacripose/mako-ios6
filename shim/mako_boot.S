@@ -23,12 +23,12 @@ _start:
     str     r1, [r0, #0x40]
 
     /* Dedicated 24-bit RGB888 framebuffer at physical 0x82000000.
-     * Control block at physical 0x80c7ff00: +0 fb_phys, +4 stride, +8 height.
+     * Control block at physical 0x882ff000: +0 fb_phys, +4 stride, +8 height.
      * Program the active MDP4 DMA_P video pipe to scan this buffer while
      * keeping the bootloader DSI panel pipeline and recorded panel timings.
      */
-    movw    r4, #0xff00
-    movt    r4, #0x80c7
+    movw    r4, #0xf000
+    movt    r4, #0x882f
     movw    r2, #0x0000
     movt    r2, #0x8200
     movw    r3, #0x0900

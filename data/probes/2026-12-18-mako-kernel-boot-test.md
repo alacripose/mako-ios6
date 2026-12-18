@@ -76,3 +76,32 @@
 - Last marker shown: M4 at arm_vm_init.c:508, just before return. The kernel reached the end of arm_vm_init: early MMU, arm_init and arm_vm_init all ran.
 - First fault after M4: the next code is the return from arm_vm_init to arm_init.c:176 and kernel_early_bootstrap() at arm_init.c:181. No later marker appears before the watchdog reset, so the next fault lies in that path; it is not localized further in this test.
 - USB after reset: adb mako online 40 s after boot; sys.boot_completed=1 78 s after boot; final adb state=device, sys.boot_completed=1, fastboot empty.
+
+
+## 2026-12-18 late: GIC read block localization
+
+Controller page move: after the kernel grew, the old marker controller physical page 0x80c7ff00 overlapped the bootargs page. The controller moved to physical 0x882ff000, mapped at kernel VA 0x87fff000 (MAKO_MARKER_VA_DELTA unchanged). Markers returned in run20.
+
+Runs after M4 (60 fps full mp4 in artifacts/obs/, frames extracted from each mp4):
+- run20: control block at 0x882ff000; final diagonal split at M21/M22.
+- run21: second UART map/read markers M15 then M16; final M16 at the TLB flush probe.
+- run22: flush probe removed; GIC CPU read through the managed ML IO map; final M16, so the read does not return.
+- run23: NS bit on managed L1 descriptors; final M16.
+- run24: black capture because the Android screen was off; no useful frame.
+- run25: wake screen; direct L1 section GIC read at 0xD2002000; final M16.
+- run26: APCS read 0x0208a040 via section; final M16.
+- run27: section map of ctrl RAM with TTBR0 0x020FF000; final M16.
+- run28: SCTLR TRE bit cleared and shareable-device PTEs; final M16.
+- run29: locore section flags 0x0000040E for ctrl RAM/GIC; final M16.
+- run30 build failed; run30c succeeded (kernel sha256 4d858cd6b7254b3b38e99cfb2adcfc0b74a0ea576c88efba2a3b5892610bbff6, image f46b78ddee9a879c07025c05fbaf95b6740b16bd529daf838c0d8bf397aa6f5c).
+- run31: L1 readback conditional block; final M16, but M16 also labels pe_armsupport.c M16, so the branch result is ambiguous; pe_armsupport.c calls MAKO_MARK(15), MAKO_MARK(16), MAKO_MARK(22) around gPESocDispatch.interrupt_init().
+- run33: else branch marker changed to M19; iPhone camera battery died at 5.5 s, so only M0/M1 were captured.
+- run34: iPhone camera battery dead; all frames black.
+
+Localized next fault: after the second UART read (marker M16) the GIC distributor/CPU register read with the kernel MMU on does not return and the last marker holds until the 20 s APCS watchdog reset. A small APCS read at 0x0208a040 also hangs with MMU on, while UART reads return. Candidate fixes tested and ruled out (or not proven): bootargs overlap (fixed by moving the control page), shared-device PTE bits, L1 NS bit, TRE clear, L1 section mapping, and the readback block (ambiguous due to marker collision). The trap address may be the GIC/timer physical range or the IO PTE/TLB path; the next test must use unique markers (not M15/M16/M22) and a camera that is alive.
+
+Marker patterns (distinct from M0-M4): M0 white; M1 top half white; M2 bottom half white; M3 left half white; M4 right half white; M5-M14 distinct portrait quadrant masks; M15 horizontal 4 bands; M16 vertical 4 bands; M17 4x4 checker; M18 border frame; M19 centre box; M20 centre cross; M21 diagonal split; M22 opposite diagonal split; M23 3x3 grid; M24 inverse 3x3; M25 horizontal 8 bands; M26 vertical 8 bands; M27 8x8 checker.
+
+Cleanup: temporary diagnostic probes, the L1 section experiment lines, the TRE clear, the shareable-device PTE tweak and the M1-M12 marker skip were removed. Final cleanup image built through Debian: kernel sha256 ccec509bb84ed9244394779fc642fb36053c8dec85c9f5bc9fe9551cd448b1d7, image sha256 587c1d548dd0df1dcbab813c84369b0a569d5674d7ef2827491f9458dac94f34. It was not booted because the iPhone camera battery died; charge the camera before the next capture.
+
+Ala quotes kept: "yes she's doing fantastic"; "make sure she keeps using the mp4 60fps method for capturing frames since the file size is basically nothing"; "you should be getting frames at at leas 16ms or 60fps your latest kernel launch was much faster than the previous ones"; screen report: "the changes you made in that latest run made the screen act very weird as if it had burn in artifacts or those photo wash effects and it was flickering but now that it's been back in android for a couple minutes its back to nromal"; capture note: "the capture is dark because my iphone I was using for the camera died". Watchdog is 20 s APCS at 0x0208a000; full 60 fps mp4 is kept without trimming and frames are extracted from the mp4.
