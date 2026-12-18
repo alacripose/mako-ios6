@@ -23,6 +23,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 TREE = ROOT / "sources" / "xnu-hd2"
 BOARD_C = TREE / "xnu" / "pexpert" / "arm" / "pe_apq8064_mako.c"
 BOARD_H = TREE / "xnu" / "pexpert" / "arm" / "pe_apq8064_mako.h"
+MAKEDEFS = TREE / "xnu" / "makedefs" / "MakeInc.def"
+MACHINE_CONFIGURATION = TREE / "xnu" / "machine_configuration"
 FILES_ARM = TREE / "xnu" / "pexpert" / "conf" / "files.arm"
 README = TREE / "README.md"
 BUILD = ROOT / "build" / "kernelcache.mako"
@@ -44,14 +46,26 @@ DEBIAN_CHECK = {
         "/srv/packages/system-backup-2026-12-14",
     ],
     "toolchains": {
-        "clang": None,
-        "ld64": None,
-        "ld.lld": None,
+        "clang": "/usr/bin/clang-19",
+        "ld64": "/usr/lib/llvm-19/bin/ld64.lld",
+        "ld.lld": "/usr/lib/llvm-19/bin/ld.lld",
         "cctools": None,
         "arm-linux-gnueabihf-gcc": "/usr/bin/arm-linux-gnueabihf-gcc",
         "gcc": "/usr/bin/gcc",
     },
-    "llvm_runtime": "libllvm19:amd64 1:19.1.7-3+b1 runtime library only; no clang or lld package",
+    "installed_packages": {
+        "at": "2026-12-18",
+        "method": "apt-get install -y --no-install-recommends clang-19 lld-19 llvm-19 llvm-19-tools",
+        "versions": ["clang-19 1:19.1.7-3+b1", "lld-19 1:19.1.7-3+b1", "llvm-19 1:19.1.7-3+b1", "llvm-19-tools 1:19.1.7-3+b1"],
+    },
+    "llvm_runtime": "libllvm19:amd64 1:19.1.7-3+b1 now paired with installed clang-19, lld-19, llvm-19 and llvm-19-tools",
+    "linker_probe": {
+        "clang_armv7_macho": "clang-19 -target armv7-apple-darwin -c -x c /dev/null -o /dev/null exited 0",
+        "ld64_lld_armv7": "ld64.lld -arch armv7 -platform_version ios 6.0 6.0 -o /dev/null exited 1: missing or unsupported -arch armv7",
+        "ld64_lld_arm64": "ld64.lld -arch arm64 -platform_version ios 6.0 6.0 -o /dev/null reached undefined symbol: _main, so arm64 Mach-O is supported",
+        "supply": "32-bit ARMv7 Mach-O linker: Apple cctools ld64 from tpoechtrager/cctools-port (supports armv7; needs clang 10+, libdispatch, libblocksruntime, autoconf/automake/libtool)",
+    },
+    "missing_build_tools": ["/usr/bin/xcrun", "/usr/bin/mig", "/usr/bin/unifdef", "/usr/bin/gnutar", "/usr/bin/flex", "/usr/bin/bison"],
     "gcc_targets": {
         "arm-linux-gnueabihf-gcc": "arm-linux-gnueabihf",
         "gcc": "x86_64-linux-gnu",
@@ -70,8 +84,8 @@ DEBIAN_CHECK = {
         "tools": ["tools/check_source_completeness.py"],
         "answer": "source only; requires an external Darwin/Mach-O ARM toolchain, generated XNU headers and the matching target configuration; the generated header tree is not included",
     },
-    "panel_touch_search": "grep over the Debian xnu backup and family projects found only HD2/QSD8250/APQ8060 references and the repo probe note; no mako MDP panel timings or touch bus/IRQ values",
-    "result": "kernel-toolchain-absent",
+    "panel_touch_search": "LineageOS lge-kernel-mako cm-14.1 supplies the mako panel timings (drivers/video/msm/mipi_lgit_video_wxga_pt.c, arch/arm/mach-msm/lge/mako/board-mako-display.c) and Synaptics touch bus/IRQ (arch/arm/mach-msm/lge/mako/board-mako-input.c, include/mach/irqs.h); mainline qcom-apq8064.dtsi supplies gsbi3_i2c i2c@16280000 GIC_SPI 151 and TLMM pinctrl@800000 GIC_SPI 16",
+    "result": "kernel-generated-headers-absent",
 }
 
 
@@ -116,7 +130,15 @@ def main() -> int:
         "mdp4_size": "MAKO_MDP4_SIZE 0x000F0000U" in header_text,
         "dsi0_base": "MAKO_DSI0_BASE 0x04700000U" in header_text,
         "panel_size": "MAKO_PANEL_WIDTH 768U" in header_text and "MAKO_PANEL_HEIGHT 1280U" in header_text,
+        "panel_timing": all(token in header_text for token in ("MAKO_PANEL_H_BACK_PORCH 180U", "MAKO_PANEL_H_FRONT_PORCH 8U", "MAKO_PANEL_H_PULSE_WIDTH 4U", "MAKO_PANEL_V_BACK_PORCH 22U", "MAKO_PANEL_V_FRONT_PORCH 8U", "MAKO_PANEL_V_PULSE_WIDTH 2U")),
+        "panel_clock": all(token in header_text for token in ("MAKO_PANEL_CLK_RATE_HZ 453770000U", "MAKO_PANEL_FRAME_RATE 60U", "MAKO_PANEL_BPP 24U", "MAKO_PANEL_DSI_LANES 4U")),
+        "mdp4_limits": all(token in header_text for token in ("MAKO_MDP4_MAX_CLK_HZ 266667000U", "MAKO_MDP4_MAX_BW_BPS 3000000000U", "MAKO_MDP4_REV 0x44U")),
         "touch_model": "Synaptics S7020A" in header_text,
+        "touch_bus": all(token in header_text for token in ("MAKO_TOUCH_I2C_BUS 3U", "MAKO_TOUCH_I2C_BASE 0x16280000U", "MAKO_TOUCH_I2C_IRQ_SPI 151U", "MAKO_TOUCH_I2C_SLAVE_ADDR 0x20U")),
+        "touch_gpios": all(token in header_text for token in ("MAKO_TOUCH_GPIO_SDA 8U", "MAKO_TOUCH_GPIO_SCL 9U", "MAKO_TOUCH_GPIO_INT 6U", "MAKO_TOUCH_GPIO_RESET 33U", "MAKO_TOUCH_IRQ 294U", "MAKO_TOUCH_TLMM_IRQ_SPI 16U")),
+        "touch_axis": "MAKO_TOUCH_X_MAX 1535U" in header_text and "MAKO_TOUCH_Y_MAX 2559U" in header_text,
+        "makedefs_target": "APQ8064_MAKO" in read_text(MAKEDEFS) and "ARCH_FLAGS_ARM_APQ8064_MAKO = -arch armv7" in read_text(MAKEDEFS),
+        "machine_configuration": "release arm apq8064_mako" in read_text(MACHINE_CONFIGURATION),
         "sdcc1_base": "MAKO_SDCC1_BASE 0x12400000U" in header_text,
         "sdcc1_irq": "MAKO_SDCC1_IRQ_SPI 104U" in header_text,
         "sdcc1_bam": "MAKO_SDCC1_BAM_BASE 0x12402000U" in header_text,
@@ -134,15 +156,16 @@ def main() -> int:
     else:
         build_state = "blocked"
         refusal = {
-            "code": "kernel-toolchain-absent",
-            "detail": "no Darwin/Mach-O ARM toolchain on the host or on Debian 192.168.0.15: host is missing "
-                      + ", ".join(missing)
-                      + "; Debian has only Linux-target gcc-arm-linux-gnueabihf and the libllvm19 runtime, "
-                      + "with no clang, ld64, ld.lld or cctools and GNU ld supports only ELF/PE emulations; "
-                      + "Debian xnu-hd2 is source only (README "
-                      + "blake3:d3d17c4c84b7afb9357793db95f06c81d7f70cda811369790332362b80d8472f, "
-                      + "SOURCE-AUDIT blake3:2a804d9aa3f6f926868885a8f056c808b349b704121cc1a66d0ac36f53ce2533) "
-                      + "and the generated XNU header tree is not included",
+            "code": "kernel-generated-headers-absent",
+            "detail": "xnu-hd2 is source only: its generated XNU header tree "
+                      + "(MIG-generated mach headers and target-generated config headers) is not included "
+                      + "(README blake3:d3d17c4c84b7afb9357793db95f06c81d7f70cda811369790332362b80d8472f; "
+                      + "SOURCE-AUDIT blake3:2a804d9aa3f6f926868885a8f056c808b349b704121cc1a66d0ac36f53ce2533). "
+                      + "Debian 192.168.0.15 now has clang-19 and lld-19 installed; clang-19 compiles "
+                      + "armv7-apple-darwin Mach-O, but ld64.lld rejects -arch armv7 (it links arm64). "
+                      + "A 32-bit ARMv7 Mach-O linker is supplied by Apple cctools ld64 from "
+                      + "tpoechtrager/cctools-port. Host toolchains: "
+                      + (", ".join(missing) if missing else "none missing"),
         }
 
     subitems = {
@@ -171,22 +194,20 @@ def main() -> int:
             "detail": "gsbi4_serial serial@16340000 size 0x100, GIC_SPI 152, stdout-path serial2:115200n8; mainline msm_serial UARTDM TF=0x70 SR=0x08; board maps 0x16340000 and writes TX FIFO on the bootloader-configured 115200n8 line",
         },
         "mdp-panel": {
-            "state": "refused",
-            "code": "mdp-panel-timings-absent",
+            "state": "evidence-present",
             "evidence": [
                 "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
                 "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
             ],
-            "detail": "MDP4 0x05100000 size 0xf0000 GIC_SPI 75 and DSI0 0x04700000 size 0x200 verified from mainline dtsi; LG LH467WX1 768x1280 (1280x768 WXGA IPS) panel verified via iFixit/LG/Lineage; panel init registers and timings absent, framebuffer_init is a named no-op; Debian 192.168.0.15 search found no mako panel timings",
+            "detail": "MDP4 0x05100000 size 0xf0000 GIC_SPI 75 and DSI0 0x04700000 size 0x200; LineageOS lge-kernel-mako cm-14.1 mipi_lgit_video_wxga_pt.c: 768x1280, 24 bpp, 60 Hz, hbp 180, hfp 8, hpw 4, vbp 22, vfp 8, vpw 2, clk_rate 453770000 Hz, 4 DSI lanes, t_clk_post 0x22, t_clk_pre 0x36, esc_byte_ratio 6, bl_max 0x72, bl_min 0x02, fb_num 2; board-mako-display.c: MDP_REV_44, mdp_max_clk 266667000, mdp_max_bw 3000000000, DSI reset PM8921 GPIO42; framebuffer_init remains a no-op because the MDP4/DSI init sequence is not implemented",
         },
         "touch": {
-            "state": "refused",
-            "code": "mako-touch-bus-irq-absent",
+            "state": "evidence-present",
             "evidence": [
                 "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
                 "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
             ],
-            "detail": "Synaptics S7020A ClearPad verified via iFixit teardown and LG service manual (TOUCH_I2C_SDA/SCL, TOUCH_INT_N); I2C controller base, slave address and GPIO IRQ number absent; Debian 192.168.0.15 search found no mako touch bus/IRQ values",
+            "detail": "Synaptics S7020A ClearPad; LineageOS lge-kernel-mako cm-14.1 board-mako-input.c: APQ8064_GSBI3_QUP_I2C_BUS_ID 3, slave 0x20, SDA GPIO8, SCL GPIO9, INT GPIO6, reset GPIO33, IRQ MSM_GPIO_TO_INT(6), falling trigger, x_max 1535, y_max 2559; include/mach/irqs.h: NR_MSM_IRQS 288 so IRQ 294; mainline qcom-apq8064.dtsi: gsbi3_i2c i2c@16280000 size 0x1000 GIC_SPI 151, TLMM pinctrl@800000 summary GIC_SPI 16",
         },
         "sdcc": {
             "state": "evidence-present",

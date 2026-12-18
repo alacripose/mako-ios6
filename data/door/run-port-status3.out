@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 3,
+  "held": false,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\mako-ios6\\tools\\port.py|blake3:6e239fa07f04ae2698358c9482be75bab5d5700017229686a8a66f5c944373ca|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\port.py|blake3:6e239fa07f04ae2698358c9482be75bab5d5700017229686a8a66f5c944373ca|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"841017399feef957923f836bb5468c7117b2d5fcd3aa9a38df6e134a84892969\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"fc70fde2b2c6c3f1c7701dadb1e3880a3f6ec8f0283b4b1183b8a7b10ea8e8a9a0f805f93a9cc0b7c354eff96aeb49f026fc491e4a9eeb2df2bc79452d73f304\",\n    \"50e46d80708dee372409a1d280035883d6fddcec6d89b15054df889389eecb1e12e53a7cd0c15adff6713dcb6f79815f955600e0af7f447fc49795b23a9da108\"\n  ]\n}",
+    "signers": 2,
+    "verified": "841017399feef957923f836bb5468c7117b2d5fcd3aa9a38df6e134a84892969 signed by 2 distinct keys"
+  },
+  "refusal": "script-failed",
+  "script": "F:\\Documents\\mako-ios6\\tools\\port.py",
+  "script_digest": "blake3:6e239fa07f04ae2698358c9482be75bab5d5700017229686a8a66f5c944373ca",
+  "seconds": 3.019,
+  "state": "failed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"schema\": \"mako.port-status/1\",\n  \"at\": \"2026-12-18T00:52:40+00:00\",\n  \"device\": \"mako\",\n  \"stages\": [\n    {\n      \"stage\": \"device\",\n      \"title\": \"the phone answers adb as mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"artifacts/receipts/device-status.json\"\n      ],\n      \"detail\": \"01acf2a84f107762 \\u00b7 Android 9 \\u00b7 msm8960\"\n    },\n    {\n      \"stage\": \"bootloader\",\n      \"title\": \"the bootloader is unlocked and reachable\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"artifacts/receipts/fastboot-status.json\"\n      ],\n      \"detail\": \"mako \\u00b7 mako 8GB \\u00b7 bootloader MAKOZ30f \\u00b7 unlocked\"\n    },\n    {\n      \"stage\": \"shim\",\n      \"title\": \"an ARMv7 loader starts XNU on mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"build/shim-mako.img\"\n      ],\n      \"detail\": \"4096 bytes\"\n    },\n    {\n      \"stage\": \"kernel\",\n      \"title\": \"XNU 2107 (iOS 6) builds for mako\",\n      \"state\": \"blocked\",\n      \"code\": \"kernel-not-built\",\n      \"detail\": \"xnu: ARMv7 sources with 14 board files (pe_apq8060.c, pe_apq8064_mako.c, pe_bcm2835.c, pe_bcm2836.c\\u2026); no mako kernelcache is built; xnu-hd2 is source only and its generated XNU headers are absent; Debian 192.168.0.15 has clang-19 and lld-19, but ld64.lld rejects -arch armv7 (cctools-port ld64 supplies the 32-bit ARMv7 Mach-O linker)\",\n      \"evidence\": [\n        \"sources/xnu-hd2/xnu\"\n      ]\n    },\n    {\n      \"stage\": \"userspace\",\n      \"title\": \"an iOS 6 system image is staged and read\",\n      \"state\": \"passed\",\n      \"code\": \"userspace-staged\",\n      \"detail\": \"iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest\",\n      \"evidence\": [\n        \"images/iPhone4,1_6.1.3_10B329_Restore.ipsw\",\n        \"artifacts/receipts/ipsw-status.json\"\n      ]\n    },\n    {\n      \"stage\": \"boot\",\n      \"title\": \"the chain reaches SpringBoard\",\n      \"state\": \"pending\",\n      \"code\": \"boot-not-attempted\",\n      \"detail\": \"a boot needs the shim, the kernel and a system image first\",\n      \"evidence\": []\n    }\n  ],\n  \"next\": \"kernel\"\n}\n",
+  "stdout_digest": "blake3:dd83b617cdaf2f3ce5351f81d71fa46efb99249a703fc6f083b15bfbe7c79b1a",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+}

@@ -3,7 +3,7 @@
   "devices": [
     {
       "serial": "01acf2a84f107762",
-      "mode": " fastboot"
+      "mode": "fastboot"
     }
   ],
   "vars": {
@@ -20,5 +20,5 @@
     "partition-size": "persist: 1000000",
     "partition-type": "persist: ext4"
   },
-  "at": "2026-11-25T23:17:31+00:00"
+  "at": "2026-12-18T00:52:32+00:00"
 }

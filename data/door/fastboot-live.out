@@ -1,0 +1,27 @@
+< waiting for any device >
+(bootloader) version-hardware: rev_11
+(bootloader) version-baseband: M9615A-CEFWMAZM-2.0.1701.07
+(bootloader) version-bootloader: MAKOZ30f
+(bootloader) version-cdma: N/A
+(bootloader) variant: mako 8GB
+(bootloader) serialno: 01acf2a84f107762
+(bootloader) carrier: None
+(bootloader) secure-boot: yes
+(bootloader) unlocked: yes
+(bootloader) product: mako
+(bootloader) partition-size:aboot: 80000
+(bootloader) partition-type:aboot: emmc
+(bootloader) partition-size:boot: 1600000
+(bootloader) partition-type:boot: emmc
+(bootloader) partition-size:recovery: 1600000
+(bootloader) partition-type:recovery: emmc
+(bootloader) partition-size:system: 5dc00000
+(bootloader) partition-type:system: ext4
+(bootloader) partition-size:userdata: 154d00000
+(bootloader) partition-type:userdata: ext4
+(bootloader) partition-size:cache: 6400000
+(bootloader) partition-type:cache: ext4
+(bootloader) partition-size:persist: 1000000
+(bootloader) partition-type:persist: ext4
+all: 
+Finished. Total time: 0.025s

@@ -134,15 +134,18 @@ def render() -> str:
   <code>https://127.0.0.1:5212/toast.html?window=mako</code></p>
 
   <h2>Where the port stands</h2>
-  <p>The phone answers the adb route as <code>mako</code> and the bootloader is unlocked. The
-  APQ8064 board now carries verified RAM, GIC, timer, UART and SDCC values, with named refusals
-  for panel timings and touch bus or IRQ. The iPhone4,1 iOS 6.1.3 restore image BuildManifest
-  has been read; it is a 32-bit ARMv7 Apple A5 product, not a mako kernel. Debian at
-  192.168.0.15 was read through the door: its xnu-hd2 copy is source only and has no clang,
-  ld64, ld.lld or cctools and no mako panel timings or touch bus/IRQ values. The kernel build
-  still needs a Darwin or Mach-O ARM toolchain and generated headers.</p>
-  <p class="muted">Nothing here claims a boot. The stage table says which artifact is missing for
-  the next one.</p>
+  <p>The phone answers adb as <code>mako</code> and the bootloader is unlocked. The APQ8064
+  board carries verified RAM, GIC, timer, UART and SDCC values, plus the real 768x1280 mipi_lgit
+  panel timings (hbp 180, hfp 8, hpw 4, vbp 22, vfp 8, vpw 2, 453770000 Hz, 60 Hz, 24 bpp,
+  4 lanes, MDP_REV_44) and the Synaptics touch bus and IRQ (GSBI3 I2C at 0x16280000, GIC_SPI 151,
+  slave 0x20, GPIO 8/9/6/33, IRQ 294) from the mako family kernel sources. The iPhone4,1 iOS 6.1.3
+  restore image BuildManifest has been read; it is a 32-bit ARMv7 Apple A5 product, not a mako
+  kernel. Debian at 192.168.0.15 now has clang-19 and lld-19: clang-19 compiles armv7-apple-darwin
+  Mach-O, but ld64.lld rejects <code>-arch armv7</code>; Apple cctools ld64 from cctools-port
+  supplies the 32-bit ARMv7 Mach-O linker. The source-only xnu-hd2 tree still lacks its generated
+  XNU headers.</p>
+  <p class="muted">The phone was rebooted to fastboot and back to Android as a recovery check;
+  nothing here claims an iOS boot. The stage table says which artifact is missing for the next one.</p>
 
   <h2>Evidence</h2>
   <ul>

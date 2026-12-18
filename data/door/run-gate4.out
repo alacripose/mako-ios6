@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\mako-ios6\\tools\\gate.py|blake3:6d6aaae8f504fa7cbc7d18019529f0f313100016aa0e8179be77eecce77e7b46|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\gate.py|blake3:6d6aaae8f504fa7cbc7d18019529f0f313100016aa0e8179be77eecce77e7b46|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"3e4741db61a18ff393dc38578b6ee7929ca7a9c59ce59f5df2959271bc0d287e\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"cb11d49eb35614ad27c8740e456a2fb7e5e2e5b3c79dfe465aeddaf98d063c17c782de1370d7e1d72c36c194175f99edf8a1fb3ee676aa955440a7b50c4d8503\",\n    \"de4767543263f075ca3eb8887f51981ebe7d414afac0641aa5872d14adbb50be15113990f3e588880b6174048b29e9b580497544cfc438189bc73ff8738ce401\"\n  ]\n}",
+    "signers": 2,
+    "verified": "3e4741db61a18ff393dc38578b6ee7929ca7a9c59ce59f5df2959271bc0d287e signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\mako-ios6\\tools\\gate.py",
+  "script_digest": "blake3:6d6aaae8f504fa7cbc7d18019529f0f313100016aa0e8179be77eecce77e7b46",
+  "seconds": 1.17,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "[ok] a-device-receipt-names-the-phone-or-a-refusal: the device receipt says what adb answered\n[ok] a-fastboot-receipt-carries-the-bootloader-answer: unlocked is read from the bootloader, not assumed\n[ok] every-stage-names-its-proof-or-its-refusal: no stage is a mood: each one carries evidence or a code\n[ok] a-passed-stage-has-an-artifact: a pass without a file is a claim\n[ok] the-package-is-signed: an identity and a signature exist beside the payload\n[ok] the-package-subscribes-to-the-settings-package: the payload carries the base's identity and a mutation record\n[ok] every-signed-file-is-the-file-on-disk: a package signs the bytes it serves\n[ok] the-package-signature-verifies: the publisher's key verifies the record\n[ok] the-prose-checker-runs: the family checker reads this project\n[ok] no-refused-construction-is-drawn: brand headers, lane bars and family-surface footers\n[ok] no-heredoc-in-a-tool: the family refuses heredocs in runnable files\n[ok] the-landing-page-matches-the-receipts: site/index.html is generated from evidence\n\n12 checks, 0 refusals\n",
+  "stdout_digest": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+}

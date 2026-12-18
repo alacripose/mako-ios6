@@ -1,0 +1,1 @@
+debian-run|192.168.0.15|/usr/bin/clang-19 --version|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6

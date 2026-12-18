@@ -73,6 +73,17 @@ def _adb_hosts() -> list[str]:
                     hosts.append(fields[1])
     except OSError:
         pass
+    try:
+        lines = pathlib.Path("/proc/net/route").read_text(encoding="utf-8", errors="replace").splitlines()
+        for line in lines[1:]:
+            fields = line.split()
+            if len(fields) > 2 and fields[1] == "00000000" and len(fields[2]) == 8:
+                g = fields[2]
+                ip = ".".join(str(int(g[i:i + 2], 16)) for i in (6, 4, 2, 0))
+                if ip not in hosts:
+                    hosts.append(ip)
+    except OSError:
+        pass
     return hosts
 
 

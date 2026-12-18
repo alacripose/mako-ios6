@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "all": 222,
+    "doc-sentence": 60,
+    "em-dash": 29,
+    "punctuation": 27,
+    "sentence-budget": 19,
+    "sentences": 12,
+    "structure": 42,
+    "ui-budget": 30,
+    "word": 3
+  },
+  "root": "F:\\Documents\\mako-ios6",
+  "schema": "popit.prose-baseline/1",
+  "visible": 194
+}
