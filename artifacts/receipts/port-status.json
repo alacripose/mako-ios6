@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-18T07:12:47+00:00",
+  "at": "2026-12-18T09:23:23+00:00",
   "device": "mako",
   "stages": [
     {
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "mako-gic-read-block",
-      "detail": "next fault localized after M4: markers M13-M21 paint and the second UART map/read succeeds; the next GIC distributor/CPU register read with the kernel MMU on does not return and the last marker (M16) holds until the 20 s APCS watchdog reset. Last usable captures are run20-run22 (60 fps from OBS virtual camera, Ala iPhone camera view). Runs 23-31 ruled out NS-bit, TRE, shared-device PTE and L1 section experiments; marker M15/M16/M22 are also used in pexpert/arm/common/pe_armsupport.c, so collision is recorded in the probe note. Run33 was cut off at 5.5 s and run34 was black because the iPhone camera battery died. The final cleanup image was built through Debian but not booted because the camera is dead; camera must charge before the next 60 fps capture. XNU did not reach SpringBoard.",
+      "code": "run-script-program-refused",
+      "detail": "unique-marker GIC probe kernel and boot image built through Debian; boot probe not attempted because the door refused adb.exe and fastboot.exe with run-script-program-refused. No blind boot; phone left on Android. Capture route verified: debian-fleex webcam 720p 30 fps H.264 MP4 faststart from MJPEG. XNU did not reach SpringBoard.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]

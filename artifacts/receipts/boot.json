@@ -1,28 +1,29 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-18T06:40:38Z",
+  "at": "2026-12-18T09:22:30Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "mako-gic-read-block",
-  "detail": "next fault localized after M4: markers M13-M21 paint and the second UART map/read succeeds; the next GIC distributor/CPU register read with the kernel MMU on does not return and the last marker (M16) holds until the 20 s APCS watchdog reset. Last usable captures are run20-run22 (60 fps from OBS virtual camera, Ala iPhone camera view). Runs 23-31 ruled out NS-bit, TRE, shared-device PTE and L1 section experiments; marker M15/M16/M22 are also used in pexpert/arm/common/pe_armsupport.c, so collision is recorded in the probe note. Run33 was cut off at 5.5 s and run34 was black because the iPhone camera battery died. The final cleanup image was built through Debian but not booted because the camera is dead; camera must charge before the next 60 fps capture. XNU did not reach SpringBoard.",
+  "code": "run-script-program-refused",
+  "detail": "unique-marker GIC probe kernel and boot image built through Debian; boot probe not attempted because the door refused adb.exe and fastboot.exe with run-script-program-refused. No blind boot; phone left on Android. Capture route verified: debian-fleex webcam 720p 30 fps H.264 MP4 faststart from MJPEG. XNU did not reach SpringBoard.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:0118124938c45afaf598eddbfaffd825fcd70ecf5bddb09a51d6d23452a5031d",
-  "image_sha256": "587c1d548dd0df1dcbab813c84369b0a569d5674d7ef2827491f9458dac94f34",
+  "image_blake3": "blake3:397039c420d8db206f61edc6dd630fd5021180493cf01a63290510b529484e4c",
+  "image_sha256": "10232637c998fc231b83e3f5cbfe5458a152aa086d02d71c01f3a3656a0c4bf1",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:de1c7476ef1284b7f6f8fecade53eed60a0aa994ff00ef7ed811b785a5c95571",
-  "kernel_sha256": "ccec509bb84ed9244394779fc642fb36053c8dec85c9f5bc9fe9551cd448b1d7",
+  "kernel_blake3": "blake3:94cee7f2d4eb31ffeadb8147b878933d3f6a4f62ce2ecf2c59468eacbcd5cfa2",
+  "kernel_sha256": "39f3e091e0a6f05df2616ca89ad1ede73d7b70061d7770b1e0bfb22d4e778b24",
   "header": {
     "magic": "ANDROID!",
-    "kernel_size": 9957376,
+    "kernel_size": 9961472,
     "kernel_addr": "0x80300000",
     "ramdisk_size": 0,
     "ramdisk_addr": "0x81800000",
     "second_size": 0,
     "second_addr": "0x81100000",
     "tags_addr": "0x80200100",
-    "page_size": 2048
+    "page_size": 2048,
+    "cmdline": "console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug"
   },
   "layout": {
     "load_base": "0x80300000",
@@ -274,5 +275,30 @@
     "ala_words_verbatim": "the capture is dark because my iphone I was using for the camera died",
     "receipt": "artifacts/receipts/camera-status.json",
     "no_blind_boot": true
+  },
+  "unique_marker_gic_probe": {
+    "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+    "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
+    "source_bytes": 28444,
+    "source_blake3": "blake3:7ede3bcef78b6bc9a0e641473a682493fb5df4a66ccc6ca2d15dbcaa5c6bc284",
+    "markers": "GIC path markers M17-M21 and M23-M33 unique; pe_armsupport.c keeps M15, M16, M22; patterns M28-M33 added",
+    "build_host": "Debian 192.168.0.15",
+    "build_exit": 0,
+    "kernel_sha256": "39f3e091e0a6f05df2616ca89ad1ede73d7b70061d7770b1e0bfb22d4e778b24",
+    "kernel_blake3": "blake3:94cee7f2d4eb31ffeadb8147b878933d3f6a4f62ce2ecf2c59468eacbcd5cfa2",
+    "boot_image_sha256": "10232637c998fc231b83e3f5cbfe5458a152aa086d02d71c01f3a3656a0c4bf1",
+    "boot_image_blake3": "blake3:397039c420d8db206f61edc6dd630fd5021180493cf01a63290510b529484e4c",
+    "boot_image_bytes": 9963520,
+    "fastboot_attempted": false,
+    "door_refusal": {
+      "code": "run-script-program-refused",
+      "programs": [
+        "F:/Documents/mako-ios6/host/platform-tools/adb.exe",
+        "F:/Documents/mako-ios6/host/platform-tools/fastboot.exe"
+      ],
+      "detail": "F:/Documents/mako-ios6/host/platform-tools/fastboot.exe is none of: an inspector ([git, git.exe, sha256sum, sha256sum.exe, where, where.exe, cargo, cargo.exe]), a declared program with matching bytes, a compiler, a build driver, or a build artifact under the office"
+    },
+    "phone_state_after": "Android, adb serial 01acf2a84f107762, state device; no boot attempted",
+    "capture_route": "debian-fleex webcam 720p 30 fps H.264 MP4 faststart from MJPEG, artifacts/receipts/debian-fleex-webcam-capture.json"
   }
 }
