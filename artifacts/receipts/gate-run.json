@@ -1,0 +1,12 @@
+{
+  "schema": "mako.gate-run/1",
+  "at": "2026-12-18T20:10:20Z",
+  "command": "python tools/gate.py",
+  "route": "door script tools/gate.py with T-MAKO-0001",
+  "exit": 0,
+  "checks": 12,
+  "refusals": 0,
+  "result": "pass",
+  "stdout_digest": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
+  "stdout": "[ok] a-device-receipt-names-the-phone-or-a-refusal: the device receipt says what adb answered\n[ok] a-fastboot-receipt-carries-the-bootloader-answer: unlocked is read from the bootloader, not assumed\n[ok] every-stage-names-its-proof-or-its-refusal: no stage is a mood: each one carries evidence or a code\n[ok] a-passed-stage-has-an-artifact: a pass without a file is a claim\n[ok] the-package-is-signed: an identity and a signature exist beside the payload\n[ok] the-package-subscribes-to-the-settings-package: the payload carries the base's identity and a mutation record\n[ok] every-signed-file-is-the-file-on-disk: a package signs the bytes it serves\n[ok] the-package-signature-verifies: the publisher's key verifies the record\n[ok] the-prose-checker-runs: the family checker reads this project\n[ok] no-refused-construction-is-drawn: brand headers, lane bars and family-surface footers\n[ok] no-heredoc-in-a-tool: the family refuses heredocs in runnable files\n[ok] the-landing-page-matches-the-receipts: site/index.html is generated from evidence\n\n12 checks, 0 refusals\n"
+}

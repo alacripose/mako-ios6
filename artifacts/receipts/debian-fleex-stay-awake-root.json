@@ -1,0 +1,163 @@
+{
+  "schema": "mako-receipt-v1",
+  "at": "2026-12-18T11:07:59-07:00",
+  "host": "debian-fleex",
+  "address": "192.168.0.38",
+  "login": "ala",
+  "route": "door: debian-run via 192.168.0.15; root commands ran through a temporary script on 192.168.0.15. Authentication was provided by Ala in chat and was not stored in this receipt or any kept file.",
+  "files_set": [
+    "/etc/systemd/logind.conf.d/99-stay-awake.conf",
+    "/etc/systemd/system/sleep.target (masked symlink to /dev/null)",
+    "/etc/systemd/system/suspend.target (masked symlink to /dev/null)",
+    "/etc/systemd/system/hibernate.target (masked symlink to /dev/null)",
+    "/etc/systemd/system/hybrid-sleep.target (masked symlink to /dev/null)"
+  ],
+  "commands": [
+    "mkdir -p /etc/systemd/logind.conf.d",
+    "write /etc/systemd/logind.conf.d/99-stay-awake.conf with [Login] IdleAction=ignore HandleLidSwitch=ignore HandleLidSwitchExternalPower=ignore HandleLidSwitchDocked=ignore",
+    "systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target",
+    "systemctl restart systemd-logind",
+    "nmcli connection modify uuid fb844c38-8267-4498-876c-45fed5190d1b 802-11-wireless.powersave 2",
+    "nmcli device reapply wlp0s12f0"
+  ],
+  "temporary_scripts": [
+    {
+      "path": "/root/fleex-root-setup.sh on 192.168.0.15",
+      "blake3": "blake3:ffa65d31b0717e784b6be0314dfac26a2bce37f54e4f5a1cb8274333731eabf6",
+      "deleted": true
+    },
+    {
+      "path": "/root/fleex-wifi-root.sh on 192.168.0.15",
+      "blake3": "blake3:7809175f9a0c237372f65d4134aaa3714b3da51a7b5728c7a3c1bffbdb30c1f5",
+      "deleted": true
+    },
+    {
+      "path": "/home/ala/.fleex-root-setup.sh and /home/ala/.fleex-wifi-root.sh on 192.168.0.38",
+      "deleted": true
+    },
+    {
+      "path": "/home/ala/.config/autostart/stay-awake-inhibit.desktop on 192.168.0.38",
+      "deleted": true
+    }
+  ],
+  "root_output": "step1-write-remote-script; step2-run-root-script; root-setup-applied; step3-cleanup-remote-script; done",
+  "wifi_output": "disable",
+  "readback": {
+    "time": {
+      "held": true,
+      "exit": 0,
+      "stdout": "2026-12-18T11:07:59-07:00\ndebian-fleex\n",
+      "stderr": ""
+    },
+    "mask_links": {
+      "held": true,
+      "exit": 0,
+      "stdout": "lrwxrwxrwx 1 root root 9 Dec 18 11:03 /etc/systemd/system/hibernate.target -> /dev/null\nlrwxrwxrwx 1 root root 9 Dec 18 11:03 /etc/systemd/system/hybrid-sleep.target -> /dev/null\nlrwxrwxrwx 1 root root 9 Dec 18 11:03 /etc/systemd/system/sleep.target -> /dev/null\nlrwxrwxrwx 1 root root 9 Dec 18 11:03 /etc/systemd/system/suspend.target -> /dev/null\n",
+      "stderr": ""
+    },
+    "targets_enabled": {
+      "held": true,
+      "exit": 0,
+      "stdout": "masked\nmasked\nmasked\nmasked\n",
+      "stderr": ""
+    },
+    "targets_active": {
+      "held": true,
+      "exit": 0,
+      "stdout": "inactive\ninactive\ninactive\ninactive\n",
+      "stderr": ""
+    },
+    "logind_dropin": {
+      "held": true,
+      "exit": 0,
+      "stdout": "[Login]\nIdleAction=ignore\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\nHandleLidSwitchDocked=ignore\n",
+      "stderr": ""
+    },
+    "logind_props": {
+      "held": true,
+      "exit": 0,
+      "stdout": "s \"ignore\"\nt 1800000000\ns \"ignore\"\ns \"ignore\"\ns \"ignore\"\n",
+      "stderr": ""
+    },
+    "inhibitors": {
+      "held": true,
+      "exit": 0,
+      "stdout": "WHO            UID  USER PID  COMM           WHAT  WHY                                       MODE\nModemManager   0    root 719  ModemManager   sleep ModemManager needs to reset devices       delay\nNetworkManager 0    root 688  NetworkManager sleep NetworkManager needs to turn off networks delay\nUPower         0    root 1249 upowerd        sleep Pause device polling                      delay\nLXQt Session   1000 ala  1018 lxqt-session   sleep Start screen locker before sleep.         delay\n\n4 inhibitors listed.\n",
+      "stderr": ""
+    },
+    "session_procs": {
+      "held": true,
+      "exit": 0,
+      "stdout": "3194 /usr/bin/lxqt-powermanagement\n---\n---\n",
+      "stderr": ""
+    },
+    "xset": {
+      "held": true,
+      "exit": 0,
+      "stdout": "  prefer blanking:  no    allow exposures:  no\n  timeout:  0    cycle:  0\nDPMS (Display Power Management Signaling):\n  Standby: 600    Suspend: 600    Off: 600\n  DPMS is Disabled\n",
+      "stderr": ""
+    },
+    "wifi_profile": {
+      "held": true,
+      "exit": 0,
+      "stdout": "disable\n",
+      "stderr": ""
+    },
+    "wifi_devices": {
+      "held": true,
+      "exit": 0,
+      "stdout": "DEVICE             STATE                   CONNECTION    \nwlp0s12f0          connected               DeadLock&Drop \nlo                 connected (externally)  lo            \np2p-dev-wlp0s12f0  disconnected            --            \n",
+      "stderr": ""
+    },
+    "timers": {
+      "held": true,
+      "exit": 0,
+      "stdout": "no-sleep-timers\n",
+      "stderr": ""
+    },
+    "autostart": {
+      "held": true,
+      "exit": 0,
+      "stdout": "total 8\n-rw-rw-r-- 1 ala ala  92 Dec 18 10:57 lxqt-xscreensaver-autostart.desktop\n-rw-rw-r-- 1 ala ala 150 Dec 18 10:57 stay-awake-x11.desktop\n",
+      "stderr": ""
+    },
+    "leftover_tmp": {
+      "held": true,
+      "exit": 0,
+      "stdout": "ls: cannot access '/home/ala/.fleex-*': No such file or directory\n",
+      "stderr": ""
+    },
+    "logind_active": {
+      "held": true,
+      "exit": 0,
+      "stdout": "active\nstatic\n",
+      "stderr": ""
+    }
+  },
+  "settings": {
+    "sleep_targets_masked": true,
+    "sleep_targets_inactive": true,
+    "logind_idle_action": "ignore",
+    "logind_idle_action_usec": 1800000000,
+    "logind_handle_lid_switch": "ignore",
+    "logind_handle_lid_switch_external_power": "ignore",
+    "logind_handle_lid_switch_docked": "ignore",
+    "logind_dropin_written": true,
+    "lxqt_idleness_watcher": false,
+    "lxqt_lid_watcher": true,
+    "lxqt_idleness_ac_action": -1,
+    "lxqt_lid_closed_ac_action": -1,
+    "lxqt_lid_closed_action": -1,
+    "xscreensaver_autostart_hidden": true,
+    "xscreensaver_running": false,
+    "x11_blanking": "xset s off s noblank -dpms",
+    "wifi_powersave": "disable",
+    "wifi_connected": true
+  },
+  "sanity_check": {
+    "sleep_targets_masked": true,
+    "no_idle_suspend_armed": true,
+    "no_block_sleep_inhibitors_needed": true,
+    "evidence": "systemctl is-enabled: masked x4; busctl IdleAction s ignore; busctl HandleLidSwitch s ignore; HandleLidSwitchExternalPower s ignore; HandleLidSwitchDocked s ignore; systemctl list-timers: no-sleep-timers; systemd-inhibit: only delay inhibitors"
+  }
+}

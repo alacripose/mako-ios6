@@ -60,7 +60,7 @@
 <tr data-state="passed"><td class="stage">shim</td><td><span class="chip">passed</span></td><td class="code"></td><td>4096 bytes</td></tr>
 <tr data-state="passed"><td class="stage">kernel</td><td><span class="chip">passed</span></td><td class="code"></td><td>9658628 bytes</td></tr>
 <tr data-state="passed"><td class="stage">userspace</td><td><span class="chip">passed</span></td><td class="code">userspace-staged</td><td>iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest</td></tr>
-<tr data-state="blocked"><td class="stage">boot</td><td><span class="chip">blocked</span></td><td class="code">run-script-program-refused</td><td>unique-marker GIC probe kernel and boot image built through Debian; boot probe not attempted because the door refused adb.exe and fastboot.exe with run-script-program-refused. No blind boot; phone left on Android. Capture route verified: debian-fleex webcam 720p 30 fps H.264 MP4 faststart from MJPEG. XNU did not reach SpringBoard.</td></tr>
+<tr data-state="blocked"><td class="stage">boot</td><td><span class="chip">blocked</span></td><td class="code">gic-dist-ctr-read-hang</td><td>The door verified the run 35 capture before boot. The kernel reached marker M28 before the GIC_DIST_CTR read. Marker M29 did not appear, so the read at offset 0x004 hung with MMU on.</td></tr>
     </tbody>
   </table>
 

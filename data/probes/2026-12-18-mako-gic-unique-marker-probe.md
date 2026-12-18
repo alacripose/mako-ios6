@@ -4,10 +4,10 @@ Ticket: T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f
 
 ## Source
 - File: sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c, 28444 bytes, blake3 7ede3bcef78b6bc9a0e641473a682493fb5df4a66ccc6ca2d15dbcaa5c6bc284.
-- The GIC path now uses unique markers: M17 before ml_set_interrupts_enabled; M18 after; M23 after the distributor map; M24 after the CPU map; M19 after the map check; M20 at distributor init start; M21 before the control read; M28 before the GIC_DIST_CTR read; M29 after that read; M30 at distributor init end; M26 after distributor init; M31 at CPU init start; M32 after the CPU_PRIMASK write; M33 after the CPU_CTRL write; M27 after CPU init; M25 at the end.
+- The GIC path uses unique markers. M17 sits before ml_set_interrupts_enabled. M18 sits after it. M23 sits after the distributor map. M24 sits after the CPU map. M19 sits after the map check. M20 sits at distributor init start. M21 sits before the control read. M28 sits before the GIC_DIST_CTR read. M29 sits after that read. M30 sits at distributor init end. M26 sits after distributor init. M31 sits at CPU init start. M32 sits after the CPU_PRIMASK write. M33 sits after the CPU_CTRL write. M27 sits after CPU init. M25 sits at the end.
 - pexpert/arm/common/pe_armsupport.c keeps markers M15, M16 and M22 unchanged.
-- Marker patterns M28-M33 were added and are distinct from M0-M27: M28 horizontal 4 bands starting black; M29 vertical 4 bands starting black; M30 mixed 4x4 quadrants; M31 inverse 8x8 checker; M32 horizontal 8 bands starting black; M33 vertical 8 bands starting black.
-- sources/ is gitignored, so the tracked build evidence is the kernel and boot image; the source digest is recorded here.
+- Marker patterns M28 to M33 are distinct from M0 to M27. M28 is horizontal 4 bands starting black. M29 is vertical 4 bands starting black. M30 is a 4x4 checkerboard starting black. M31 is an inverse 8x8 checker. M32 is horizontal 8 bands starting black. M33 is vertical 8 bands starting black.
+- sources/ is gitignored. The kernel and boot image are the tracked build evidence.
 
 ## Build on Debian 192.168.0.15
 - Tree: /home/alacrity/mako-toolchain/src/xnu-hd2/xnu.
@@ -20,14 +20,32 @@ Ticket: T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f
 
 ## Capture route
 - Phone: Android, serial 01acf2a84f107762, adb state device, mako, Android 9, msm8960.
-- The accepted fallback capture is the debian-fleex webcam at 720p 30 fps H.264 MP4 faststart from MJPEG input. Check file /home/ala/mako-webcam-check.mp4, 383922 bytes, 2.0 s. Receipt: artifacts/receipts/debian-fleex-webcam-capture.json.
-- The phone camera rule remains MP4 720p 60 fps H.264 faststart. No capture was recorded this turn because the boot did not run.
+- The accepted fallback capture is the debian-fleex webcam at 720p 30 fps H.264 MP4 faststart from MJPEG input.
+- The phone camera rule remains MP4 720p 60 fps H.264 faststart.
+- The debian-fleex stay-awake receipts are artifacts/receipts/debian-fleex-stay-awake.json and artifacts/receipts/debian-fleex-stay-awake-root.json.
 
-## Boot attempt and block
-- Boot was not attempted. No blind boot was run. The phone was left on Android.
-- The door refused the host program route for both adb.exe and fastboot.exe with refusal run-script-program-refused. Detail for fastboot.exe: F:/Documents/mako-ios6/host/platform-tools/fastboot.exe is none of: an inspector ([git, git.exe, sha256sum, sha256sum.exe, where, where.exe, cargo, cargo.exe]), a declared program with matching bytes, a compiler, a build driver, or a build artifact under the office.
-- A declared-program entry for mako-ios6 was written to orchestration-devkit/scope/programs.json and did not change the refusal; the file was restored to its previous content.
-- Another door inspection, git check-ignore, was refused with run-script-subcommand-refused because the door runs read-only git subcommands. The ignored state of sources/ was confirmed with git status --ignored.
+## Run 35 capture and marker sequence
+- The door verified the capture before boot. The file is artifacts/obs/run35.mp4, 42546253 bytes, 75.0 s, sha256 86f8404460ad74dcf520dd59f54e52b6a6127645d332894bc271aa47b03fc202, blake3 3254ac18980fd9a913c25939c51288a0b3be2ec6b6924c43e5fb8663a0473240.
+- The preboot receipt is artifacts/obs/run35-preboot.json. It shows the capture growing before reboot and before fastboot boot, with ffmpeg running.
+- The contact sheets are artifacts/obs/run35-sheet-22-36.jpg and artifacts/obs/run35-sheet-36-48.jpg. The frames sit under artifacts/obs/run35-t*.jpg.
+- The camera view is rotated. Phone portrait top is camera left. Phone bottom is camera right. Phone left is camera bottom. Phone right is camera top.
+- From 22 s to 27 s the phone showed an Android game. At 28 s the screen went solid white for M0.
+- From 29 s to 35 s the early markers appeared. From 36 s to 43 s the quadrant and pattern markers appeared.
+- At 44 s the screen showed the M20 cross. At 45 s it showed the M21 diagonal split.
+- From 45.5 s to 47.5 s the screen showed two vertical white bars in the camera. This is M28, horizontal 4 bands starting black on the phone.
+- M29 never appeared. The screen went dark after 47.5 s and Android returned at 50 s.
+- The last marker held was M28. The next marker M29 did not appear.
+- The GIC_DIST_CTR read is at pe_apq8064_mako.c line 157, offset 0x004. The kernel hung at that read with MMU on.
+- The phone returned to Android. adb serial 01acf2a84f107762 is in state device.
+
+## Gate result
+- tools/gate.py ran through the door. It reported 12 checks and 0 refusals.
+- The gate stdout digest is blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268.
+- The gate receipt is artifacts/receipts/gate-run.json.
 
 ## Next step
-- Obtain a door-sanctioned fastboot and adb route for mako-ios6, for example a device route in orchestration-devkit/routes.json or a working declared-program entry. Then start the debian-fleex webcam capture at 720p 30 fps MJPEG to H.264 MP4 faststart, run adb reboot bootloader and fastboot boot build/mako-boot-test.img, wait for the 20 s watchdog reset and return to Android, stop the capture, pull the full MP4 to artifacts/obs/run35.mp4 without trimming, and read the marker sequence to localize the GIC fault.
+- Add markers around a read of GIC_DIST_CTRL at offset 0x000 and around the GIC_DIST_CTR read.
+- If the control read completes, the fault is the GIC_DIST_CTR offset.
+- If it also hangs, the fault is the distributor mapping, base or read path.
+- Verify MAKO_GIC_DIST_BASE against the mako device tree and Android kernel.
+- Do not start a new boot run until the probe image is built.

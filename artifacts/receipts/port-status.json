@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-18T09:23:23+00:00",
+  "at": "2026-12-18T20:07:36+00:00",
   "device": "mako",
   "stages": [
     {
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "run-script-program-refused",
-      "detail": "unique-marker GIC probe kernel and boot image built through Debian; boot probe not attempted because the door refused adb.exe and fastboot.exe with run-script-program-refused. No blind boot; phone left on Android. Capture route verified: debian-fleex webcam 720p 30 fps H.264 MP4 faststart from MJPEG. XNU did not reach SpringBoard.",
+      "code": "gic-dist-ctr-read-hang",
+      "detail": "The door verified the run 35 capture before boot. The kernel reached marker M28 before the GIC_DIST_CTR read. Marker M29 did not appear, so the read at offset 0x004 hung with MMU on.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
