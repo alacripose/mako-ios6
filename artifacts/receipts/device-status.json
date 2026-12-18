@@ -9,7 +9,7 @@
       "codename": "mako",
       "model": "Nexus_4",
       "product": "occam",
-      "transport_id": "2"
+      "transport_id": "47"
     }
   ],
   "device": {
@@ -18,7 +18,7 @@
     "codename": "mako",
     "model": "Nexus_4",
     "product": "occam",
-    "transport_id": "2",
+    "transport_id": "47",
     "model_note": "the ROM calls this Nexus_4; the codename is mako"
   },
   "facts": {

@@ -181,8 +181,11 @@
   },
   "final_state": {
     "adb": "01acf2a84f107762 device product:occam model:Nexus_4 device:mako",
+    "android_release": "9",
     "sys_boot_completed": "1",
-    "fastboot": "none"
+    "fastboot": "not checked in this record; device route was adb",
+    "checked_at_door_script": "2026-12-18T07:12:35Z",
+    "phone_receipt": "artifacts/receipts/phone-android.json"
   },
   "image_layout_fixed": {
     "path": "build/mako-boot-test.img",
@@ -264,5 +267,12 @@
     "blocked_at": "GIC distributor/CPU register read with MMU on",
     "watchdog_reset_seconds": 20,
     "camera_note": "run33 video stopped at 5.5 s and run34 was black because the iPhone camera died"
+  },
+  "camera_blocked": {
+    "state": "blocked",
+    "code": "camera-battery-dead",
+    "ala_words_verbatim": "the capture is dark because my iphone I was using for the camera died",
+    "receipt": "artifacts/receipts/camera-status.json",
+    "no_blind_boot": true
   }
 }

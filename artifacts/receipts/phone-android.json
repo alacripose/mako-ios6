@@ -1,0 +1,24 @@
+{
+  "schema": "mako.phone-android/1",
+  "at": "2026-12-18T07:12:35Z",
+  "device": "mako",
+  "serial": "01acf2a84f107762",
+  "adb_state": "device",
+  "codename": "mako",
+  "model": "Nexus_4",
+  "product": "occam",
+  "transport_id": "47",
+  "android_release": "9",
+  "android_sdk": "28",
+  "board_platform": "msm8960",
+  "bootloader": "MAKOZ30f",
+  "sys_boot_completed": "1",
+  "evidence_command": "door script python tools/device.py status; shell getprop sys.boot_completed; shell getprop ro.build.version.release",
+  "evidence_receipt": "artifacts/receipts/device-status.json",
+  "door_script_stdout_digests": {
+    "status": "blake3:02792a75486643e5a6a50ca85a1af699af8a2d79eaa7b713533d621cccd69411",
+    "boot_completed": "blake3:378793163f96710932a42d58d8f0aa1c3f29d10513b905b3254a6fecf0c5691a",
+    "release": "blake3:da4528fc24f818ba9019929226011d9e0e93df6b57d163b47b7b1248e6c39c56"
+  },
+  "result": "phone is on Android and sys.boot_completed=1"
+}

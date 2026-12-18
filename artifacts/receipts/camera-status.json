@@ -1,0 +1,32 @@
+{
+  "schema": "mako.camera-status/1",
+  "at": "2026-12-18T07:12:35Z",
+  "state": "blocked",
+  "code": "camera-battery-dead",
+  "ala_words_verbatim": "the capture is dark because my iphone I was using for the camera died",
+  "no_blind_boot": true,
+  "reason": "a blind boot cannot show which marker painted; next GIC fault localization needs visible marker frames",
+  "last_usable_captures": [
+    "artifacts/obs/run20.mp4",
+    "artifacts/obs/run21.mp4",
+    "artifacts/obs/run22.mp4"
+  ],
+  "failed_captures": {
+    "run33": "cut off at 5.5 s",
+    "run34": "black"
+  },
+  "cleanup_image_not_booted": {
+    "image": "build/mako-boot-test.img",
+    "sha256": "587c1d548dd0df1dcbab813c84369b0a569d5674d7ef2827491f9458dac94f34"
+  },
+  "capture_requirements": {
+    "container": "mp4",
+    "resolution": "720p",
+    "fps": 60,
+    "codec": "H.264",
+    "movflags": "+faststart",
+    "trimming": "full footage, no trimming"
+  },
+  "next_marker_rule": "use unique markers, not M15/M16/M22, because those collide with pe_armsupport.c",
+  "result": "no boot until the iPhone camera is back"
+}

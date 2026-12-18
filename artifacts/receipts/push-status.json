@@ -1,0 +1,44 @@
+{
+  "schema": "mako.push-status/1",
+  "at": "2026-12-18T07:12:35Z",
+  "repository": "https://github.com/alacripose/mako-ios6.git",
+  "github": {
+    "full_name": "alacripose/mako-ios6",
+    "id": 1501252477,
+    "visibility": "public",
+    "default_branch": "feat/T-MAKO-0001-mako-board",
+    "created_at": "2026-12-17T21:41:57Z",
+    "pushed_at": "2026-12-18T04:10:20Z",
+    "exists": true,
+    "checked_with": "GitHub integration GITHUB_GET_A_REPOSITORY and GITHUB_GET_A_BRANCH"
+  },
+  "ticket_claim_reviewed": "T-MAKO-0001 clause 16 says alacripose/mako-ios6 repository does not exist yet; GitHub shows it exists and is public on 2026-12-18",
+  "local_repo": {
+    "path": "F:/Documents/mako-ios6",
+    "remote_present_before": false,
+    "remote_added_through_door": {
+      "url": "https://github.com/alacripose/mako-ios6.git",
+      "receipt": "door write .git/config"
+    }
+  },
+  "remote_before": {
+    "branch": "feat/T-MAKO-0001-mako-board",
+    "head": "296a07a585f725761a624174cdeae1eff67e16d0"
+  },
+  "refused_push": {
+    "name": "push-failed",
+    "refusal": "push-failed",
+    "cause": "door push without --path used worktree F:/Documents/systems_orchestration_manager, whose repo has no feat/T-MAKO-0001-mako-board branch; local mako repo had no origin remote",
+    "worktree": "F:/Documents/systems_orchestration_manager",
+    "remote": "origin",
+    "stderr": "error: src refspec feat/T-MAKO-0001-mako-board does not match any\nerror: failed to push some refs to 'https://github.com/alacripose/systems_orchestration_manager.git'"
+  },
+  "successful_push": {
+    "held": true,
+    "via": "devkit-example.exe push --branch feat/T-MAKO-0001-mako-board --remote origin --path F:/Documents/mako-ios6",
+    "head": "aa90fcfbb731103511ac778d386f2fd1b35070b5",
+    "refspec": "feat/T-MAKO-0001-mako-board:feat/T-MAKO-0001-mako-board",
+    "stderr": "To https://github.com/alacripose/mako-ios6.git\n   296a07a..aa90fcf  feat/T-MAKO-0001-mako-board -> feat/T-MAKO-0001-mako-board"
+  },
+  "result": "branch pushed through the door; GitHub branch head is aa90fcfbb731103511ac778d386f2fd1b35070b5"
+}
