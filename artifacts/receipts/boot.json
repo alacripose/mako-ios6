@@ -1,22 +1,22 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-18T02:47:41Z",
+  "at": "2026-12-18T03:06:44Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
   "code": "boot-watchdog-reset",
-  "detail": "fastboot boot of build/mako-boot-test.img (kernel_addr 0x80208000, physBase 0x80218000, 20 s APCS watchdog) ran; USB disappeared, then adb mako reappeared at t=36 s and sys.boot_completed=1 at t=69 s; the watchdog reset proves the trampoline ran; XNU did not reach SpringBoard and the host could not observe the screen or UART, so MDP4/DSI panel init execution is unconfirmed",
+  "detail": "fixed-layout boot test with Ala watching: fastboot boot answered OKAY; the screen left fastboot and showed the Google logo and bootloader unlocked icon, then the phone rebooted at the 20 s APCS watchdog; adb mako at t=36 s and sys.boot_completed=1 at t=69 s; Ala said: Showed the google logo and bootloader unlocked icon past fastboot, then rebooted to lineage; this observation is Ala, not a machine capture; no XNU text, Apple logo or panel-lit result was reported; XNU did not reach SpringBoard and display init execution is unconfirmed",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:bdd0f1c921b8199e95b7629515bf8969c8cffbaeb3e45e3ffd944c04b4a6733e",
-  "image_sha256": "90bc4ea71ff4f041f9133a3f89fb0a04ce93896addde71b9715706147b501395",
+  "image_blake3": "blake3:8cdba7bf877d4e7af447ede6ccbda3614b33905f4ac068c43db57cf1451319c2",
+  "image_sha256": "2a170cb79f6c648ba0066033b30cb60fe40ae078833f2df3e2ab07dd5d597310",
   "kernel": "build/kernelcache.mako",
   "kernel_blake3": "blake3:d797caec9b125c11acb1d176ad464fe597251bb2f62fcd5f9a3fe08c083cf513",
   "kernel_sha256": "f936d9d22bb6d4902b73f00409ae6b9a5c6ebaef6ed1a7158051dbf870db653d",
   "header": {
     "magic": "ANDROID!",
-    "kernel_size": 10010624,
-    "kernel_addr": "0x80208000",
+    "kernel_size": 9949184,
+    "kernel_addr": "0x80300000",
     "ramdisk_size": 0,
     "ramdisk_addr": "0x81800000",
     "second_size": 0,
@@ -25,15 +25,17 @@
     "page_size": 2048
   },
   "layout": {
-    "load_base": "0x80208000",
-    "kernel_offset": "0x10000",
-    "kernel_phys": "0x80218000",
-    "virt_base": "0x80001000",
+    "load_base": "0x80300000",
+    "kernel_offset": "0x00001000",
+    "boot_phys_base": "0x80300000",
+    "virt_base": "0x80000000",
     "entry_va": "0x8011a8e0",
-    "entry_phys": "0x803318e0",
-    "bootargs_phys": "0x80b93000",
-    "top_of_kernel_data_phys": "0x80b94000",
-    "mem_size": "0x08000000"
+    "entry_phys": "0x8041a8e0",
+    "bootargs_phys": "0x80c7c000",
+    "bootargs_virt_after_mmu": "0x8097c000",
+    "top_of_kernel_data_phys": "0x80c80000",
+    "mem_size": "0x08000000",
+    "kernel_phys": "0x80301000"
   },
   "watchdog": {
     "base": "0x0208a000",
@@ -67,17 +69,68 @@
         "t69s": "sys.boot_completed=1"
       },
       "recovered": true
+    },
+    {
+      "n": 3,
+      "image_kernel_addr": "0x80208000",
+      "result": "watchdog-reset-to-android",
+      "observer": "Ala, sitting beside the phone",
+      "observation_quote": "it went to fastboot then rebooted",
+      "observer_note": "Ala says she was in the middle of a match when it happened and had to take her attention away at that exact moment, so kernel boot is not deconfirmed.",
+      "fastboot": "fastboot ready after 13 s; Sending boot.img (9778 KB) OKAY [0.310s]; Booting OKAY [0.028s]; Finished 0.347s",
+      "usb": {
+        "t36s": "adb mako device appears",
+        "t71s": "sys.boot_completed=1"
+      },
+      "recovered": true
+    },
+    {
+      "n": 4,
+      "image_kernel_addr": "0x80300000",
+      "result": "watchdog-reset-to-android",
+      "layout": "fixed: load_base 0x80300000, kernel_phys 0x80301000, virtBase 0x80000000, physBase 0x80300000",
+      "observer": "Ala, sitting beside the phone",
+      "observation_quote": "Showed the google logo and bootloader unlocked icon past fastboot, then rebooted to lineage",
+      "fastboot": "fastboot ready after 14 s; Sending boot.img (9718 KB) OKAY [0.308s]; Booting OKAY [0.029s]; Finished 0.358s",
+      "usb": {
+        "t1s": "adb none, fastboot none",
+        "t36s": "adb mako device appears",
+        "t69s": "sys.boot_completed=1"
+      },
+      "recovered": true
     }
   ],
-  "screen_observation": "not host-visible; no screen capture or UART capture was possible from the host during the boot test",
+  "screen_observation": {
+    "observer": "Ala, sitting beside the phone",
+    "observation_source": "Ala, not a machine capture",
+    "attempt3_quote": "it went to fastboot then rebooted",
+    "attempt3_limit": "Ala says she was in the middle of a match when it happened and had to take her attention away at that exact moment, so kernel boot is not deconfirmed; that earlier view is not a continuous screen record.",
+    "attempt4_quote": "Showed the google logo and bootloader unlocked icon past fastboot, then rebooted to lineage",
+    "attempt4_description": "The screen left fastboot and showed the Google logo and bootloader unlocked icon, then the phone rebooted to Lineage; Ala reported no XNU text, no Apple logo and no panel-lit change."
+  },
   "usb_observation": {
     "before": "mako adb device, sys.boot_completed=1",
     "fastboot": "01acf2a84f107762 fastboot",
-    "after_boot": "USB absent from t=1 s; adb mako at t=36 s; boot_completed=1 at t=69 s"
+    "after_boot": "USB absent at t=1 s; adb mako at t=36 s; boot_completed=1 at t=69 s"
   },
   "final_state": {
     "adb": "01acf2a84f107762 device product:occam model:Nexus_4 device:mako",
     "sys_boot_completed": "1",
     "fastboot": "none"
+  },
+  "image_layout_fixed": {
+    "path": "build/mako-boot-test.img",
+    "bytes": 9951232,
+    "sha256": "2a170cb79f6c648ba0066033b30cb60fe40ae078833f2df3e2ab07dd5d597310",
+    "blake3": "blake3:8cdba7bf877d4e7af447ede6ccbda3614b33905f4ac068c43db57cf1451319c2",
+    "load_base": "0x80300000",
+    "kernel_offset": "0x1000",
+    "kernel_phys": "0x80301000",
+    "boot_virt_base": "0x80000000",
+    "boot_phys_base": "0x80300000",
+    "entry_phys": "0x8041a8e0",
+    "bootargs_phys": "0x80c7c000",
+    "top_of_kernel_data_phys": "0x80c80000",
+    "note": "fixed layout tested in attempt 4"
   }
 }

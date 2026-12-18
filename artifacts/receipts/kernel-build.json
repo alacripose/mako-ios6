@@ -1,6 +1,6 @@
 {
   "schema": "mako.kernel-build/1",
-  "at": "2026-12-18T02:47:41Z",
+  "at": "2026-12-18T03:06:44Z",
   "tree": "sources/xnu-hd2",
   "source_only": false,
   "board": {
@@ -28,9 +28,20 @@
   },
   "boot_image": {
     "path": "build/mako-boot-test.img",
-    "bytes": 10012672,
-    "blake3": "blake3:bdd0f1c921b8199e95b7629515bf8969c8cffbaeb3e45e3ffd944c04b4a6733e",
-    "sha256": "90bc4ea71ff4f041f9133a3f89fb0a04ce93896addde71b9715706147b501395",
+    "bytes": 9951232,
+    "blake3": "blake3:8cdba7bf877d4e7af447ede6ccbda3614b33905f4ac068c43db57cf1451319c2",
+    "sha256": "2a170cb79f6c648ba0066033b30cb60fe40ae078833f2df3e2ab07dd5d597310",
     "receipt": "artifacts/receipts/boot-image.json"
+  },
+  "layout": {
+    "link_base": "0x80001000",
+    "boot_virt_base": "0x80000000",
+    "boot_phys_base": "0x80300000",
+    "load_base": "0x80300000",
+    "kernel_offset": "0x1000",
+    "kernel_phys": "0x80301000",
+    "entry_phys": "0x8041a8e0",
+    "bootargs_phys": "0x80c7c000",
+    "top_of_kernel_data_phys": "0x80c80000"
   }
 }

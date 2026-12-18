@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-18T02:48:05+00:00",
+  "at": "2026-12-18T03:06:54+00:00",
   "device": "mako",
   "stages": [
     {
@@ -10,7 +10,7 @@
       "evidence": [
         "artifacts/receipts/device-status.json"
       ],
-      "detail": "01acf2a84f107762 \u00b7 Android 9 \u00b7 msm8960"
+      "detail": "01acf2a84f107762 · Android 9 · msm8960"
     },
     {
       "stage": "bootloader",
@@ -19,7 +19,7 @@
       "evidence": [
         "artifacts/receipts/fastboot-status.json"
       ],
-      "detail": "mako \u00b7 mako 8GB \u00b7 bootloader MAKOZ30f \u00b7 unlocked"
+      "detail": "mako · mako 8GB · bootloader MAKOZ30f · unlocked"
     },
     {
       "stage": "shim",
@@ -55,7 +55,7 @@
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
       "code": "boot-watchdog-reset",
-      "detail": "fastboot boot of build/mako-boot-test.img (kernel_addr 0x80208000, physBase 0x80218000, 20 s APCS watchdog) ran; USB disappeared, then adb mako reappeared at t=36 s and sys.boot_completed=1 at t=69 s; the watchdog reset proves the trampoline ran; XNU did not reach SpringBoard and the host could not observe the screen or UART, so MDP4/DSI panel init execution is unconfirmed",
+      "detail": "fixed-layout boot test with Ala watching: fastboot boot answered OKAY; the screen left fastboot and showed the Google logo and bootloader unlocked icon, then the phone rebooted at the 20 s APCS watchdog; adb mako at t=36 s and sys.boot_completed=1 at t=69 s; Ala said: Showed the google logo and bootloader unlocked icon past fastboot, then rebooted to lineage; this observation is Ala, not a machine capture; no XNU text, Apple logo or panel-lit result was reported; XNU did not reach SpringBoard and display init execution is unconfirmed",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]

@@ -16,7 +16,7 @@
 - Receipt: artifacts/receipts/boot-image.json.
 
 ## Boot test attempt 1 (failed, frozen)
-- fastboot boot build/mako-boot-test-v1 image with kernel_addr 0x80001000 returned OKAY, then the phone produced no adb or fastboot USB device for over two minutes.
+- The first build of build/mako-boot-test.img with kernel_addr 0x80001000 returned OKAY, then the phone produced no adb or fastboot USB device for over two minutes.
 - Fault: 0x80001000 is below the first System RAM bank 0x80200000 reported by /proc/iomem in data/probes/2026-11-26-mako-console-and-memory.md; the trampoline did not run and the watchdog was not armed.
 - Recovery: Ala held the power button until the phone restarted; Android reached sys.boot_completed=1.
 
@@ -33,3 +33,35 @@
 - adb devices -l: 01acf2a84f107762 device product:occam model:Nexus_4 device:mako.
 - sys.boot_completed=1; fastboot devices empty.
 - Receipt: artifacts/receipts/boot.json.
+
+## Boot test attempt 3 with Ala watching the screen
+- Phone was on Android, serial 01acf2a84f107762, sys.boot_completed=1 before the test.
+- Ala answered Ready to the screen-watch question.
+- adb reboot bootloader; fastboot devices showed 01acf2a84f107762 fastboot after 13 s.
+- fastboot boot build/mako-boot-test.img (the pre-fix image, kernel_addr 0x80208000): Sending boot.img (9778 KB) OKAY [0.310s]; Booting OKAY [0.028s]; Finished. Total time: 0.347s.
+- USB observation: adb mako device appeared at t=36 s; sys.boot_completed=1 at t=71 s.
+- Ala was watching the screen. Her words, exactly: "it went to fastboot then rebooted". In her description, the screen showed fastboot, then the phone rebooted back to Android. She saw no other text, logo or change on the screen.
+- This screen observation is Ala, not a machine capture.
+- Ala then said: "I was in the middle of a match when it happened so kernel boot is not deconfirmed I just had to take my attention away at that exact moment". This means her screen report is not a continuous record and does not deconfirm that the kernel ran. It is also not proof that the screen stayed on fastboot without interruption.
+
+## Layout fault found after attempt 3
+- The XNU early startup in xnu/osfmk/arm/locore.s maps one 1MB section at a time. It writes the section descriptor from boot_args.physBase, and the section base ignores the low 20 bits. It then jumps to the linked virtual address by adding virtBase and subtracting physBase. This requires physBase and virtBase to have the same low 20 bits and the kernel image to sit at physBase plus the linked offset.
+- The pre-fix image had linked base 0x80001000, virtBase 0x80001000 and physBase 0x80218000. XNU mapped VA 0x80001000 to physical 0x80201000, which is 0x17000 below the loaded kernel. The early MMU jump would then fetch the wrong physical instructions before display init.
+- The new image fixes the layout: trampoline and header kernel_addr at 0x80300000; kernel physical base at 0x80301000; boot_args virtBase 0x80000000; boot_args physBase 0x80300000; boot_args Version 2; entry physical 0x8041a8e0; bootargs physical 0x80c7c000; topOfKernelData 0x80c80000. This makes the 1MB section map point at the loaded kernel.
+- New image: build/mako-boot-test.img, 9,951,232 bytes, sha256 2a170cb79f6c648ba0066033b30cb60fe40ae078833f2df3e2ab07dd5d597310, blake3 8cdba7bf877d4e7af447ede6ccbda3614b33905f4ac068c43db57cf1451319c2. Receipt: artifacts/receipts/boot-image.json.
+- The mako LK fastboot code loads the kernel image at header kernel_addr and jumps there; the trampoline arms the 20 s APCS watchdog before jumping to XNU entry.
+
+## Boot test attempt 4 with fixed layout and Ala watching the screen
+- Phone was on Android, serial 01acf2a84f107762, sys.boot_completed=1 before the test.
+- Ala answered Ready to the screen-watch question.
+- adb reboot bootloader; fastboot devices showed 01acf2a84f107762 fastboot after 14 s.
+- fastboot boot build/mako-boot-test.img (fixed layout): Sending boot.img (9718 KB) OKAY [0.308s]; Booting OKAY [0.029s]; Finished. Total time: 0.358s.
+- USB observation: t=1 s adb none and fastboot none; t=36 s adb mako device appeared; t=69 s sys.boot_completed=1.
+- Ala watched the screen. Her words, exactly: "Showed the google logo and bootloader unlocked icon past fastboot, then rebooted to lineage". In her description, the screen left fastboot and showed the Google logo and bootloader unlocked icon, then the phone rebooted to Lineage. She reported no XNU text, no Apple logo and no panel-lit change.
+- This screen observation is Ala, not a machine capture.
+
+## What the observations mean
+- With the pre-fix image, Ala said "it went to fastboot then rebooted". She then said: "I was in the middle of a match when it happened so kernel boot is not deconfirmed I just had to take my attention away at that exact moment". That earlier view is not a continuous screen record and does not deconfirm that the kernel ran.
+- With the fixed layout, the screen left fastboot and showed the Google logo and bootloader unlocked icon, then rebooted to Lineage at about the 20 s watchdog time. This shows that the bootloader exited fastboot and handed control to the boot image; the watchdog reset proves the trampoline at 0x80300000 ran.
+- The Google logo is the bootloader boot splash. Ala reported no XNU text, no Apple logo and no panel-lit change. This shows that the XNU display init produced no visible screen change; it does not prove that the code did not run, and it does not name the exact stopping point in XNU.
+- The next check that would tell in plain words: capture the UARTDM console at 0x16340000 at 115200 baud during one boot. The trampoline prints "mako xnu boot: watchdog armed; jumping __start" before the jump, and XNU early puts print after that. The first missing line names the stopping point.
