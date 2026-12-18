@@ -21,6 +21,10 @@ Juno closed OBS on the laptop. fuser -v /dev/video0 returned no holder. The webc
 - File: /home/ala/mako-webcam-test-mjpeg.mp4
 - ffmpeg logged unable to decode APP fields: Invalid data found when processing input, but it produced 50 frames and a valid 2 s file.
 
+## Decision
+
+Juno message 2026-12-18: 30fps is fine. The accepted laptop webcam capture is 720p 30 fps H.264 MP4 with faststart from MJPEG input. The phone capture rule stays 720p 60 fps H.264 faststart.
+
 ## Conclusion
 
 - The built-in webcam captures real video on debian-fleex.
