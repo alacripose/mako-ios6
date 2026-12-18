@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "apt-get install -y dos2unix >/dev/null 2>&1; find /home/alacrity/mako-toolchain/src/xnu-hd2/xnu -type f -exec dos2unix {} + >/dev/null 2>&1; echo dos2unix_exit=$?; head -1 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/bsd/kern/makesyscalls.sh | od -c | head -2; head -1 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/config/newvers.pl | od -c | head -2; cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu && make -n TARGET_CONFIGS=\"debug arm apq8064_mako\" MACHINE_CONFIG=APQ8064_MAKO 2>&1 | grep -i \"DEBUG_ARM\" | head -3"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c apt-get install -y dos2unix >/dev/null 2>&1; find /home/alacrity/mako-toolchain/src/xnu-hd2/xnu -type f -exec dos2unix {} + >/dev/null 2>&1; echo dos2unix_exit=$?; head -1 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/bsd/kern/makesyscalls.sh | od -c | head -2; head -1 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/config/newvers.pl | od -c | head -2; cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu && make -n TARGET_CONFIGS=\"debug arm apq8064_mako\" MACHINE_CONFIG=APQ8064_MAKO 2>&1 | grep -i \"DEBUG_ARM\" | head -3|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 43611,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "dos2unix_exit=0\n0000000   #   !   /   b   i   n   /   b   a   s   h  \\n\n0000014\n0000000   #   !   /   u   s   r   /   b   i   n   /   p   e   r   l  \\n\n0000020\nmake[1]: Entering directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_ARMPBA8'\n\tTARGET=/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_ARMPBA8/./${exportinc_subdir}/\t\t\t\t\\\n\tTARGET=/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_ARMPBA8/./${exportinc_subdir}/\t\t\t\t\\\n",
+  "stdout_digest": "blake3:b40b6144d26faeb2b8e2996d823f6b072657ea666df2fe11e8c85bbdf3abf0e3",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "cd956f17ec3f91dd3340c35b49a3905a3588f18ac4cc3cea970dba37c3c13ea0 signed by 2 distinct keys"
+}

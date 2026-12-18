@@ -1,192 +1,36 @@
 {
   "schema": "mako.kernel-build/1",
-  "at": "2026-12-18T00:45:02+00:00",
+  "at": "2026-12-18T02:47:41Z",
   "tree": "sources/xnu-hd2",
-  "source_only": true,
+  "source_only": false,
   "board": {
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 12479,
-    "source_digest": "blake3:8056181217d9c127113a5bf2754a270179aa57876c025859b6d66d5668472f89",
+    "source_bytes": 18740,
+    "source_digest": "blake3:bf6641f710ed4d22d62520ecf8e789fd61bbe255368ba438222c5928c0b0416f",
     "header": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
-    "header_bytes": 6958,
-    "header_digest": "blake3:a536a1b4fd016ee89dfa0e810a9deda8e39bcd1cd5679331ec00cc8e2e0f0b03",
-    "markers": {
-      "uart_base": true,
-      "uart_baud": true,
-      "uart_tx_fifo": true,
-      "gic_dist_base": true,
-      "gic_cpu_base": true,
-      "gic_frame_size": true,
-      "timer_base": true,
-      "timer_cpu_offset": true,
-      "timer_clock_27mhz": true,
-      "timer_dgt_base": true,
-      "timer_dgt_div4": true,
-      "timer_interrupts": true,
-      "ram_base": true,
-      "ram_size_2gib": true,
-      "ramoops_reserved": true,
-      "mdp4_base": true,
-      "mdp4_size": true,
-      "dsi0_base": true,
-      "panel_size": true,
-      "panel_timing": true,
-      "panel_clock": true,
-      "mdp4_limits": true,
-      "touch_model": true,
-      "touch_bus": true,
-      "touch_gpios": true,
-      "touch_axis": true,
-      "makedefs_target": true,
-      "machine_configuration": true,
-      "sdcc1_base": true,
-      "sdcc1_irq": true,
-      "sdcc1_bam": true,
-      "files_arm_entry": true
-    },
-    "markers_ok": true,
-    "files_arm_entry": true
+    "change": "PE_init_SocSupport_stub calls mako_framebuffer_init() after mako_uart_init()",
+    "framebuffer_init": "real MDP4/DSI panel init is in pe_apq8064_mako.c; host could not confirm it ran on the phone"
   },
   "build": {
+    "state": "built",
     "path": "build/kernelcache.mako",
-    "state": "blocked",
-    "bytes": 0,
-    "digest": null,
-    "toolchains": {
-      "clang": null,
-      "arm-linux-gnueabihf-gcc": null,
-      "arm-none-eabi-gcc": null,
-      "ld.lld": null,
-      "xcodebuild": null
-    }
-  },
-  "debian_check": {
+    "bytes": 9649888,
+    "digest": "blake3:d797caec9b125c11acb1d176ad464fe597251bb2f62fcd5f9a3fe08c083cf513",
+    "sha256": "f936d9d22bb6d4902b73f00409ae6b9a5c6ebaef6ed1a7158051dbf870db653d",
+    "format": "Mach-O armv7 executable, flags:<NOUNDEFS>",
     "host": "192.168.0.15",
-    "hostname": "cua-driver",
-    "hostname_digest": "blake3:856e243f04196b711b820f185af958392194bcf1311d8e0d2245a296a56efad3",
-    "os_release": "Debian GNU/Linux 13 (trixie)",
-    "os_release_digest": "blake3:d23b2bc9b14f1e18b5fa208ae2a145dfc7e09bacd1edb9063e6a6277eadc36d9",
-    "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
-    "searched": [
-      "/usr /usr/local /opt /srv /root /home/alacrity /mnt/f",
-      "/srv/packages/f-backup-2026-12-13/Documents/mako-ios6/sources",
-      "/srv/scratch/family-ingest",
-      "/home/alacrity/civilian-restore",
-      "/srv/packages/system-backup-2026-12-14"
-    ],
-    "toolchains": {
-      "clang": "/usr/bin/clang-19",
-      "ld64": "/usr/lib/llvm-19/bin/ld64.lld",
-      "ld.lld": "/usr/lib/llvm-19/bin/ld.lld",
-      "cctools": null,
-      "arm-linux-gnueabihf-gcc": "/usr/bin/arm-linux-gnueabihf-gcc",
-      "gcc": "/usr/bin/gcc"
-    },
-    "installed_packages": {
-      "at": "2026-12-18",
-      "method": "apt-get install -y --no-install-recommends clang-19 lld-19 llvm-19 llvm-19-tools",
-      "versions": [
-        "clang-19 1:19.1.7-3+b1",
-        "lld-19 1:19.1.7-3+b1",
-        "llvm-19 1:19.1.7-3+b1",
-        "llvm-19-tools 1:19.1.7-3+b1"
-      ]
-    },
-    "llvm_runtime": "libllvm19:amd64 1:19.1.7-3+b1 now paired with installed clang-19, lld-19, llvm-19 and llvm-19-tools",
-    "linker_probe": {
-      "clang_armv7_macho": "clang-19 -target armv7-apple-darwin -c -x c /dev/null -o /dev/null exited 0",
-      "ld64_lld_armv7": "ld64.lld -arch armv7 -platform_version ios 6.0 6.0 -o /dev/null exited 1: missing or unsupported -arch armv7",
-      "ld64_lld_arm64": "ld64.lld -arch arm64 -platform_version ios 6.0 6.0 -o /dev/null reached undefined symbol: _main, so arm64 Mach-O is supported",
-      "supply": "32-bit ARMv7 Mach-O linker: Apple cctools ld64 from tpoechtrager/cctools-port (supports armv7; needs clang 10+, libdispatch, libblocksruntime, autoconf/automake/libtool)"
-    },
-    "missing_build_tools": [
-      "/usr/bin/xcrun",
-      "/usr/bin/mig",
-      "/usr/bin/unifdef",
-      "/usr/bin/gnutar",
-      "/usr/bin/flex",
-      "/usr/bin/bison"
-    ],
-    "gcc_targets": {
-      "arm-linux-gnueabihf-gcc": "arm-linux-gnueabihf",
-      "gcc": "x86_64-linux-gnu"
-    },
-    "ld_emulations": [
-      "elf_x86_64",
-      "elf32_x86_64",
-      "elf_i386",
-      "elf_iamcu",
-      "i386pep",
-      "i386pe"
-    ],
-    "xnu_sources": {
-      "tree": "/srv/packages/f-backup-2026-12-13/Documents/mako-ios6/sources/xnu-hd2",
-      "readme": "README.md",
-      "readme_bytes": 1512,
-      "readme_digest": "blake3:d3d17c4c84b7afb9357793db95f06c81d7f70cda811369790332362b80d8472f",
-      "source_audit": "SOURCE-AUDIT.md",
-      "source_audit_bytes": 12402,
-      "source_audit_digest": "blake3:2a804d9aa3f6f926868885a8f056c808b349b704121cc1a66d0ac36f53ce2533",
-      "tools": [
-        "tools/check_source_completeness.py"
-      ],
-      "answer": "source only; requires an external Darwin/Mach-O ARM toolchain, generated XNU headers and the matching target configuration; the generated header tree is not included"
-    },
-    "panel_touch_search": "LineageOS lge-kernel-mako cm-14.1 supplies the mako panel timings (drivers/video/msm/mipi_lgit_video_wxga_pt.c, arch/arm/mach-msm/lge/mako/board-mako-display.c) and Synaptics touch bus/IRQ (arch/arm/mach-msm/lge/mako/board-mako-input.c, include/mach/irqs.h); mainline qcom-apq8064.dtsi supplies gsbi3_i2c i2c@16280000 GIC_SPI 151 and TLMM pinctrl@800000 GIC_SPI 16",
-    "result": "kernel-generated-headers-absent"
+    "host_os": "Debian GNU/Linux 13 (trixie)",
+    "build_dir": "/home/alacrity/mako-toolchain/src/xnu-hd2/xnu",
+    "build_log": "/home/alacrity/mako-toolchain/xnu-make22.log",
+    "make_exit": 0,
+    "entry": "0x8011a8e0 (__start)",
+    "base": "0x80001000"
   },
-  "refusal": {
-    "code": "kernel-generated-headers-absent",
-    "detail": "xnu-hd2 is source only: its generated XNU header tree (MIG-generated mach headers and target-generated config headers) is not included (README blake3:d3d17c4c84b7afb9357793db95f06c81d7f70cda811369790332362b80d8472f; SOURCE-AUDIT blake3:2a804d9aa3f6f926868885a8f056c808b349b704121cc1a66d0ac36f53ce2533). Debian 192.168.0.15 now has clang-19 and lld-19 installed; clang-19 compiles armv7-apple-darwin Mach-O, but ld64.lld rejects -arch armv7 (it links arm64). A 32-bit ARMv7 Mach-O linker is supplied by Apple cctools ld64 from tpoechtrager/cctools-port. Host toolchains: clang, arm-linux-gnueabihf-gcc, arm-none-eabi-gcc, ld.lld, xcodebuild"
-  },
-  "subitems": {
-    "ram-map": {
-      "state": "evidence-present",
-      "evidence": [
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
-      ],
-      "detail": "mainline qcom-apq8064-lg-nexus4-mako.dts memory@80000000 reg <0x80000000 0x80000000> = 2 GiB; ramoops reserved at 0x88d00000; board presents one 2 GiB range with the reserved hole noted"
-    },
-    "timer-gic": {
-      "state": "evidence-present",
-      "evidence": [
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
-      ],
-      "detail": "qcom,msm-qgic2 GIC at 0x02000000/0x02002000 (0x1000 each); KPSS timer 0x0200a000 size 0x100, clock-frequency 27 MHz, cpu-offset 0x80000; GPT0 0x0200a004 32768 Hz PPI2 (IRQ 18), CPU0 DGT0 0x0208a024 27MHz/4=6.75 MHz PPI3 (IRQ 19); board uses DGT0 for timebase and compare"
-    },
-    "uart-console": {
-      "state": "evidence-present",
-      "evidence": [
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
-      ],
-      "detail": "gsbi4_serial serial@16340000 size 0x100, GIC_SPI 152, stdout-path serial2:115200n8; mainline msm_serial UARTDM TF=0x70 SR=0x08; board maps 0x16340000 and writes TX FIFO on the bootloader-configured 115200n8 line"
-    },
-    "mdp-panel": {
-      "state": "evidence-present",
-      "evidence": [
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
-      ],
-      "detail": "MDP4 0x05100000 size 0xf0000 GIC_SPI 75 and DSI0 0x04700000 size 0x200; LineageOS lge-kernel-mako cm-14.1 mipi_lgit_video_wxga_pt.c: 768x1280, 24 bpp, 60 Hz, hbp 180, hfp 8, hpw 4, vbp 22, vfp 8, vpw 2, clk_rate 453770000 Hz, 4 DSI lanes, t_clk_post 0x22, t_clk_pre 0x36, esc_byte_ratio 6, bl_max 0x72, bl_min 0x02, fb_num 2; board-mako-display.c: MDP_REV_44, mdp_max_clk 266667000, mdp_max_bw 3000000000, DSI reset PM8921 GPIO42; framebuffer_init remains a no-op because the MDP4/DSI init sequence is not implemented"
-    },
-    "touch": {
-      "state": "evidence-present",
-      "evidence": [
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
-      ],
-      "detail": "Synaptics S7020A ClearPad; LineageOS lge-kernel-mako cm-14.1 board-mako-input.c: APQ8064_GSBI3_QUP_I2C_BUS_ID 3, slave 0x20, SDA GPIO8, SCL GPIO9, INT GPIO6, reset GPIO33, IRQ MSM_GPIO_TO_INT(6), falling trigger, x_max 1535, y_max 2559; include/mach/irqs.h: NR_MSM_IRQS 288 so IRQ 294; mainline qcom-apq8064.dtsi: gsbi3_i2c i2c@16280000 size 0x1000 GIC_SPI 151, TLMM pinctrl@800000 summary GIC_SPI 16"
-    },
-    "sdcc": {
-      "state": "evidence-present",
-      "evidence": [
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
-        "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c"
-      ],
-      "detail": "SDCC1 mmc@12400000 size 0x2000 GIC_SPI 104, BAM 0x12402000 GIC_SPI 98, mako dts &sdcc1 status okay; board records constants, no clock or card-detect driver yet"
-    }
+  "boot_image": {
+    "path": "build/mako-boot-test.img",
+    "bytes": 10012672,
+    "blake3": "blake3:bdd0f1c921b8199e95b7629515bf8969c8cffbaeb3e45e3ffd944c04b4a6733e",
+    "sha256": "90bc4ea71ff4f041f9133a3f89fb0a04ce93896addde71b9715706147b501395",
+    "receipt": "artifacts/receipts/boot-image.json"
   }
 }

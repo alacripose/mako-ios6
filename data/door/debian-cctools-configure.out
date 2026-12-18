@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "cd /home/alacrity/mako-toolchain/cctools-port/cctools && ls configure >/dev/null 2>&1 || echo NO_CONFIGURE; export CC=/usr/bin/clang-19 CXX=/usr/bin/clang++-19 LDFLAGS=-Wl,-rpath,/home/alacrity/mako-toolchain/prefix/lib; ./configure --prefix=/home/alacrity/mako-toolchain/prefix --target=arm-apple-darwin11 --with-libdispatch=/home/alacrity/mako-toolchain/prefix --with-libblocksruntime=/home/alacrity/mako-toolchain/prefix --with-llvm-config=/usr/bin/llvm-config-19 > /home/alacrity/mako-toolchain/cctools-configure.log 2>&1; echo configure_exit=$?; tail -45 /home/alacrity/mako-toolchain/cctools-configure.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c cd /home/alacrity/mako-toolchain/cctools-port/cctools && ls configure >/dev/null 2>&1 || echo NO_CONFIGURE; export CC=/usr/bin/clang-19 CXX=/usr/bin/clang++-19 LDFLAGS=-Wl,-rpath,/home/alacrity/mako-toolchain/prefix/lib; ./configure --prefix=/home/alacrity/mako-toolchain/prefix --target=arm-apple-darwin11 --with-libdispatch=/home/alacrity/mako-toolchain/prefix --with-libblocksruntime=/home/alacrity/mako-toolchain/prefix --with-llvm-config=/usr/bin/llvm-config-19 > /home/alacrity/mako-toolchain/cctools-configure.log 2>&1; echo configure_exit=$?; tail -45 /home/alacrity/mako-toolchain/cctools-configure.log|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 10722,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "configure_exit=0\nchecking for clock_gettime... yes\nchecking for write64... no\nchecking for __cxa_demangle in -lc++abi... no\nchecking for __cxa_demangle in -lc++... no\nchecking for __cxa_demangle in -lsupc++... yes\nchecking for __gcc_personality_v0 in -lgcc... yes\nchecking whether /usr/bin/clang-19 supports -Wno-shift-negative-value... yes\nchecking whether /usr/bin/clang-19 supports -Wno-misleading-indentation... yes\nchecking whether /usr/bin/clang-19 supports -Wno-gnu-folding-constant... yes\nchecking whether /usr/bin/clang-19 supports -Wno-unused-but-set-variable... yes\nchecking whether /usr/bin/clang-19 supports -Wno-deprecated-non-prototype... yes\nchecking whether /usr/bin/clang-19 supports -Wno-vla-cxx-extension... yes\nchecking whether ld supports -rpath,<path>,--enable-new-dtags... yes\nchecking for lto_get_version in -lLTO... no\nchecking for _Block_release in -lBlocksRuntime... yes\nchecking for dispatch_once in -ldispatch... yes\nchecking for dispatch/dispatch.h... yes\nchecking for fts_open in -lfts... no\nchecking tapi/tapi.h and libtapi support... no\n\n### Building without TAPI support ###\n### See README.md -> DEPENDENCIES ###\n\nchecking whether byte ordering is bigendian... no\nchecking that generated files are newer than configure... done\nconfigure: creating ./config.status\nconfig.status: creating Makefile\nconfig.status: creating libstuff/Makefile\nconfig.status: creating libmacho/Makefile\nconfig.status: creating ar/Makefile\nconfig.status: creating as/Makefile\nconfig.status: creating man/Makefile\nconfig.status: creating misc/Makefile\nconfig.status: creating otool/Makefile\nconfig.status: creating efitools/Makefile\nconfig.status: creating ld64/Makefile\nconfig.status: creating ld64/doc/man/Makefile\nconfig.status: creating ld64/src/Makefile\nconfig.status: creating ld64/src/3rd/Makefile\nconfig.status: creating ld64/src/mach_o/Makefile\nconfig.status: creating ld64/src/ld/Makefile\nconfig.status: creating ld64/src/ld/parsers/Makefile\nconfig.status: creating ld64/src/ld/passes/Makefile\nconfig.status: creating ld64/src/other/Makefile\nconfig.status: executing libtool commands\n",
+  "stdout_digest": "blake3:6b311e07b9520e4c0040bf8cf4ade24cf1c0f4b8f656091c079ea9111ed63ca8",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "c3fc6e4fc2c31bd8aa690b93dc7c3b36203542c77c4bf0944a7f96be59327c62 signed by 2 distinct keys"
+}

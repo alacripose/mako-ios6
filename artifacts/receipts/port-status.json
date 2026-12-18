@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-18T00:52:44+00:00",
+  "at": "2026-12-18T02:48:05+00:00",
   "device": "mako",
   "stages": [
     {
@@ -33,12 +33,11 @@
     {
       "stage": "kernel",
       "title": "XNU 2107 (iOS 6) builds for mako",
-      "state": "blocked",
-      "code": "kernel-not-built",
-      "detail": "xnu: ARMv7 sources with 14 board files (pe_apq8060.c, pe_apq8064_mako.c, pe_bcm2835.c, pe_bcm2836.c\u2026); no mako kernelcache is built; xnu-hd2 is source only and its generated XNU headers are absent; Debian 192.168.0.15 has clang-19 and lld-19, but ld64.lld rejects -arch armv7 (cctools-port ld64 supplies the 32-bit ARMv7 Mach-O linker)",
+      "state": "passed",
       "evidence": [
-        "sources/xnu-hd2/xnu"
-      ]
+        "build/kernelcache.mako"
+      ],
+      "detail": "9649888 bytes"
     },
     {
       "stage": "userspace",
@@ -54,11 +53,13 @@
     {
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
-      "state": "pending",
-      "code": "boot-not-attempted",
-      "detail": "a boot needs the shim, the kernel and a system image first",
-      "evidence": []
+      "state": "blocked",
+      "code": "boot-watchdog-reset",
+      "detail": "fastboot boot of build/mako-boot-test.img (kernel_addr 0x80208000, physBase 0x80218000, 20 s APCS watchdog) ran; USB disappeared, then adb mako reappeared at t=36 s and sys.boot_completed=1 at t=69 s; the watchdog reset proves the trampoline ran; XNU did not reach SpringBoard and the host could not observe the screen or UART, so MDP4/DSI panel init execution is unconfirmed",
+      "evidence": [
+        "artifacts/receipts/boot.json"
+      ]
     }
   ],
-  "next": "kernel"
+  "next": "boot"
 }

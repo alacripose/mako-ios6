@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "cd /home/alacrity/mako-toolchain/xnu-deps-linux/bootstrap_cmds-60/migcom.tproj && mkdir -p /home/alacrity/mako-toolchain/prefix/bin /home/alacrity/mako-toolchain/prefix/libexec && install -m 755 mig.sh /home/alacrity/mako-toolchain/prefix/bin/mig && install -m 755 migcom /home/alacrity/mako-toolchain/prefix/libexec/migcom; sed -n \"150,230p\" /home/alacrity/mako-toolchain/xnu-deps-linux/bootstrap_cmds-60/migcom.tproj/mig.sh; echo ---; which arch; ls /usr/bin/arch"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c cd /home/alacrity/mako-toolchain/xnu-deps-linux/bootstrap_cmds-60/migcom.tproj && mkdir -p /home/alacrity/mako-toolchain/prefix/bin /home/alacrity/mako-toolchain/prefix/libexec && install -m 755 mig.sh /home/alacrity/mako-toolchain/prefix/bin/mig && install -m 755 migcom /home/alacrity/mako-toolchain/prefix/libexec/migcom; sed -n \"150,230p\" /home/alacrity/mako-toolchain/xnu-deps-linux/bootstrap_cmds-60/migcom.tproj/mig.sh; echo ---; which arch; ls /usr/bin/arch|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 376,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "    temp=\"${WORKTMP}/${base}.$$\"\n    sourcedir=\"$(dirname \"${file}\")\"\n    if [ -n \"${sdkRoot}\" ]\n    then\n      iSysRootParm=( \"-isysroot\" \"${sdkRoot}\" )\n    fi\n    if [ ! -r \"${file}\" ]\n    then\n      echo \"error: cannot read file ${file}\"\n      rm -rf ${WORKTMP}\n      exit 1\n    fi\n    rm -f \"${temp}.c\" \"${temp}.d\"\n    (echo '#line 1 '\\\"${file}\\\" ; cat \"${file}\" ) > \"${temp}.c\"\n    \"$C\" -E -arch ${arch} ${cppflags} -I \"${sourcedir}\" \"${iSysRootParm[@]}\" \"${temp}.c\" | \"$M\" \"${migflags[@]}\"\n    if [ $? -ne 0 ]\n    then\n      rm -rf \"${temp}.c\" \"${temp}.d\" \"${WORKTMP}\"\n      exit 1\n    fi\n    if [ \"${sawMD}\" -a -f \"${temp}.d\" ]\n    then\n\tdeps=\n\ts=\n\trheader=\"${header-${base}.h}\"\n\tif [ \"${rheader}\" != /dev/null ]; then\n\t\tdeps=\"${deps}${s}${rheader}\"; s=\" \"\n\tfi\n\truser=\"${user-${base}User.c}\"\n\tif [ \"${ruser}\" != /dev/null ]; then\n\t\tdeps=\"${deps}${s}${ruser}\"; s=\" \"\n\tfi\n\trserver=\"${server-${base}Server.c}\"\n\tif [ \"${rserver}\" != /dev/null ]; then\n\t\tdeps=\"${deps}${s}${rserver}\"; s=\" \"\n\tfi\n\trsheader=\"${sheader-/dev/null}\"\n\tif [ \"${rsheader}\" != /dev/null ]; then\n\t\tdeps=\"${deps}${s}${rsheader}\"; s=\" \"\n\tfi\n\triheader=\"${iheader-/dev/null}\"\n\tif [ \"${riheader}\" != /dev/null ]; then\n\t\tdeps=\"${deps}${s}${riheader}\"; s=\" \"\n\tfi\n\trdheader=\"${dheader-/dev/null}\"\n\tif [ \"${rdheader}\" != /dev/null ]; then\n\t\tdeps=\"${deps}${s}${rdheader}\"; s=\" \"\n\tfi\n\tfor target in \"${deps}\"\n\tdo\n\t\tsed -e 's;^'\"${temp}\"'.o[ \t]*:;'\"${target}\"':;' \\\n\t\t    -e 's;: '\"${temp}\"'.c;: '\"$file\"';' \\\n\t\t< \"${temp}.d\" > \"${target}.d\"\n\tdone\n\trm -f \"${temp}.d\"\n    fi\n    rm -f \"${temp}.c\"\ndone\n\n/bin/rmdir \"${WORKTMP}\"\nexit 0\n\n---\n/usr/bin/arch\n/usr/bin/arch\n",
+  "stdout_digest": "blake3:1bc8b1e83b23236ca5f64d601424b36807a0ce6900fc7a6159498b8e38ed59ce",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "66484027ca4a2713876d465e19db9db68e0f4910d6595f652a7ceeec5b38e2a3 signed by 2 distinct keys"
+}

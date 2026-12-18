@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "printf \"%s\\n\" \"void f(void){ __asm(\\\"#DEFINITION#FOO\\\"); __asm(\\\"#DEFINITION##define BAR #4\\\"); }\" > /home/alacrity/mako-toolchain/t.c; /usr/bin/clang-19 -target armv7-apple-darwin -S /home/alacrity/mako-toolchain/t.c -o /home/alacrity/mako-toolchain/t.s; grep -n \"DEFINITION\" /home/alacrity/mako-toolchain/t.s; cat -A /home/alacrity/mako-toolchain/t.s | grep DEFINITION"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c printf \"%s\\n\" \"void f(void){ __asm(\\\"#DEFINITION#FOO\\\"); __asm(\\\"#DEFINITION##define BAR #4\\\"); }\" > /home/alacrity/mako-toolchain/t.c; /usr/bin/clang-19 -target armv7-apple-darwin -S /home/alacrity/mako-toolchain/t.c -o /home/alacrity/mako-toolchain/t.s; grep -n \"DEFINITION\" /home/alacrity/mako-toolchain/t.s; cat -A /home/alacrity/mako-toolchain/t.s | grep DEFINITION|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 282,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "11:\t@DEFINITION#FOO\n14:\t@DEFINITION##define BAR #4\n^I@DEFINITION#FOO$\n^I@DEFINITION##define BAR #4$\n",
+  "stdout_digest": "blake3:bc0bdc9526227ae8cf35aa3e5b5cf925294039c6cb6786c17440056ed62d92fd",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "adbb98b92ff3c0d64bb3712fb4243a0074bb932917aac6a4f51444d893100983 signed by 2 distinct keys"
+}

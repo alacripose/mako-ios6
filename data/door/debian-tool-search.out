@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "apt-cache search \"^mig$|^unifdef$|^gnutar$|^flex$|^bison$|xcrun|mig \" 2>&1 | head -30; echo ---; apt-cache policy unifdef flex bison 2>&1 | head -40; echo ---; ls /srv/packages/f-backup-2026-12-13/Documents/mako-ios6/sources/xnu-hd2/xnu/pexpert/arm/ | head"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c apt-cache search \"^mig$|^unifdef$|^gnutar$|^flex$|^bison$|xcrun|mig \" 2>&1 | head -30; echo ---; apt-cache policy unifdef flex bison 2>&1 | head -40; echo ---; ls /srv/packages/f-backup-2026-12-13/Documents/mako-ios6/sources/xnu-hd2/xnu/pexpert/arm/ | head|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1824,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "bison - YACC-compatible parser generator\nflex - fast lexical analyzer generator\nmig-for-host - GNU Mach Interface Generator - metapackage for host\nunifdef - Remove cpp '#ifdef' lines from files\n---\nunifdef:\n  Installed: (none)\n  Candidate: 2.12-1\n  Version table:\n     2.12-1 500\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\nflex:\n  Installed: (none)\n  Candidate: 2.6.4-8.2+b4\n  Version table:\n     2.6.4-8.2+b4 500\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\nbison:\n  Installed: (none)\n  Candidate: 2:3.8.2+dfsg-1+b2\n  Version table:\n     2:3.8.2+dfsg-1+b2 500\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\n---\nIOS7LeoDisplayBackend.h\nIOS7LeoDisplayObservation.h\nIOS7LeoFunctionalContext.h\nIOS7LeoMemoryObservation.h\nIOS7LeoMemoryPolicy.h\nIOS7LeoRenderMode.h\nIOS7LeoScanoutRow.h\ncommon\nleo_qsd8250_timer.c\nleo_qsd8250_timer.h\n",
+  "stdout_digest": "blake3:d23a3c8bfe9110ad60367d1040778de6be3069df330588396e594cdf8d157605",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "40919d83b895f1bf2b7c0677c949a822d1199c8f6df832dc7cfca071bcb24873 signed by 2 distinct keys"
+}

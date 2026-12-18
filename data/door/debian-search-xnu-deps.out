@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "find /opt /usr/local /home /srv /root -maxdepth 5 \\( -name \"mig\" -o -name \"xnu-deps*\" -o -name \"KernelSDK\" -o -name \"ctfconvert\" \\) 2>/dev/null | head -40; echo ---; find / -xdev -maxdepth 4 -type d -iname \"*xnu*\" 2>/dev/null | head -20; echo ---; which xcrun mig unifdef flex bison gnutar ctfconvert 2>&1"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c find /opt /usr/local /home /srv /root -maxdepth 5 \\( -name \"mig\" -o -name \"xnu-deps*\" -o -name \"KernelSDK\" -o -name \"ctfconvert\" \\) 2>/dev/null | head -40; echo ---; find / -xdev -maxdepth 4 -type d -iname \"*xnu*\" 2>/dev/null | head -20; echo ---; which xcrun mig unifdef flex bison gnutar ctfconvert 2>&1|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 1,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 3045,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "---\n---\n",
+  "stdout_digest": "blake3:946dcd6b4809940614cf0001de06c81fb265dc43a46afc475bb48f6f6b17859f",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "a7d70f243d6849927bcae2ff3f204b3d3908b78e24fe24d75d27b1f8eddc7a25 signed by 2 distinct keys"
+}

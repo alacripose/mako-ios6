@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/bin/chmod",
+    "-R",
+    "a+rx",
+    "/home/alacrity/mako-toolchain/bin"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/chmod -R a+rx /home/alacrity/mako-toolchain/bin|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 405,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "9ec9adcfba3ceb6236f3a1c2fba84fc4e8e5490e7a72f00558766f45f6536d69 signed by 2 distinct keys"
+}

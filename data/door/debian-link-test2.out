@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "printf \"%s\\n\" \"extern unsigned long g;\" \"unsigned long __stack_chk_guard;\" \"void __stack_chk_fail(void){}\" \"unsigned long f(void){ volatile unsigned long x=1; return g+x; }\" \"unsigned long g=5;\" \"void _start(void){ f(); }\" > /home/alacrity/mako-toolchain/ltest2.c; /usr/bin/clang-19 -target armv7-apple-darwin -mthumb -O0 -fstack-protector-all -c /home/alacrity/mako-toolchain/ltest2.c -o /home/alacrity/mako-toolchain/ltest2-thumb.o; /usr/bin/clang-19 -target armv7-apple-darwin -marm -O0 -fstack-protector-all -c /home/alacrity/mako-toolchain/ltest2.c -o /home/alacrity/mako-toolchain/ltest2-arm.o; echo ===thumb-pie===; /home/alacrity/mako-toolchain/bin/ld64-driver -nostdlib -Wl,-pie -Wl,-static -Wl,-image_base,0x80001000 -Wl,-e,__start -o /home/alacrity/mako-toolchain/ltest2-thumb.macho /home/alacrity/mako-toolchain/ltest2-thumb.o 2>&1 | head -8; echo ===arm-pie===; /home/alacrity/mako-toolchain/bin/ld64-driver -nostdlib -Wl,-pie -Wl,-static -Wl,-image_base,0x80001000 -Wl,-e,__start -o /home/alacrity/mako-toolchain/ltest2-arm.macho /home/alacrity/mako-toolchain/ltest2-arm.o 2>&1 | head -8; ls -l /home/alacrity/mako-toolchain/ltest2-*.macho 2>&1"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c printf \"%s\\n\" \"extern unsigned long g;\" \"unsigned long __stack_chk_guard;\" \"void __stack_chk_fail(void){}\" \"unsigned long f(void){ volatile unsigned long x=1; return g+x; }\" \"unsigned long g=5;\" \"void _start(void){ f(); }\" > /home/alacrity/mako-toolchain/ltest2.c; /usr/bin/clang-19 -target armv7-apple-darwin -mthumb -O0 -fstack-protector-all -c /home/alacrity/mako-toolchain/ltest2.c -o /home/alacrity/mako-toolchain/ltest2-thumb.o; /usr/bin/clang-19 -target armv7-apple-darwin -marm -O0 -fstack-protector-all -c /home/alacrity/mako-toolchain/ltest2.c -o /home/alacrity/mako-toolchain/ltest2-arm.o; echo ===thumb-pie===; /home/alacrity/mako-toolchain/bin/ld64-driver -nostdlib -Wl,-pie -Wl,-static -Wl,-image_base,0x80001000 -Wl,-e,__start -o /home/alacrity/mako-toolchain/ltest2-thumb.macho /home/alacrity/mako-toolchain/ltest2-thumb.o 2>&1 | head -8; echo ===arm-pie===; /home/alacrity/mako-toolchain/bin/ld64-driver -nostdlib -Wl,-pie -Wl,-static -Wl,-image_base,0x80001000 -Wl,-e,__start -o /home/alacrity/mako-toolchain/ltest2-arm.macho /home/alacrity/mako-toolchain/ltest2-arm.o 2>&1 | head -8; ls -l /home/alacrity/mako-toolchain/ltest2-*.macho 2>&1|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 374,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "===thumb-pie===\nld: warning: directory not found for option '-F/System/Library/Frameworks/'\n===arm-pie===\nld: warning: directory not found for option '-F/System/Library/Frameworks/'\n-rwxr-xr-x 1 root root 8340 Dec 17 18:58 /home/alacrity/mako-toolchain/ltest2-arm.macho\n-rwxr-xr-x 1 root root 8340 Dec 17 18:58 /home/alacrity/mako-toolchain/ltest2-thumb.macho\n",
+  "stdout_digest": "blake3:e9a20486ea6cb3c72b85d9faaed476d2be2a7cdf73700e2179ffab5e988cd136",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "03c8fec817309dd1d92a13d6223c77ce09550b921d8bb90056d666794643aacd signed by 2 distinct keys"
+}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "echo ===interpreters===; which perl csh tcsh awk gawk mawk sed tr 2>&1; echo ===shebangs===; head -1 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/bsd/kern/makesyscalls.sh | od -c | head -3; head -1 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/config/newvers.pl | od -c | head -3; echo ===target debug===; cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu && make -n TARGET_CONFIGS=\"debug arm apq8064_mako\" 2>&1 | grep -i \"DEBUG_ARM\" | head -5; echo ===target2===; make -p -n TARGET_CONFIGS=\"debug arm apq8064_mako\" 2>/dev/null | grep -E \"^TARGET_CONFIGS|^MACHINE_CONFIG|^TARGET_CONFIGS_UC\" | head -10"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c echo ===interpreters===; which perl csh tcsh awk gawk mawk sed tr 2>&1; echo ===shebangs===; head -1 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/bsd/kern/makesyscalls.sh | od -c | head -3; head -1 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/config/newvers.pl | od -c | head -3; echo ===target debug===; cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu && make -n TARGET_CONFIGS=\"debug arm apq8064_mako\" 2>&1 | grep -i \"DEBUG_ARM\" | head -5; echo ===target2===; make -p -n TARGET_CONFIGS=\"debug arm apq8064_mako\" 2>/dev/null | grep -E \"^TARGET_CONFIGS|^MACHINE_CONFIG|^TARGET_CONFIGS_UC\" | head -10|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 77023,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "===interpreters===\n/usr/bin/perl\n/usr/bin/awk\n/usr/bin/mawk\n/usr/bin/sed\n/usr/bin/tr\n===shebangs===\n0000000   #   !   /   b   i   n   /   b   a   s   h  \\r  \\n\n0000015\n0000000   #   !   /   u   s   r   /   b   i   n   /   p   e   r   l  \\r\n0000020  \\n\n0000021\n===target debug===\nmake[1]: Entering directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_ARMPBA8'\n\tTARGET=/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_ARMPBA8/./${exportinc_subdir}/\t\t\t\t\\\n\tTARGET=/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_ARMPBA8/./${exportinc_subdir}/\t\t\t\t\\\n\tTARGET=/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_ARMPBA8/./${exportinc_subdir}/\t\t\t\t\\\n\tTARGET=/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_ARMPBA8/./${exportinc_subdir}/\t\t\t\t\\\n===target2===\nMACHINE_CONFIG = ARMPBA8\nTARGET_CONFIGS_UC = DEBUG ARM APQ8064_MAKO\nTARGET_CONFIGS = debug arm apq8064_mako\nMACHINE_CONFIG_LC := armpba8\nMACHINE_CONFIG = ARMPBA8\nTARGET_CONFIGS_UC = DEBUG ARM APQ8064_MAKO\nTARGET_CONFIGS = debug arm apq8064_mako\nMACHINE_CONFIG_LC := armpba8\nMACHINE_CONFIG = ARMPBA8\nMACHINE_CONFIG = ARMPBA8\n",
+  "stdout_digest": "blake3:519041dbc097de4e7a7e217a261854b35fbd213ff78b94119b59eb09aaf865d6",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "07230c71f5285cade5e74b3c9fa6d889c439eae28fe00c1fbc8a96a29fa0814c signed by 2 distinct keys"
+}

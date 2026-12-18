@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "ls -la /mnt/f/Documents/mako-ios6 2>&1 | head -20; echo ---; ls /mnt/f/Documents/mako-ios6/sources 2>&1; echo ---; ls /home/alacrity/mako-toolchain/prefix/bin | head -5"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c ls -la /mnt/f/Documents/mako-ios6 2>&1 | head -20; echo ---; ls /mnt/f/Documents/mako-ios6/sources 2>&1; echo ---; ls /home/alacrity/mako-toolchain/prefix/bin | head -5|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 262,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "ls: cannot access '/mnt/f/Documents/mako-ios6': No such file or directory\n---\nls: cannot access '/mnt/f/Documents/mako-ios6/sources': No such file or directory\n---\narm-apple-darwin11-ObjectDump\narm-apple-darwin11-ar\narm-apple-darwin11-as\narm-apple-darwin11-bitcode_strip\narm-apple-darwin11-check_dylib\n",
+  "stdout_digest": "blake3:ff545fd11e39a3f4a170aad69a1a35f8162be02d4e4cb9258335cb89172b8bff",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "8f0ca6a3464fa3b91f592c835f3eb76de183a172bfca84ea4c63ae17565141cf signed by 2 distinct keys"
+}

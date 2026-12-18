@@ -1,0 +1,10 @@
+{
+  "bytes": 128,
+  "content": "export SRCROOT=$(pwd)\r\nexport OBJROOT=$SRCROOT/BUILD/obj\r\nexport DSTROOT=$SRCROOT/BUILD/dst\r\nexport SYMROOT=$SRCROOT/BUILD/sym\r\n",
+  "digest": "blake3:b20fa14072c3c587bf0c958fc066c5a328567bcd43415f725e583ec89e59f1c6",
+  "held": true,
+  "lines": 4,
+  "path": "F:\\Documents\\mako-ios6\\sources\\xnu-hd2\\xnu\\SETUP\\setup.sh",
+  "refusal": null,
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+}

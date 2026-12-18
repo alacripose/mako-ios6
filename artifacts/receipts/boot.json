@@ -1,0 +1,83 @@
+{
+  "schema": "mako.boot/1",
+  "at": "2026-12-18T02:47:41Z",
+  "device": "mako",
+  "serial": "01acf2a84f107762",
+  "booted": false,
+  "state": "blocked",
+  "code": "boot-watchdog-reset",
+  "detail": "fastboot boot of build/mako-boot-test.img (kernel_addr 0x80208000, physBase 0x80218000, 20 s APCS watchdog) ran; USB disappeared, then adb mako reappeared at t=36 s and sys.boot_completed=1 at t=69 s; the watchdog reset proves the trampoline ran; XNU did not reach SpringBoard and the host could not observe the screen or UART, so MDP4/DSI panel init execution is unconfirmed",
+  "image": "build/mako-boot-test.img",
+  "image_blake3": "blake3:bdd0f1c921b8199e95b7629515bf8969c8cffbaeb3e45e3ffd944c04b4a6733e",
+  "image_sha256": "90bc4ea71ff4f041f9133a3f89fb0a04ce93896addde71b9715706147b501395",
+  "kernel": "build/kernelcache.mako",
+  "kernel_blake3": "blake3:d797caec9b125c11acb1d176ad464fe597251bb2f62fcd5f9a3fe08c083cf513",
+  "kernel_sha256": "f936d9d22bb6d4902b73f00409ae6b9a5c6ebaef6ed1a7158051dbf870db653d",
+  "header": {
+    "magic": "ANDROID!",
+    "kernel_size": 10010624,
+    "kernel_addr": "0x80208000",
+    "ramdisk_size": 0,
+    "ramdisk_addr": "0x81800000",
+    "second_size": 0,
+    "second_addr": "0x81100000",
+    "tags_addr": "0x80200100",
+    "page_size": 2048
+  },
+  "layout": {
+    "load_base": "0x80208000",
+    "kernel_offset": "0x10000",
+    "kernel_phys": "0x80218000",
+    "virt_base": "0x80001000",
+    "entry_va": "0x8011a8e0",
+    "entry_phys": "0x803318e0",
+    "bootargs_phys": "0x80b93000",
+    "top_of_kernel_data_phys": "0x80b94000",
+    "mem_size": "0x08000000"
+  },
+  "watchdog": {
+    "base": "0x0208a000",
+    "regs": {
+      "rst": "0x38",
+      "en": "0x40",
+      "sts": "0x44",
+      "bark": "0x4c",
+      "bite": "0x5c"
+    },
+    "timeout_seconds": 20,
+    "tick_hz": 32768,
+    "value": "0x000a0000"
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "image_kernel_addr": "0x80001000",
+      "result": "frozen-no-usb",
+      "fault": "loaded below the first System RAM bank 0x80200000, so the trampoline did not run and the watchdog was not armed",
+      "recovery": "Ala held power until the phone restarted; Android boot_completed=1"
+    },
+    {
+      "n": 2,
+      "image_kernel_addr": "0x80208000",
+      "result": "watchdog-reset-to-android",
+      "fastboot": "Sending boot.img (9778 KB) OKAY; Booting OKAY; Finished 0.345 s",
+      "usb": {
+        "t1s": "adb none, fastboot none",
+        "t36s": "adb mako device appears",
+        "t69s": "sys.boot_completed=1"
+      },
+      "recovered": true
+    }
+  ],
+  "screen_observation": "not host-visible; no screen capture or UART capture was possible from the host during the boot test",
+  "usb_observation": {
+    "before": "mako adb device, sys.boot_completed=1",
+    "fastboot": "01acf2a84f107762 fastboot",
+    "after_boot": "USB absent from t=1 s; adb mako at t=36 s; boot_completed=1 at t=69 s"
+  },
+  "final_state": {
+    "adb": "01acf2a84f107762 device product:occam model:Nexus_4 device:mako",
+    "sys_boot_completed": "1",
+    "fastboot": "none"
+  }
+}

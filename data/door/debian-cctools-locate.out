@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "ls -la /home/alacrity/mako-toolchain/cctools-port/cctools/ld64/src/ld/ | head -30; echo ---; find /home/alacrity/mako-toolchain/cctools-port/cctools -maxdepth 5 -type f -perm -111 | grep -E \"ld64|ld$|otool|ar$\" | head -20; echo ---; tail -5 /home/alacrity/mako-toolchain/cctools-build.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c ls -la /home/alacrity/mako-toolchain/cctools-port/cctools/ld64/src/ld/ | head -30; echo ---; find /home/alacrity/mako-toolchain/cctools-port/cctools -maxdepth 5 -type f -perm -111 | grep -E \"ld64|ld$|otool|ar$\" | head -20; echo ---; tail -5 /home/alacrity/mako-toolchain/cctools-build.log|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 258,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "total 9816\ndrwxr-xr-x 6 root root    4096 Dec 17 18:01 .\ndrwxr-xr-x 8 root root    4096 Dec 17 17:59 ..\n-rw-r--r-- 1 root root       0 Dec 17 18:01 .dirstamp\ndrwxr-xr-x 2 root root    4096 Dec 17 18:01 .libs\n-rw-r--r-- 1 root root    1668 Dec 17 17:57 Architectures.hpp\n-rw-r--r-- 1 root root    3082 Dec 17 17:57 Bitcode.hpp\n-rw-r--r-- 1 root root    8520 Dec 17 17:57 FatFile.cpp\n-rw-r--r-- 1 root root    1630 Dec 17 17:57 FatFile.h\n-rw-r--r-- 1 root root   68666 Dec 17 17:57 HeaderAndLoadCommands.hpp\n-rw-r--r-- 1 root root   62114 Dec 17 17:57 InputFiles.cpp\n-rw-r--r-- 1 root root    5962 Dec 17 17:57 InputFiles.h\n-rw-r--r-- 1 root root   84586 Dec 17 17:57 LinkEdit.hpp\n-rw-r--r-- 1 root root   92619 Dec 17 17:57 LinkEditClassic.hpp\n-rw-r--r-- 1 root root   36685 Dec 17 17:59 Makefile\n-rw-r--r-- 1 root root    1643 Dec 17 17:57 Makefile.am\n-rw-r--r-- 1 root root   34158 Dec 17 17:57 Makefile.in\n-rw-r--r-- 1 root root    2187 Dec 17 17:57 Mangling.cpp\n-rw-r--r-- 1 root root    1335 Dec 17 17:57 Mangling.h\n-rw-r--r-- 1 root root  241396 Dec 17 17:57 Options.cpp\n-rw-r--r-- 1 root root   45528 Dec 17 17:57 Options.h\n-rw-r--r-- 1 root root  320371 Dec 17 17:57 OutputFile.cpp\n-rw-r--r-- 1 root root   19674 Dec 17 17:57 OutputFile.h\n-rw-r--r-- 1 root root   18818 Dec 17 17:57 PlatformSupport.cpp\n-rw-r--r-- 1 root root    3289 Dec 17 17:57 PlatformSupport.h\n-rw-r--r-- 1 root root   74832 Dec 17 18:01 PlatformSupport.o\n-rw-r--r-- 1 root root   93184 Dec 17 17:57 Resolver.cpp\n-rw-r--r-- 1 root root    4822 Dec 17 17:57 Resolver.h\n-rw-r--r-- 1 root root   13800 Dec 17 17:57 ResponseFiles.cpp\n-rw-r--r-- 1 root root    1908 Dec 17 17:57 ResponseFiles.h\n---\n/home/alacrity/mako-toolchain/cctools-port/cctools/otool/otool\n/home/alacrity/mako-toolchain/cctools-port/cctools/ld64/compile_stubs\n/home/alacrity/mako-toolchain/cctools-port/cctools/ld64/src/create_configure\n/home/alacrity/mako-toolchain/cctools-port/cctools/ld64/src/other/ObjectDump\n/home/alacrity/mako-toolchain/cctools-port/cctools/ld64/src/other/unwinddump\n/home/alacrity/mako-toolchain/cctools-port/cctools/ld64/src/ld/ld\n/home/alacrity/mako-toolchain/cctools-port/cctools/ar/ar\n---\nmake[1]: Nothing to be done for 'all'.\nmake[1]: Leaving directory '/home/alacrity/mako-toolchain/cctools-port/cctools/man'\nmake[1]: Entering directory '/home/alacrity/mako-toolchain/cctools-port/cctools'\nmake[1]: Nothing to be done for 'all-am'.\nmake[1]: Leaving directory '/home/alacrity/mako-toolchain/cctools-port/cctools'\n",
+  "stdout_digest": "blake3:3da91ef8eb1e909705fe614f293852837e00363a8dc031352b38cb4f1d272f04",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "2cf06b4346340be23d26cf629964caaecc70ee893598a31e70bd5dadc495fc1e signed by 2 distinct keys"
+}

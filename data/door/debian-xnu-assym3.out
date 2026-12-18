@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG && echo ===ls=== && ls -l assym.s genassym.o genassym.d && echo ===assym-head=== && head -40 assym.s && echo ===makefile=== && sed -n \"440,470p\" Makefile"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG && echo ===ls=== && ls -l assym.s genassym.o genassym.d && echo ===assym-head=== && head -40 assym.s && echo ===makefile=== && sed -n \"440,470p\" Makefile|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 223,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "===ls===\n-rw-r--r-- 1 root root     0 Dec 17 18:34 assym.s\n-rw-r--r-- 1 root root 12845 Dec 17 18:34 genassym.d\n-rw-r--r-- 1 root root 24333 Dec 17 18:34 genassym.o\n===assym-head===\n===makefile===\n\t\ndo_build_all: do_depend\n\n# genassym.o actually is an assembly file,\n# we name it genassym.o to help with the automatic\n# dependency generation\n\nGENASSYM_LOCATION = $(ARCH_CONFIG_LC)\n\nifeq ($(ARCH_CONFIG_LC),x86_64)\nGENASSYM_LOCATION = i386\nendif\n\ngenassym.o: $(SOURCE_DIR)/$(COMPONENT)/$(GENASSYM_LOCATION)/genassym.c\n\t$(_v)${KCC} $(subst -flto,,${CFLAGS}) -MD ${_HOST_EXTRA_CFLAGS} -S -o ${@} -c ${INCFLAGS} $<\n\nassym.s: genassym.o\n\t$(_v)sed -e '/#DEFINITION#/!d' -e 's/^.*#DEFINITION#//' -e 's/\\$$//' -e 'p' -e 's/#//2' -e 's/[^A-Za-z0-9_]*\\([A-Za-z0-9_]*\\)/ \\1_NUM/2' genassym.o > ${@}\n\n${SOBJS}: assym.s\n\n\ndefault_pager.o: $(SOURCE_DIR)/osfmk/default_pager/default_pager.c\n\t${C_RULE_1A}$(SOURCE_DIR)/osfmk/default_pager/${C_RULE_1B}\n\t${C_RULE_2}\n\t${C_RULE_3}\n\t${C_RULE_4}\n\ndp_backing_store.o: $(SOURCE_DIR)/osfmk/default_pager/dp_backing_store.c\n\t${C_RULE_1A}$(SOURCE_DIR)/osfmk/default_pager/${C_RULE_1B}\n\t${C_RULE_2}\n",
+  "stdout_digest": "blake3:e60dd55a08019487dc6ba19b31af3a121ee3db31ffdddcc56a76102993f200ef",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "3a57264a0a0a37c9ec2c160c45a8158778e630d98e1bb8b326a3d0731265eab4 signed by 2 distinct keys"
+}

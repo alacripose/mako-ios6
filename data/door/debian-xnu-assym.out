@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "echo ===assym-files===; find /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj -name \"assym.s\" -o -name \"genassym*\" | head -20; echo ===assym-content===; find /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj -name assym.s -exec sh -c \"echo FILE:\\$1; head -30 \\\"\\$1\\\"\" _ {} \\; | head -80; echo ===log-assym===; grep -n -i \"assym\\|genassym\" /home/alacrity/mako-toolchain/xnu-make10.log | head -30"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c echo ===assym-files===; find /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj -name \"assym.s\" -o -name \"genassym*\" | head -20; echo ===assym-content===; find /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj -name assym.s -exec sh -c \"echo FILE:\\$1; head -30 \\\"\\$1\\\"\" _ {} \\; | head -80; echo ===log-assym===; grep -n -i \"assym\\|genassym\" /home/alacrity/mako-toolchain/xnu-make10.log | head -30|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 265,
+  "refusal": null,
+  "stderr": "head: cannot open '' for reading: No such file or directory\n",
+  "stdout": "===assym-files===\n/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG/genassym.o\n/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG/assym.s\n/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG/genassym.d\n===assym-content===\nFILE:\n===log-assym===\n1502:Makefile:454: warning: overriding recipe for target 'genassym.o'\n1503:/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG/Makefile:454: warning: ignoring old recipe for target 'genassym.o'\n1504:Makefile:457: warning: overriding recipe for target 'assym.s'\n1505:/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG/Makefile:457: warning: ignoring old recipe for target 'assym.s'\n3294:Makefile:454: warning: overriding recipe for target 'genassym.o'\n3295:/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG/Makefile:454: warning: ignoring old recipe for target 'genassym.o'\n3296:Makefile:457: warning: overriding recipe for target 'assym.s'\n3297:/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG/Makefile:457: warning: ignoring old recipe for target 'assym.s'\n4545:In file included from /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/osfmk/arm/genassym.c:67:\n4564:In file included from /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/osfmk/arm/genassym.c:67:\n4572:In file included from /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/osfmk/arm/genassym.c:76:\n",
+  "stdout_digest": "blake3:a9fdf74cbce4b3a9732c883e82d6fb4a2def4f84b6d67edcb43d9c33517e043b",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "9c4c008e24a370737b6a26443a1174139ad9a08b8398a8e22490cc80471d7364 signed by 2 distinct keys"
+}

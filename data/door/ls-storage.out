@@ -1,0 +1,1 @@
+usage: devkit-example debian-run --program <path on the host> [--arg <word>]... --ticket <id> --proof <envelope>

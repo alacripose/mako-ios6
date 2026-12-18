@@ -46,8 +46,8 @@
 
   <div class="facts">
     <div class="fact"><b>device</b><span>01acf2a84f107762 · codename mako · Android 9 · msm8960</span></div>
-    <div class="fact"><b>stages passed</b><span>4 of 6</span></div>
-    <div class="fact"><b>next stage</b><span>kernel</span></div>
+    <div class="fact"><b>stages passed</b><span>5 of 6</span></div>
+    <div class="fact"><b>next stage</b><span>boot</span></div>
     <div class="fact"><b>package</b><span>app-mako@3+blake3:6242a432</span></div>
   </div>
 
@@ -58,9 +58,9 @@
 <tr data-state="passed"><td class="stage">device</td><td><span class="chip">passed</span></td><td class="code"></td><td>01acf2a84f107762 · Android 9 · msm8960</td></tr>
 <tr data-state="passed"><td class="stage">bootloader</td><td><span class="chip">passed</span></td><td class="code"></td><td>mako · mako 8GB · bootloader MAKOZ30f · unlocked</td></tr>
 <tr data-state="passed"><td class="stage">shim</td><td><span class="chip">passed</span></td><td class="code"></td><td>4096 bytes</td></tr>
-<tr data-state="blocked"><td class="stage">kernel</td><td><span class="chip">blocked</span></td><td class="code">kernel-not-built</td><td>xnu: ARMv7 sources with 14 board files (pe_apq8060.c, pe_apq8064_mako.c, pe_bcm2835.c, pe_bcm2836.c…); no mako kernelcache is built; xnu-hd2 is source only and its generated XNU headers are absent; Debian 192.168.0.15 has clang-19 and lld-19, but ld64.lld rejects -arch armv7 (cctools-port ld64 supplies the 32-bit ARMv7 Mach-O linker)</td></tr>
+<tr data-state="passed"><td class="stage">kernel</td><td><span class="chip">passed</span></td><td class="code"></td><td>9649888 bytes</td></tr>
 <tr data-state="passed"><td class="stage">userspace</td><td><span class="chip">passed</span></td><td class="code">userspace-staged</td><td>iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest</td></tr>
-<tr data-state="pending"><td class="stage">boot</td><td><span class="chip">pending</span></td><td class="code">boot-not-attempted</td><td>a boot needs the shim, the kernel and a system image first</td></tr>
+<tr data-state="blocked"><td class="stage">boot</td><td><span class="chip">blocked</span></td><td class="code">boot-watchdog-reset</td><td>fastboot boot of build/mako-boot-test.img (kernel_addr 0x80208000, physBase 0x80218000, 20 s APCS watchdog) ran; USB disappeared, then adb mako reappeared at t=36 s and sys.boot_completed=1 at t=69 s; the watchdog reset proves the trampoline ran; XNU did not reach SpringBoard and the host could not observe the screen or UART, so MDP4/DSI panel init execution is unconfirmed</td></tr>
     </tbody>
   </table>
 

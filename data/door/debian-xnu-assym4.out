@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG && echo ===genassym-head=== && head -40 genassym.o && echo ===grep-def=== && grep -c \"DEFINITION\" genassym.o; grep -n \"DEFINITION\" genassym.o | head -5; echo ===deps-head=== && head -3 genassym.d"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG && echo ===genassym-head=== && head -40 genassym.o && echo ===grep-def=== && grep -c \"DEFINITION\" genassym.o; grep -n \"DEFINITION\" genassym.o | head -5; echo ===deps-head=== && head -3 genassym.d|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 225,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "===genassym-head===\n\t.section\t__TEXT,__text,regular,pure_instructions\n\t.ios_version_min 5, 0\n\t.syntax unified\n\t.globl\t_main                           @ -- Begin function main\n\t.p2align\t1\n\t.code\t16                              @ @main\n\t.thumb_func\t_main\n_main:\nLfunc_begin0:\n\t.file\t1 \"/home/alacrity/mako-toolchain/src/xnu-hd2/xnu\" \"osfmk/arm/genassym.c\"\n\t.loc\t1 119 0                         @ osfmk/arm/genassym.c:119:0\n@ %bb.0:\n\tpush\t{r7, lr}\n\tmov\tr7, sp\n\tsub\tsp, #16\n\tmovw\tr2, :lower16:(L___stack_chk_guard$non_lazy_ptr-(LPC0_0+4))\n\tmovt\tr2, :upper16:(L___stack_chk_guard$non_lazy_ptr-(LPC0_0+4))\nLPC0_0:\n\tadd\tr2, pc\n\tldr\tr2, [r2]\n\tldr\tr2, [r2]\n\tmovw\tr2, :lower16:(L___stack_chk_guard$non_lazy_ptr-(LPC0_1+4))\n\tmovt\tr2, :upper16:(L___stack_chk_guard$non_lazy_ptr-(LPC0_1+4))\nLPC0_1:\n\tadd\tr2, pc\n\tldr\tr2, [r2]\n\tldr\tr2, [r2]\n\tstr\tr2, [sp, #12]\n\tmovs\tr2, #0\n\tstr\tr2, [sp, #8]\n\tstr\tr0, [sp, #4]\n\tstr\tr1, [sp]\nLtmp0:\n\t.loc\t1 121 5 prologue_end            @ osfmk/arm/genassym.c:121:5\n\t@ InlineAsm Start\n\t@DEFINITION##define AST_URGENT\t#4\n\t@ InlineAsm End\n\t.loc\t1 122 5                         @ osfmk/arm/genassym.c:122:5\n\t@ InlineAsm Start\n\t@DEFINITION##define AST_BSD\t#128\n===grep-def===\n71\n36:\t@DEFINITION##define AST_URGENT\t#4\n40:\t@DEFINITION##define AST_BSD\t#128\n44:\t@DEFINITION##define MAX_CPUS\t#32\n48:\t@DEFINITION##define MUTEX_PTR\t#4\n52:\t@DEFINITION##define MUTEX_STATE\t#8\n===deps-head===\ngenassym.o: \\\n  /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/osfmk/arm/genassym.c \\\n  meta_features.h hibernation.h crypto.h dli.h kdebug.h mach_assert.h \\\n",
+  "stdout_digest": "blake3:05ab031aeffe24f0eacacd4a441e6ef75d12432ceacb1bba234725896592b84d",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "54f6ff11c6fb58559aefed6fcbbf457c960ada30828bce51ac1088e84a3201ae signed by 2 distinct keys"
+}

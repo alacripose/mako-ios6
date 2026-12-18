@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld -arch armv7 -static -e _main /home/alacrity/mako-toolchain/probe-armv7/tiny.o -o /home/alacrity/mako-toolchain/probe-armv7/tiny-static 2>&1; echo static_exit=$?; /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld -arch armv7 -dylib -platform_version ios 6.0 6.0 -install_name @executable_path/tiny.dylib /home/alacrity/mako-toolchain/probe-armv7/tiny.o -o /home/alacrity/mako-toolchain/probe-armv7/tiny.dylib 2>&1; echo dylib_exit=$?; ls -l /home/alacrity/mako-toolchain/probe-armv7; file /home/alacrity/mako-toolchain/probe-armv7/tiny-static /home/alacrity/mako-toolchain/probe-armv7/tiny.dylib; sha256sum /home/alacrity/mako-toolchain/probe-armv7/tiny-static /home/alacrity/mako-toolchain/probe-armv7/tiny.dylib 2>&1"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld -arch armv7 -static -e _main /home/alacrity/mako-toolchain/probe-armv7/tiny.o -o /home/alacrity/mako-toolchain/probe-armv7/tiny-static 2>&1; echo static_exit=$?; /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld -arch armv7 -dylib -platform_version ios 6.0 6.0 -install_name @executable_path/tiny.dylib /home/alacrity/mako-toolchain/probe-armv7/tiny.o -o /home/alacrity/mako-toolchain/probe-armv7/tiny.dylib 2>&1; echo dylib_exit=$?; ls -l /home/alacrity/mako-toolchain/probe-armv7; file /home/alacrity/mako-toolchain/probe-armv7/tiny-static /home/alacrity/mako-toolchain/probe-armv7/tiny.dylib; sha256sum /home/alacrity/mako-toolchain/probe-armv7/tiny-static /home/alacrity/mako-toolchain/probe-armv7/tiny.dylib 2>&1|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 1,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 270,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "ld: warning: directory not found for option '-F/System/Library/Frameworks/'\nstatic_exit=0\nld: warning: directory not found for option '-F/System/Library/Frameworks/'\nld: warning: embedded dylibs/frameworks only run on iOS 8 or later\nld: dynamic executables or dylibs must link with libSystem.dylib for architecture armv7\ndylib_exit=0\ntotal 16\n-rwxr-xr-x 1 root root 4148 Dec 17 18:02 tiny-static\n-rw-r--r-- 1 root root   29 Dec 17 18:01 tiny.c\n-rw-r--r-- 1 root root  304 Dec 17 18:01 tiny.o\n/home/alacrity/mako-toolchain/probe-armv7/tiny-static: Mach-O armv7 executable, flags:<NOUNDEFS>\n/home/alacrity/mako-toolchain/probe-armv7/tiny.dylib:  cannot open `/home/alacrity/mako-toolchain/probe-armv7/tiny.dylib' (No such file or directory)\nce28f1feba171994a16613194db4478429d82cd9fb292214dcf52c05a8cec1a3  /home/alacrity/mako-toolchain/probe-armv7/tiny-static\nsha256sum: /home/alacrity/mako-toolchain/probe-armv7/tiny.dylib: No such file or directory\n",
+  "stdout_digest": "blake3:cb47fffd775702bb6a718fcedfaa2829e2e69dc84015882b1535a5752c404f11",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "b78670f6256a37223e84eccce46084c137a9093b132b180e3402e9566474a65f signed by 2 distinct keys"
+}

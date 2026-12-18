@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO; echo ===stackprot-o===; find . -name \"*stack_protector*\" -o -name \"OSRuntime.cpo\" | head; echo ===filelist-grep===; grep -i \"stack_protector\\|OSRuntime\" link.filelist | head -10; echo ===nm-stack-o===; ls -l libkern/DEBUG/stack_protector.o 2>&1; /usr/bin/llvm-nm-19 libkern/DEBUG/stack_protector.o 2>/dev/null | head -20; echo ===nm-osruntime===; /usr/bin/llvm-nm-19 libkern/DEBUG/OSRuntime.cpo 2>/dev/null | grep -i \"cxa_atexit\" | head"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO; echo ===stackprot-o===; find . -name \"*stack_protector*\" -o -name \"OSRuntime.cpo\" | head; echo ===filelist-grep===; grep -i \"stack_protector\\|OSRuntime\" link.filelist | head -10; echo ===nm-stack-o===; ls -l libkern/DEBUG/stack_protector.o 2>&1; /usr/bin/llvm-nm-19 libkern/DEBUG/stack_protector.o 2>/dev/null | head -20; echo ===nm-osruntime===; /usr/bin/llvm-nm-19 libkern/DEBUG/OSRuntime.cpo 2>/dev/null | grep -i \"cxa_atexit\" | head|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 324,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "===stackprot-o===\n./libkern/DEBUG/stack_protector.o\n./libkern/DEBUG/OSRuntime.cpo\n===filelist-grep===\n/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/libkern/DEBUG/OSRuntime.cpo\n/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/libkern/DEBUG/OSRuntimeSupport.o\n/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/libkern/DEBUG/stack_protector.o\n===nm-stack-o===\n-rw-r--r-- 1 root root 2728 Dec 17 18:28 libkern/DEBUG/stack_protector.o\n00000000 T ___stack_chk_fail\n00000050 D ___stack_chk_guard\n         U _panic\n===nm-osruntime===\n000002fc T ___cxa_atexit\n",
+  "stdout_digest": "blake3:b721b77ab2864f03d59ec8dbb608ad2ff65d6cd4bfe28f214e6bfcee9e276f6f",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "3af1097508faa787938ad4b0bbe3b242dd364146ab9f3dcc70942111a08f2142 signed by 2 distinct keys"
+}

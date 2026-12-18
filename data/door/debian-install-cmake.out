@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cmake ninja-build systemtap-sdt-dev linux-libc-dev 2>&1 | tail -15; echo ---; cmake --version | head -1; ninja --version; clang-19 --version | head -1"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cmake ninja-build systemtap-sdt-dev linux-libc-dev 2>&1 | tail -15; echo ---; cmake --version | head -1; ninja --version; clang-19 --version | head -1|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 12394,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "Unpacking linux-libc-dev (6.12.121-1) over (6.12.118-1) ...\r\nSelecting previously unselected package ninja-build.\r\nPreparing to unpack .../5-ninja-build_1.12.1-1_amd64.deb ...\r\nUnpacking ninja-build (1.12.1-1) ...\r\nSelecting previously unselected package systemtap-sdt-dev:amd64.\r\nPreparing to unpack .../6-systemtap-sdt-dev_5.1-5_amd64.deb ...\r\nUnpacking systemtap-sdt-dev:amd64 (5.1-5) ...\r\nSetting up linux-libc-dev (6.12.121-1) ...\r\nSetting up ninja-build (1.12.1-1) ...\r\nSetting up systemtap-sdt-dev:amd64 (5.1-5) ...\r\nSetting up libjsoncpp26:amd64 (1.9.6-3) ...\r\nSetting up cmake-data (3.31.6-2) ...\r\nSetting up librhash1:amd64 (1.4.5-1) ...\r\nSetting up cmake (3.31.6-2) ...\r\nProcessing triggers for libc-bin (2.41-12+deb13u5) ...\r\n---\ncmake version 3.31.6\n1.12.1\nDebian clang version 19.1.7 (3+b1)\n",
+  "stdout_digest": "blake3:8e6e5f858ad9577f9686743c83431bbeb1084f7c1d33f9a2ea3caa140613ec8f",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "9cb06b3ae5e60ae9d160b24bfa736895cb92269aaf18782389435da60b092189 signed by 2 distinct keys"
+}

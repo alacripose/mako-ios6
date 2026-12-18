@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "echo T1; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -mthumb -fapple-kext -fstack-protector-all -O0 -S -x c++ /home/alacrity/mako-toolchain/prot.c -o /home/alacrity/mako-toolchain/o1.s 2>&1; grep -E \"stack_chk|movw|movt|non_lazy|data_region\" /home/alacrity/mako-toolchain/o1.s | head -10; echo T2; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -mthumb -fapple-kext -fPIC -fstack-protector-all -O0 -S -x c++ /home/alacrity/mako-toolchain/prot.c -o /home/alacrity/mako-toolchain/o2.s 2>&1; grep -E \"stack_chk|movw|movt|non_lazy|data_region\" /home/alacrity/mako-toolchain/o2.s | head -10; echo T3; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -mthumb -fapple-kext -mno-movt -fstack-protector-all -O0 -S -x c++ /home/alacrity/mako-toolchain/prot.c -o /home/alacrity/mako-toolchain/o3.s 2>&1; grep -E \"stack_chk|movw|movt|non_lazy|data_region\" /home/alacrity/mako-toolchain/o3.s | head -10"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c echo T1; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -mthumb -fapple-kext -fstack-protector-all -O0 -S -x c++ /home/alacrity/mako-toolchain/prot.c -o /home/alacrity/mako-toolchain/o1.s 2>&1; grep -E \"stack_chk|movw|movt|non_lazy|data_region\" /home/alacrity/mako-toolchain/o1.s | head -10; echo T2; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -mthumb -fapple-kext -fPIC -fstack-protector-all -O0 -S -x c++ /home/alacrity/mako-toolchain/prot.c -o /home/alacrity/mako-toolchain/o2.s 2>&1; grep -E \"stack_chk|movw|movt|non_lazy|data_region\" /home/alacrity/mako-toolchain/o2.s | head -10; echo T3; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -mthumb -fapple-kext -mno-movt -fstack-protector-all -O0 -S -x c++ /home/alacrity/mako-toolchain/prot.c -o /home/alacrity/mako-toolchain/o3.s 2>&1; grep -E \"stack_chk|movw|movt|non_lazy|data_region\" /home/alacrity/mako-toolchain/o3.s | head -10|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 337,
+  "refusal": null,
+  "stderr": "grep: /home/alacrity/mako-toolchain/o3.s: No such file or directory\n",
+  "stdout": "T1\n\tmovw\tr0, :lower16:___stack_chk_guard\n\tmovt\tr0, :upper16:___stack_chk_guard\n\tmovw\tr0, :lower16:___stack_chk_guard\n\tmovt\tr0, :upper16:___stack_chk_guard\n\tmovw\tr0, :lower16:___stack_chk_guard\n\tmovt\tr0, :upper16:___stack_chk_guard\n\t.data_region\n\t.long\t___stack_chk_fail\n\t.end_data_region\nT2\n\tmovw\tr0, :lower16:___stack_chk_guard\n\tmovt\tr0, :upper16:___stack_chk_guard\n\tmovw\tr0, :lower16:___stack_chk_guard\n\tmovt\tr0, :upper16:___stack_chk_guard\n\tmovw\tr0, :lower16:___stack_chk_guard\n\tmovt\tr0, :upper16:___stack_chk_guard\n\t.data_region\n\t.long\t___stack_chk_fail\n\t.end_data_region\nT3\nclang++-19: error: unsupported option '-mno-movt' for target 'armv7-apple-darwin'\n",
+  "stdout_digest": "blake3:633de01690ad4d71c7fc17c66fad8c62fe66cff830a86a6100d6f25cc0288130",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "c65271cf29814443995f967b3975ae1d98af3ffd70252c839baa3bd7386c8531 signed by 2 distinct keys"
+}

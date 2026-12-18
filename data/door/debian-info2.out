@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "echo ---; id; echo ---; df -h / /home | head -5; echo ---; ls /usr/bin/clang* /usr/bin/llvm-config* /usr/bin/ld64* /usr/bin/lld* 2>/dev/null; echo ---; dpkg-query -W clang-19 lld-19 llvm-19-tools git autoconf automake libtool make g++-14 libbsd-dev uuid-dev libblocksruntime-dev libdispatch-dev 2>&1; echo ---; git --version; echo ---; ls -la /home/alacrity | head -20; echo ---; nproc"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c echo ---; id; echo ---; df -h / /home | head -5; echo ---; ls /usr/bin/clang* /usr/bin/llvm-config* /usr/bin/ld64* /usr/bin/lld* 2>/dev/null; echo ---; dpkg-query -W clang-19 lld-19 llvm-19-tools git autoconf automake libtool make g++-14 libbsd-dev uuid-dev libblocksruntime-dev libdispatch-dev 2>&1; echo ---; git --version; echo ---; ls -la /home/alacrity | head -20; echo ---; nproc|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 353,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "---\nuid=0(root) gid=0(root) groups=0(root),992(ollama)\n---\nFilesystem                Size  Used Avail Use% Mounted on\n/dev/mapper/agentvg-root   40G   28G   12G  72% /\n/dev/mapper/agentvg-root   40G   28G   12G  72% /\n---\n/usr/bin/clang++-19\n/usr/bin/clang-19\n/usr/bin/clang-cpp-19\n/usr/bin/ld64.lld-19\n/usr/bin/lld-19\n/usr/bin/lld-link-19\n/usr/bin/llvm-config-19\n---\ndpkg-query: no packages found matching libbsd-dev\ndpkg-query: no packages found matching uuid-dev\ndpkg-query: no packages found matching libblocksruntime-dev\ndpkg-query: no packages found matching libdispatch-dev\nautoconf\t\nautomake\t\nclang-19\t1:19.1.7-3+b1\ng++-14\t14.2.0-19\ngit\t1:2.47.3-0+deb13u1\nlibtool\t\nlld-19\t1:19.1.7-3+b1\nllvm-19-tools\t1:19.1.7-3+b1\nmake\t4.4.1-2\n---\ngit version 2.47.3\n---\ntotal 164\ndrwx------ 33 alacrity alacrity 4096 Dec 17 03:29 .\ndrwxr-xr-x  3 root     root     4096 Nov  6 16:06 ..\n-rw-------  1 alacrity alacrity  104 Nov 24 00:48 .Xauthority\ndrwx------  2 alacrity alacrity 4096 Dec  8 21:51 .basement-proof\n-rw-------  1 alacrity alacrity  191 Dec 12 19:14 .bash_history\n-rw-r--r--  1 alacrity alacrity  220 Jul 12 10:58 .bash_logout\n-rw-r--r--  1 alacrity alacrity 3526 Jul 12 10:58 .bashrc\ndrwxr-xr-x 15 alacrity alacrity 4096 Dec 12 20:04 .cache\ndrwxr-xr-x 13 alacrity alacrity 4096 Dec 12 21:50 .config\ndrwx------  3 alacrity alacrity 4096 Nov  6 19:13 .dbus\ndrwxrwxr-x  3 alacrity alacrity 4096 Nov 25 19:11 .dialin\ndrwxr-xr-x  4 alacrity alacrity 4096 Nov 30 15:32 .dotnet-win\ndrwxr-xr-x  5 alacrity alacrity 4096 Dec 12 21:58 .local\ndrwxr-xr-x  3 alacrity alacrity 4096 Nov 24 01:49 .mozilla\ndrwx------  3 alacrity alacrity 4096 Nov 29 13:43 .nv\ndrwx------  3 alacrity alacrity 4096 Nov 29 12:38 .pki\ndrwx------  2 alacrity alacrity 4096 Nov 24 01:38 .popit-firefox\n-rw-r--r--  1 alacrity alacrity 1021 Nov  6 20:06 .profile\ndrwxr-xr-x  4 alacrity alacrity 4096 Nov 30 16:28 .proton\n---\n8\n",
+  "stdout_digest": "blake3:6ddf84a2c19057e3e02c952a16486a0fabd8e4a43591d2d2904165e8451ddfe4",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "951c493eb837ee7d81142223a12de36f0e7ffc59d4dddbd0b7a3e8cd71d5c1f1 signed by 2 distinct keys"
+}

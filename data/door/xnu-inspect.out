@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\mako-ios6\\data\\door\\xnu_inspect.py|blake3:7f66e6d5426ea95815e84f820cb1c753ed680037268be777db381aad970614a9|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\data\\\\door\\\\xnu_inspect.py|blake3:7f66e6d5426ea95815e84f820cb1c753ed680037268be777db381aad970614a9|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"72dbe6651155ede3776c937565e18609831b3e98b7dce8844d43b7c92ae89273\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"70110c2ae6fd5fc10a1f7a975c89173bc58eee06c4ff148d50ad518c0ef02307011c5e4da2e931b0234d816e9fe56fd44b8d1de689d680ca7b4a8d800d58950f\",\n    \"e2b0fdcbc6dff800b88647374f9cfa72ba98ce1fd1d4395725031cf84de108b3a0e9ba4bf4507d65b24fcfdf06d65b473e251e63be2722a135fdd0b32d882205\"\n  ]\n}",
+    "signers": 2,
+    "verified": "72dbe6651155ede3776c937565e18609831b3e98b7dce8844d43b7c92ae89273 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\mako-ios6\\data\\door\\xnu_inspect.py",
+  "script_digest": "blake3:7f66e6d5426ea95815e84f820cb1c753ed680037268be777db381aad970614a9",
+  "seconds": 5.498,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "tar_entries 3522\ntar_top ['xnu-xnu-2050.48.11']\ntar_has osfmk/arm 0 []\ntar_has osfmk/arm64 0 []\ntar_has pexpert/arm 0 []\ntar_has makedefs 5 ['xnu-xnu-2050.48.11/makedefs', 'xnu-xnu-2050.48.11/makedefs/MakeInc.cmd', 'xnu-xnu-2050.48.11/makedefs/MakeInc.def', 'xnu-xnu-2050.48.11/makedefs/MakeInc.dir', 'xnu-xnu-2050.48.11/makedefs/MakeInc.rule']\ntar_has SETUP 33 ['xnu-xnu-2050.48.11/SETUP', 'xnu-xnu-2050.48.11/SETUP/Makefile', 'xnu-xnu-2050.48.11/SETUP/config', 'xnu-xnu-2050.48.11/SETUP/config/Makefile', 'xnu-xnu-2050.48.11/SETUP/config/config.h']\ntar_has tools/mig 0 []\ntar_has config 88 ['xnu-xnu-2050.48.11/EXTERNAL_HEADERS/corecrypto/cc_config.h', 'xnu-xnu-2050.48.11/SETUP/config', 'xnu-xnu-2050.48.11/SETUP/config/Makefile', 'xnu-xnu-2050.48.11/SETUP/config/config.h', 'xnu-xnu-2050.48.11/SETUP/config/doconf']\ntar_has bsd/Makefile 1 ['xnu-xnu-2050.48.11/bsd/Makefile']\ntar_has osfmk/Makefile 1 ['xnu-xnu-2050.48.11/osfmk/Makefile']\ntree sources/xnu-hd2/xnu exists True\n  top ['.gitignore', 'APPLE_LICENSE', 'Dynamic.xcscheme', 'EXTERNAL_HEADERS', 'LICENSE', 'Makefile', 'README', 'SETUP', 'bsd', 'buildscripts', 'config', 'freebsd_glue.sh', 'iokit', 'kgmacros', 'libkern', 'libsa', 'libsyscall', 'lldbmacros.py', 'machine_configuration', 'makedefs', 'osfmk', 'pexpert', 'security', 'tools', 'xnu', 'xnu-build']\n  sub osfmk/arm True 103\n  sub osfmk/i386 True 157\n  sub pexpert/arm True 46\n  sub makedefs True 4\n  sub SETUP True 32\n  sub tools True 232\n  sub config True 85\ntree sources/xnu-xnu-2050.48.11 exists True\n  top ['.lldbinit', 'APPLE_LICENSE', 'EXTERNAL_HEADERS', 'Makefile', 'README', 'SETUP', 'bsd', 'config', 'iokit', 'kgmacros', 'libkern', 'libsa', 'libsyscall', 'lldbmacros.py', 'makedefs', 'osfmk', 'pexpert', 'security', 'tools']\n  sub osfmk/arm False \n  sub osfmk/i386 True 157\n  sub pexpert/arm False \n  sub makedefs True 4\n  sub SETUP True 32\n  sub tools True 230\n  sub config True 69\n",
+  "stdout_digest": "blake3:91918e7c656cb0eee7548ef39b702eff3f2c6b740977e09e6a4e1b524424c2d1",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "sed -n \"6605,6670p\" /home/alacrity/mako-toolchain/cctools-port/cctools/ld64/src/ld/OutputFile.cpp"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c sed -n \"6605,6670p\" /home/alacrity/mako-toolchain/cctools-port/cctools/ld64/src/ld/OutputFile.cpp|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 237,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "\t\t\t\t\tcase ld::Fixup::kindStoreLittleEndian32:\n\t\t\t\t\tcase ld::Fixup::kindStoreBigEndian32:\n\t\t\t\t\tcase ld::Fixup::kindStoreTargetAddressLittleEndian32:\n\t\t\t\t\tcase ld::Fixup::kindStoreTargetAddressBigEndian32:\n\t\t\t\t\t\trelocLength = 4;\n\t\t\t\t\t\tbreak;\n\t\t\t\t\tcase ld::Fixup::kindStoreLittleEndian64:\n\t\t\t\t\tcase ld::Fixup::kindStoreBigEndian64:\n\t\t\t\t\tcase ld::Fixup::kindStoreTargetAddressLittleEndian64:\n\t\t\t#if SUPPORT_ARCH_arm64e\n\t\t\t\t\tcase ld::Fixup::kindStoreTargetAddressLittleEndianAuth64:\n\t\t\t#endif\n\t\t\t\t\tcase ld::Fixup::kindStoreTargetAddressBigEndian64:\n\t\t\t\t\t\trelocLength = 8;\n\t\t\t\t\t\tbreak;\n\n\t\t\t\t\tdefault:\n\t\t\t\t\t\tthrowf(\"Unhandled kind\");\n\t\t\t\t}\n\t\t\t\tif ( !_options.makeRebaseSection() ) {\n\t\t\t\t\t// If we are the kernel, the emit the correct length of relocation\n\t\t\t\t\t// but for everyone else just emit the pointer size for bincomat.\n\t\t\t\t\t// The kernel is special as it has i386 code in an x86_64 binary\n\t\t\t\t\tif ( !_options.isKernel() )\n\t\t\t\t\t\trelocLength = _localRelocsAtom->pointerSize();\n\t\t\t\t\t_localRelocsAtom->addPointerReloc(relocAddress, target->machoSection(), relocLength);\n\t\t\t\t}\n\t\t\t\tsect->hasLocalRelocs = true;\n\t\t\t}\n\t\t\tbreak;\n\t\tcase ld::Fixup::kindStoreTargetAddressX86BranchPCRel32:\n#if SUPPORT_ARCH_arm64\n\t\tcase ld::Fixup::kindStoreTargetAddressARM64Branch26:\n#endif\n\t\t\tif ( _options.outputKind() == Options::kKextBundle ) {\n\t\t\t\tassert(target != NULL);\n\t\t\t\tif ( target->definition() == ld::Atom::definitionProxy ) {\n\t\t\t\t\t_externalRelocsAtom->addExternalCallSiteReloc(relocAddress, target);\n\t\t\t\t\tfixupWithStore->contentAddendOnly = true;\n\t\t\t\t}\n\t\t\t}\n\t\t\tbreak;\n\t\t\n\t\tcase ld::Fixup::kindStoreARMLow16:\n\t\tcase ld::Fixup::kindStoreThumbLow16:\n\t\t\t// no way to encode rebasing of binding for these instructions\n\t\t\tif ( _options.outputSlidable() || (target->definition() == ld::Atom::definitionProxy) )\n\t\t\t\tthrowf(\"no supported runtime lo16 relocation in %s from %s to %s\", atom->name(), atom->safeFilePath(), target->name());\n\t\t\tbreak;\n\t\t\t\t\n\t\tcase ld::Fixup::kindStoreARMHigh16:\n\t\tcase ld::Fixup::kindStoreThumbHigh16:\n\t\t\t// no way to encode rebasing of binding for these instructions\n\t\t\tif ( _options.outputSlidable() || (target->definition() == ld::Atom::definitionProxy) )\n\t\t\t\tthrowf(\"no supported runtime hi16 relocation in %s from %s to %s\", atom->name(), atom->safeFilePath(), target->name());\n\t\t\tbreak;\n\n#if SUPPORT_ARCH_arm64e\n\t\tcase ld::Fixup::kindStoreLittleEndianAuth64:\n\t\t\tif ( _options.outputKind() == Options::kKextBundle ) {\n\t\t\t\tif ( target->definition() == ld::Atom::definitionProxy ) {\n\t\t\t\t\t_externalRelocsAtom->addExternalPointerReloc(relocAddress, target);\n\t\t\t\t\tsect->hasExternalRelocs = true;\n\t\t\t\t\tfixupWithTarget->contentAddendOnly = true;\n\t\t\t\t}\n\t\t\t\telse {\n",
+  "stdout_digest": "blake3:09592be7565bf87e519405366e8adf967decfbf5786cf76e1046f1f0499935d5",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "cf0232005ecaf691cd8fba08969361672e2594414a320e55a94af751a300a1bf signed by 2 distinct keys"
+}

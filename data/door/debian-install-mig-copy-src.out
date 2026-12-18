@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends flex bison unifdef mig-for-host 2>&1 | tail -12; echo ---; which flex bison unifdef mig mig-for-host 2>&1; mig --version 2>&1 | head -5; echo ---; rm -rf /home/alacrity/mako-toolchain/src; mkdir -p /home/alacrity/mako-toolchain/src; cp -a /srv/packages/f-backup-2026-12-13/Documents/mako-ios6/sources/xnu-hd2 /home/alacrity/mako-toolchain/src/xnu-hd2; ls /home/alacrity/mako-toolchain/src/xnu-hd2/xnu | head"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends flex bison unifdef mig-for-host 2>&1 | tail -12; echo ---; which flex bison unifdef mig mig-for-host 2>&1; mig --version 2>&1 | head -5; echo ---; rm -rf /home/alacrity/mako-toolchain/src; mkdir -p /home/alacrity/mako-toolchain/src; cp -a /srv/packages/f-backup-2026-12-13/Documents/mako-ios6/sources/xnu-hd2 /home/alacrity/mako-toolchain/src/xnu-hd2; ls /home/alacrity/mako-toolchain/src/xnu-hd2/xnu | head|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 9712,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "Selecting previously unselected package mig-for-host:amd64.\r\nPreparing to unpack .../mig-for-host_1.8+git20231217-8_amd64.deb ...\r\nUnpacking mig-for-host:amd64 (1.8+git20231217-8) ...\r\nSelecting previously unselected package unifdef.\r\nPreparing to unpack .../unifdef_2.12-1_amd64.deb ...\r\nUnpacking unifdef (2.12-1) ...\r\nSetting up flex (2.6.4-8.2+b4) ...\r\nSetting up mig-x86-64-gnu (1.8+git20231217-8) ...\r\nSetting up bison (2:3.8.2+dfsg-1+b2) ...\r\nupdate-alternatives: using /usr/bin/bison.yacc to provide /usr/bin/yacc (yacc) in auto mode\r\nSetting up unifdef (2.12-1) ...\r\nSetting up mig-for-host:amd64 (1.8+git20231217-8) ...\r\n---\n/usr/bin/flex\n/usr/bin/bison\n/usr/bin/unifdef\n/bin/sh: 1: mig: not found\n---\nAPPLE_LICENSE\nDynamic.xcscheme\nEXTERNAL_HEADERS\nLICENSE\nMakefile\nREADME\nSETUP\nbsd\nbuildscripts\nconfig\n",
+  "stdout_digest": "blake3:b7d4288fad896fb7ed473eff27403ad0f967e48937863ff26eb9efd9206ba463",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "e8cc61265acd9d345eb32afc9e55d469e39775499664788440dac76be03e9f1f signed by 2 distinct keys"
+}

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/usr/bin/uname",
+    "-a"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/uname -a|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 222,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "Linux cua-driver 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux\n",
+  "stdout_digest": "blake3:7bc98fc477ebf2545c23fa80cf8594174a108d57210c8b516eb4e6dfb9ab662e",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "9cd2e2b6107e3926e00bccfe7a9ca220aaa158c7d47f4ddb10e4e4d6f1bd3acb signed by 2 distinct keys"
+}

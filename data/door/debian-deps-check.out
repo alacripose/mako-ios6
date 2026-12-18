@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "which autoconf automake libtoolize make clang-19 llvm-config-19; echo ---; apt-cache policy libdispatch-dev libblocksruntime-dev libbsd-dev uuid-dev libssl-dev 2>&1 | head -60; echo ---; apt-cache search libdispatch 2>&1 | head -10; echo ---; ls /usr/include/dispatch 2>&1 | head"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c which autoconf automake libtoolize make clang-19 llvm-config-19; echo ---; apt-cache policy libdispatch-dev libblocksruntime-dev libbsd-dev uuid-dev libssl-dev 2>&1 | head -60; echo ---; apt-cache search libdispatch 2>&1 | head -10; echo ---; ls /usr/include/dispatch 2>&1 | head|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1179,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "/usr/bin/make\n/usr/bin/clang-19\n/usr/bin/llvm-config-19\n---\nlibblocksruntime-dev:\n  Installed: (none)\n  Candidate: 0.4.1-1.1+b1\n  Version table:\n     0.4.1-1.1+b1 500\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\nlibbsd-dev:\n  Installed: (none)\n  Candidate: 0.12.2-2\n  Version table:\n     0.12.2-2 500\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\nuuid-dev:\n  Installed: (none)\n  Candidate: 2.41.5-0+deb13u1\n  Version table:\n     2.41.5-0+deb13u1 500\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\n        500 http://security.debian.org/debian-security trixie-security/main amd64 Packages\nlibssl-dev:\n  Installed: 3.5.9-1~deb13u1\n  Candidate: 3.5.10-1~deb13u1\n  Version table:\n     3.5.10-1~deb13u1 500\n        500 http://security.debian.org/debian-security trixie-security/main amd64 Packages\n *** 3.5.9-1~deb13u1 500\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\n        100 /var/lib/dpkg/status\n---\nlibhawtdispatch-java - libdispatch style API for Java and Scala\nlibdispatch-class-perl - dispatch on the type (class) of an argument\n---\nls: cannot access '/usr/include/dispatch': No such file or directory\n",
+  "stdout_digest": "blake3:c79eb8c57f9dcdcdd4708258c909452ab83853bde882dfc97c1eddf73ae68537",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "b049dab3a25c824d9ad672260403b59caecc39d101405f46fd1f284569a7703a signed by 2 distinct keys"
+}

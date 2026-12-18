@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/bin/mkdir",
+    "-p",
+    "/home/alacrity/mako-toolchain/bin",
+    "/home/alacrity/mako-toolchain/sdk"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/mkdir -p /home/alacrity/mako-toolchain/bin /home/alacrity/mako-toolchain/sdk|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 259,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "26c310ff5d46756391866fbea8afecd8617690932dca321b374c7835624c99c6 signed by 2 distinct keys"
+}

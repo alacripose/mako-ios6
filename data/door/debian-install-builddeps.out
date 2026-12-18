@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends autoconf automake libtool pkg-config libblocksruntime-dev libbsd-dev uuid-dev 2>&1 | tail -25; echo ---; which autoconf automake libtoolize pkg-config; echo ---; grep -n \"dispatch\\|libdispatch\\|blocks\" /home/alacrity/mako-toolchain/cctools-port/cctools/configure.ac | head -30"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends autoconf automake libtool pkg-config libblocksruntime-dev libbsd-dev uuid-dev 2>&1 | tail -25; echo ---; which autoconf automake libtoolize pkg-config; echo ---; grep -n \"dispatch\\|libdispatch\\|blocks\" /home/alacrity/mako-toolchain/cctools-port/cctools/configure.ac | head -30|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 15066,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "Selecting previously unselected package pkgconf:amd64.\r\nPreparing to unpack .../11-pkgconf_1.8.1-4_amd64.deb ...\r\nUnpacking pkgconf:amd64 (1.8.1-4) ...\r\nSelecting previously unselected package pkg-config:amd64.\r\nPreparing to unpack .../12-pkg-config_1.8.1-4_amd64.deb ...\r\nUnpacking pkg-config:amd64 (1.8.1-4) ...\r\nSelecting previously unselected package uuid-dev:amd64.\r\nPreparing to unpack .../13-uuid-dev_2.41.5-0+deb13u1_amd64.deb ...\r\nUnpacking uuid-dev:amd64 (2.41.5-0+deb13u1) ...\r\nSetting up m4 (1.4.19-8) ...\r\nSetting up autotools-dev (20240727.1) ...\r\nSetting up libpkgconf3:amd64 (1.8.1-4) ...\r\nSetting up uuid-dev:amd64 (2.41.5-0+deb13u1) ...\r\nSetting up pkgconf-bin (1.8.1-4) ...\r\nSetting up libblocksruntime0 (0.4.1-1.1+b1) ...\r\nSetting up libblocksruntime-dev (0.4.1-1.1+b1) ...\r\nSetting up autoconf (2.72-3.1) ...\r\nSetting up libmd-dev:amd64 (1.1.0-2+b1) ...\r\nSetting up libbsd-dev:amd64 (0.12.2-2) ...\r\nSetting up automake (1:1.17-4) ...\r\nupdate-alternatives: using /usr/bin/automake-1.17 to provide /usr/bin/automake (automake) in auto mode\r\nSetting up libtool (2.5.4-4) ...\r\nSetting up pkgconf:amd64 (1.8.1-4) ...\r\nSetting up pkg-config:amd64 (1.8.1-4) ...\r\nProcessing triggers for libc-bin (2.41-12+deb13u5) ...\r\n---\n/usr/bin/autoconf\n/usr/bin/automake\n/usr/bin/libtoolize\n/usr/bin/pkg-config\n---\n91:EXTRAFLAGS=\"$EXTRAFLAGS -fblocks\"\n366:AC_ARG_WITH([libblocksruntime],\n367:    AS_HELP_STRING([--with-libblocksruntime],\n368:                  [path to the blocks runtime library]),\n369:    [BLOCKS_RUNTIME_DIR=$with_libblocksruntime], [BLOCKS_RUNTIME_DIR=\"\"])\n393:      echo \"Required library libblocksruntime not installed (install libdispatch!)\" >&2\n400:### Check for dispatch library ###\n402:AC_ARG_WITH([libdispatch],\n403:    AS_HELP_STRING([--with-libdispatch],\n404:                  [path to the dispatch library]),\n405:    [LIBDISPATCH_DIR=$with_libdispatch], [LIBDISPATCH_DIR=\"\"])\n429:# FreeBSD requires -lBlocksRuntime for -ldispatch\n435:AC_CHECK_LIB([dispatch], [dispatch_once], [\n436:  AC_CHECK_HEADERS([dispatch/dispatch.h], [DISPATCH_LIB=-ldispatch])], [\n437:    AC_CHECK_LIB([c], [dispatch_once], [\n438:      AC_CHECK_HEADERS([dispatch/dispatch.h], [])], [\n439:        echo \"Required library libdispatch not installed\" >&2\n",
+  "stdout_digest": "blake3:f3f59b7e50566b76ea2852531e8355b43038596a6c6919b8dc71d954bacbcdc7",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "ae15f955ef25ca7a70952ac251f1b36d72607db4483009f3c34a32203ef2332b signed by 2 distinct keys"
+}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "grep -rn \"no supported runtime hi16 relocation\" /home/alacrity/mako-toolchain/cctools-port 2>/dev/null | head -5"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c grep -rn \"no supported runtime hi16 relocation\" /home/alacrity/mako-toolchain/cctools-port 2>/dev/null | head -5|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 2921,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "/home/alacrity/mako-toolchain/cctools-port/cctools/ld64/src/ld/OutputFile.cpp:6659:\t\t\t\tthrowf(\"no supported runtime hi16 relocation in %s from %s to %s\", atom->name(), atom->safeFilePath(), target->name());\n",
+  "stdout_digest": "blake3:9ff560a3c306f4d0badc41e11bf999fbb059bd3cf767680d31f8d3ff45a5c76a",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "6cd1f47f1e43c86da58e8d9715feec09863dd45c3c8251f88ca7f4988dec8873 signed by 2 distinct keys"
+}

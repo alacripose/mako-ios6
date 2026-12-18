@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "cd /home/alacrity/mako-toolchain/apple-libdispatch/build && ninja -t targets all | grep -E \"dispatch.*: (phony|STATIC|SHARED)\" | head -20; echo ---; grep -n \"BUILD_TESTING\\|ENABLE_TESTING\\|add_subdirectory(tests\\|option(\" ../CMakeLists.txt ../cmake/*.cmake 2>/dev/null | head -40"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c cd /home/alacrity/mako-toolchain/apple-libdispatch/build && ninja -t targets all | grep -E \"dispatch.*: (phony|STATIC|SHARED)\" | head -20; echo ---; grep -n \"BUILD_TESTING\\|ENABLE_TESTING\\|add_subdirectory(tests\\|option(\" ../CMakeLists.txt ../cmake/*.cmake 2>/dev/null | head -40|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 267,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "dispatch/test: phony\ndispatch/edit_cache: phony\ndispatch/rebuild_cache: phony\ndispatch/list_install_components: phony\ndispatch/install: phony\ndispatch/install/local: phony\ndispatch/install/strip: phony\ncmake_object_order_depends_target_dispatch: phony\ncmake_object_order_depends_target_dispatch_apply: phony\ncmake_object_order_depends_target_dispatch_api: phony\ncmake_object_order_depends_target_dispatch_debug: phony\ncmake_object_order_depends_target_dispatch_queue_finalizer: phony\ncmake_object_order_depends_target_dispatch_overcommit: phony\ncmake_object_order_depends_target_dispatch_context_for_key: phony\ncmake_object_order_depends_target_dispatch_after: phony\ncmake_object_order_depends_target_dispatch_timer: phony\ncmake_object_order_depends_target_dispatch_timer_short: phony\ncmake_object_order_depends_target_dispatch_timer_timeout: phony\ncmake_object_order_depends_target_dispatch_sema: phony\ncmake_object_order_depends_target_dispatch_timer_bit31: phony\n---\n../CMakeLists.txt:139:option(BUILD_SHARED_LIBS \"build shared libraries\" ON)\n../CMakeLists.txt:141:option(DISPATCH_ENABLE_ASSERTS \"enable debug assertions\" FALSE)\n../CMakeLists.txt:143:option(ENABLE_DISPATCH_INIT_CONSTRUCTOR \"enable libdispatch_init as a constructor\" ON)\n../CMakeLists.txt:146:option(ENABLE_DTRACE \"enable dtrace support\" \"\")\n../CMakeLists.txt:153:option(ENABLE_INTERNAL_PTHREAD_WORKQUEUES \"use libdispatch's own implementation of pthread workqueues\" ${ENABLE_INTERNAL_PTHREAD_WORKQUEUES_DEFAULT})\n../CMakeLists.txt:168:option(INSTALL_PRIVATE_HEADERS \"installs private headers in the same location as the public ones\" OFF)\n../CMakeLists.txt:170:option(ENABLE_SWIFT \"enable libdispatch swift overlay\" OFF)\n../CMakeLists.txt:175:option(ENABLE_THREAD_LOCAL_STORAGE \"enable usage of thread local storage via _Thread_local\" ON)\n../CMakeLists.txt:348:if(BUILD_TESTING)\n../CMakeLists.txt:349:  add_subdirectory(tests)\n",
+  "stdout_digest": "blake3:7470535c984ba79e75b1c2a839052db3834633e509139b5c11e52fb4a45d60f7",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "7eb094fef13cc759abfa4272e166296e7dc7aa85b6b3b23ef37a1ab785a71559 signed by 2 distinct keys"
+}

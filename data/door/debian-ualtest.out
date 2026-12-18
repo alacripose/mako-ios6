@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "printf \"%s\\n\" \".text\" \".code 32\" \".syntax unified\" \"f:\" \"ldmeq sp!, {r4-r7}\" \"ldmgt sp!, {r4-r7}\" \"ldmlt sp!, {r4-r9}\" \"ldrbge r2, [r0], #1\" \"ldrbgt ip, [r0]\" \"ldrbpl r12, [r0], #1\" \"strtge ip, [r1], #4\" \"strtgt ip, [r1]\" \"strbtge r2, [r1], #1\" \"strbtgt ip, [r1]\" \"strbge r2, [r1], #1\" \"strbgt ip, [r1]\" \"strbpl r12, [r1], #1\" \"strnet ip, [r1], #4\" > /home/alacrity/mako-toolchain/ualtest.s; /usr/bin/clang-19 -target armv7-apple-darwin -c -integrated-as /home/alacrity/mako-toolchain/ualtest.s -o /home/alacrity/mako-toolchain/ualtest.o 2>&1; echo exit=$?; nl -ba /home/alacrity/mako-toolchain/ualtest.s"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c printf \"%s\\n\" \".text\" \".code 32\" \".syntax unified\" \"f:\" \"ldmeq sp!, {r4-r7}\" \"ldmgt sp!, {r4-r7}\" \"ldmlt sp!, {r4-r9}\" \"ldrbge r2, [r0], #1\" \"ldrbgt ip, [r0]\" \"ldrbpl r12, [r0], #1\" \"strtge ip, [r1], #4\" \"strtgt ip, [r1]\" \"strbtge r2, [r1], #1\" \"strbtgt ip, [r1]\" \"strbge r2, [r1], #1\" \"strbgt ip, [r1]\" \"strbpl r12, [r1], #1\" \"strnet ip, [r1], #4\" > /home/alacrity/mako-toolchain/ualtest.s; /usr/bin/clang-19 -target armv7-apple-darwin -c -integrated-as /home/alacrity/mako-toolchain/ualtest.s -o /home/alacrity/mako-toolchain/ualtest.o 2>&1; echo exit=$?; nl -ba /home/alacrity/mako-toolchain/ualtest.s|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 388,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "/home/alacrity/mako-toolchain/ualtest.s:18:1: error: invalid instruction, did you mean: strt?\nstrnet ip, [r1], #4\n^\nexit=0\n     1\t.text\n     2\t.code 32\n     3\t.syntax unified\n     4\tf:\n     5\tldmeq sp!, {r4-r7}\n     6\tldmgt sp!, {r4-r7}\n     7\tldmlt sp!, {r4-r9}\n     8\tldrbge r2, [r0], #1\n     9\tldrbgt ip, [r0]\n    10\tldrbpl r12, [r0], #1\n    11\tstrtge ip, [r1], #4\n    12\tstrtgt ip, [r1]\n    13\tstrbtge r2, [r1], #1\n    14\tstrbtgt ip, [r1]\n    15\tstrbge r2, [r1], #1\n    16\tstrbgt ip, [r1]\n    17\tstrbpl r12, [r1], #1\n    18\tstrnet ip, [r1], #4\n",
+  "stdout_digest": "blake3:654fcc67b5f032f98e99ed9a16018bae562326075ea76a034aeaae8e0beaceda",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "0070de19e2495937741c6849c8ed95d9a04becce009940cebcf82cc6af295e73 signed by 2 distinct keys"
+}

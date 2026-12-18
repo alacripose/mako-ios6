@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu; ls -l /usr/bin/tr 2>&1; timeout 15 make -f probe.mk pc TARGET_CONFIGS=\"debug arm apq8064_mako\" XCRUN=/home/alacrity/mako-toolchain/bin/xcrun 2>&1 | tail -5; echo ===withMC===; timeout 15 make -f probe.mk pc TARGET_CONFIGS=\"debug arm apq8064_mako\" MACHINE_CONFIG=APQ8064_MAKO XCRUN=/home/alacrity/mako-toolchain/bin/xcrun 2>&1 | tail -5"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu; ls -l /usr/bin/tr 2>&1; timeout 15 make -f probe.mk pc TARGET_CONFIGS=\"debug arm apq8064_mako\" XCRUN=/home/alacrity/mako-toolchain/bin/xcrun 2>&1 | tail -5; echo ===withMC===; timeout 15 make -f probe.mk pc TARGET_CONFIGS=\"debug arm apq8064_mako\" MACHINE_CONFIG=APQ8064_MAKO XCRUN=/home/alacrity/mako-toolchain/bin/xcrun 2>&1 | tail -5|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 30229,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "-rwxr-xr-x 1 root root 59816 Jun  4  2025 /usr/bin/tr\n===withMC===\n",
+  "stdout_digest": "blake3:5b85d0e3a26f1a71b15fa5210780dc4d06284241b3805b73f17be0b3a70b0863",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "80b5dbfb9f5582871066991561e539e250ef9257505736b4b0cb4dd83739900b signed by 2 distinct keys"
+}

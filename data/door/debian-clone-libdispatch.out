@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "cd /home/alacrity/mako-toolchain && if [ ! -d apple-libdispatch/.git ]; then git clone --depth 1 https://github.com/tpoechtrager/apple-libdispatch.git; fi; echo ---; ls apple-libdispatch | head -20; echo ---; find apple-libdispatch -maxdepth 2 -iname \"*readme*\" -o -iname \"*build*\" | head -20"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c cd /home/alacrity/mako-toolchain && if [ ! -d apple-libdispatch/.git ]; then git clone --depth 1 https://github.com/tpoechtrager/apple-libdispatch.git; fi; echo ---; ls apple-libdispatch | head -20; echo ---; find apple-libdispatch -maxdepth 2 -iname \"*readme*\" -o -iname \"*build*\" | head -20|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1391,
+  "refusal": null,
+  "stderr": "Cloning into 'apple-libdispatch'...\n",
+  "stdout": "---\nCMakeLists.txt\nCONTRIBUTING.md\nINSTALL.md\nLICENSE\nPATCHES\nREADME.md\nTESTING.md\ncmake\nconfig\ndispatch\nlibdispatch.xcodeproj\nman\nos\nprivate\nresolver\nsrc\ntests\ntools\nxcodeconfig\nxcodescripts\n---\napple-libdispatch/README.md\n",
+  "stdout_digest": "blake3:fa6e2446d568cc9c51fcdac31b8c28bc82a213c7458cfe5b072af97c97850c4d",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "af5cecf11d7fe5935f474fc9aaf593a78b1ab54649ec1afc371abe4f03364d01 signed by 2 distinct keys"
+}

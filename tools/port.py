@@ -303,6 +303,11 @@ def stage_boot() -> dict:
     if report.get("booted"):
         return {"state": "passed", "evidence": [str(receipt.relative_to(ROOT))],
                 "detail": report.get("detail", "")}
+    if report:
+        return {"state": report.get("state", "blocked"),
+                "code": report.get("code", "boot-not-reached"),
+                "detail": report.get("detail", ""),
+                "evidence": [str(receipt.relative_to(ROOT))]}
     return {"state": "pending", "code": "boot-not-attempted",
             "detail": "a boot needs the shim, the kernel and a system image first",
             "evidence": []}

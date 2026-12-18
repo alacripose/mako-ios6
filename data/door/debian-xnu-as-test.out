@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu; echo ===clang-raw===; /usr/bin/clang-19 -target armv7-apple-darwin -c -integrated-as -DASSEMBLER -Darm -DARM -D__ARM__ -DPAGE_SIZE_FIXED -I osfmk -I osfmk/arm -I BUILD/obj/EXPORT_HDRS/osfmk -I BUILD/obj/EXPORT_HDRS/libkern -I EXTERNAL_HEADERS libkern/arm/OSAtomic.s -o /home/alacrity/mako-toolchain/osatomic-raw.o 2>&1 | head -12; echo clangraw_exit=$?; echo ===cctools-as===; /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-as -arch armv7 -I . -I osfmk/arm -o /home/alacrity/mako-toolchain/osatomic-as.o libkern/arm/OSAtomic.s 2>&1 | head -12; echo as_exit=$?; echo ===strip-arm===; grep -v \"^[.]arm\" libkern/arm/OSAtomic.s > /home/alacrity/mako-toolchain/osatomic-strip.s; /usr/bin/clang-19 -target armv7-apple-darwin -c -integrated-as -DASSEMBLER -Darm -DARM -D__ARM__ -DPAGE_SIZE_FIXED -I osfmk -I osfmk/arm -I BUILD/obj/EXPORT_HDRS/osfmk -I BUILD/obj/EXPORT_HDRS/libkern -I EXTERNAL_HEADERS /home/alacrity/mako-toolchain/osatomic-strip.s -o /home/alacrity/mako-toolchain/osatomic-strip.o 2>&1 | head -12; echo strip_exit=$?; ls -l /home/alacrity/mako-toolchain/osatomic-raw.o /home/alacrity/mako-toolchain/osatomic-as.o /home/alacrity/mako-toolchain/osatomic-strip.o 2>&1"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c cd /home/alacrity/mako-toolchain/src/xnu-hd2/xnu; echo ===clang-raw===; /usr/bin/clang-19 -target armv7-apple-darwin -c -integrated-as -DASSEMBLER -Darm -DARM -D__ARM__ -DPAGE_SIZE_FIXED -I osfmk -I osfmk/arm -I BUILD/obj/EXPORT_HDRS/osfmk -I BUILD/obj/EXPORT_HDRS/libkern -I EXTERNAL_HEADERS libkern/arm/OSAtomic.s -o /home/alacrity/mako-toolchain/osatomic-raw.o 2>&1 | head -12; echo clangraw_exit=$?; echo ===cctools-as===; /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-as -arch armv7 -I . -I osfmk/arm -o /home/alacrity/mako-toolchain/osatomic-as.o libkern/arm/OSAtomic.s 2>&1 | head -12; echo as_exit=$?; echo ===strip-arm===; grep -v \"^[.]arm\" libkern/arm/OSAtomic.s > /home/alacrity/mako-toolchain/osatomic-strip.s; /usr/bin/clang-19 -target armv7-apple-darwin -c -integrated-as -DASSEMBLER -Darm -DARM -D__ARM__ -DPAGE_SIZE_FIXED -I osfmk -I osfmk/arm -I BUILD/obj/EXPORT_HDRS/osfmk -I BUILD/obj/EXPORT_HDRS/libkern -I EXTERNAL_HEADERS /home/alacrity/mako-toolchain/osatomic-strip.s -o /home/alacrity/mako-toolchain/osatomic-strip.o 2>&1 | head -12; echo strip_exit=$?; ls -l /home/alacrity/mako-toolchain/osatomic-raw.o /home/alacrity/mako-toolchain/osatomic-as.o /home/alacrity/mako-toolchain/osatomic-strip.o 2>&1|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 2,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 452,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "===clang-raw===\nlibkern/arm/OSAtomic.s:36:1: error: invalid instruction, did you mean: b, bl, bx, it?\n. 1\n^\nclangraw_exit=0\n===cctools-as===\nexecvp clang failed: No such file or directory\nas_exit=0\n===strip-arm===\nstrip_exit=0\nls: cannot access '/home/alacrity/mako-toolchain/osatomic-raw.o': No such file or directory\nls: cannot access '/home/alacrity/mako-toolchain/osatomic-as.o': No such file or directory\n-rw-r--r-- 1 root root 644 Dec 17 18:33 /home/alacrity/mako-toolchain/osatomic-strip.o\n",
+  "stdout_digest": "blake3:49e281829483dacd92a70d0115648b92435cc644d63a6763deb5242d3df969e7",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "6957c756a5d69ca09ac0714ceafd8a55c9b5e2b28c7214afa9a5fe2d5bdb9548 signed by 2 distinct keys"
+}

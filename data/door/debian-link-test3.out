@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "echo KEXT_COMPILE; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -mthumb -fapple-kext -O0 -fstack-protector-all -c -x c++ /home/alacrity/mako-toolchain/ltest2.c -o /home/alacrity/mako-toolchain/ltest2cpp-kext.o 2>&1 | head -5; /usr/bin/llvm-nm-19 /home/alacrity/mako-toolchain/ltest2cpp-kext.o | grep -E \"stack_chk|_start|_f\" | head; echo KEXT_LINK; /home/alacrity/mako-toolchain/bin/ld64-driver -nostdlib -Wl,-pie -Wl,-static -Wl,-image_base,0x80001000 -Wl,-e,__start -o /home/alacrity/mako-toolchain/ltest2cpp-kext.macho /home/alacrity/mako-toolchain/ltest2cpp-kext.o 2>&1 | head -6; echo NO_KEXT_COMPILE; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -mthumb -O0 -fstack-protector-all -c -x c++ /home/alacrity/mako-toolchain/ltest2.c -o /home/alacrity/mako-toolchain/ltest2cpp-nokext.o 2>&1 | head -5; echo NO_KEXT_LINK; /home/alacrity/mako-toolchain/bin/ld64-driver -nostdlib -Wl,-pie -Wl,-static -Wl,-image_base,0x80001000 -Wl,-e,__start -o /home/alacrity/mako-toolchain/ltest2cpp-nokext.macho /home/alacrity/mako-toolchain/ltest2cpp-nokext.o 2>&1 | head -6; ls -l /home/alacrity/mako-toolchain/ltest2cpp-*.macho 2>&1"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c echo KEXT_COMPILE; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -mthumb -fapple-kext -O0 -fstack-protector-all -c -x c++ /home/alacrity/mako-toolchain/ltest2.c -o /home/alacrity/mako-toolchain/ltest2cpp-kext.o 2>&1 | head -5; /usr/bin/llvm-nm-19 /home/alacrity/mako-toolchain/ltest2cpp-kext.o | grep -E \"stack_chk|_start|_f\" | head; echo KEXT_LINK; /home/alacrity/mako-toolchain/bin/ld64-driver -nostdlib -Wl,-pie -Wl,-static -Wl,-image_base,0x80001000 -Wl,-e,__start -o /home/alacrity/mako-toolchain/ltest2cpp-kext.macho /home/alacrity/mako-toolchain/ltest2cpp-kext.o 2>&1 | head -6; echo NO_KEXT_COMPILE; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -mthumb -O0 -fstack-protector-all -c -x c++ /home/alacrity/mako-toolchain/ltest2.c -o /home/alacrity/mako-toolchain/ltest2cpp-nokext.o 2>&1 | head -5; echo NO_KEXT_LINK; /home/alacrity/mako-toolchain/bin/ld64-driver -nostdlib -Wl,-pie -Wl,-static -Wl,-image_base,0x80001000 -Wl,-e,__start -o /home/alacrity/mako-toolchain/ltest2cpp-nokext.macho /home/alacrity/mako-toolchain/ltest2cpp-nokext.o 2>&1 | head -6; ls -l /home/alacrity/mako-toolchain/ltest2cpp-*.macho 2>&1|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 2,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 420,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "KEXT_COMPILE\n00000000 T __Z16__stack_chk_failv\n00000084 T __Z6_startv\n         U ___stack_chk_fail\n000000c8 S ___stack_chk_guard\nKEXT_LINK\nld: warning: directory not found for option '-F/System/Library/Frameworks/'\nUndefined symbols for architecture armv7:\n  \"___stack_chk_fail\", referenced from:\n      __Z16__stack_chk_failv in ltest2cpp-kext.o\n      __Z1fv in ltest2cpp-kext.o\n      __Z6_startv in ltest2cpp-kext.o\nNO_KEXT_COMPILE\nNO_KEXT_LINK\nld: warning: directory not found for option '-F/System/Library/Frameworks/'\nUndefined symbols for architecture armv7:\n  \"___stack_chk_fail\", referenced from:\n      __Z16__stack_chk_failv in ltest2cpp-nokext.o\n      __Z1fv in ltest2cpp-nokext.o\n      __Z6_startv in ltest2cpp-nokext.o\nls: cannot access '/home/alacrity/mako-toolchain/ltest2cpp-*.macho': No such file or directory\n",
+  "stdout_digest": "blake3:ebfa27bf702a04d3ed60008089227ee57803dbfbaf74fdd6ce21df5ed0bc628d",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "3dfa87654fea5f18ff4ba2751a39db9718404557dbc71757f0bccad52eb1fc0e signed by 2 distinct keys"
+}

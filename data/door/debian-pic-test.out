@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "printf \"%s\\n\" \"extern unsigned long g;\" \"unsigned long f(void){ return g; }\" > /home/alacrity/mako-toolchain/pic.c; echo ===default===; /usr/bin/clang-19 -target armv7-apple-darwin -O0 -S /home/alacrity/mako-toolchain/pic.c -o - | grep -E \"movw|movt|non_lazy|ldr.*g\" | head -10; echo ===apple-kext===; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -fapple-kext -O0 -S -x c++ /home/alacrity/mako-toolchain/pic.c -o - | grep -E \"movw|movt|non_lazy|ldr.*g\" | head -10; echo ===fpic-plus-kext===; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -fapple-kext -fPIC -O0 -S -x c++ /home/alacrity/mako-toolchain/pic.c -o - | grep -E \"movw|movt|non_lazy|ldr.*g\" | head -10"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c printf \"%s\\n\" \"extern unsigned long g;\" \"unsigned long f(void){ return g; }\" > /home/alacrity/mako-toolchain/pic.c; echo ===default===; /usr/bin/clang-19 -target armv7-apple-darwin -O0 -S /home/alacrity/mako-toolchain/pic.c -o - | grep -E \"movw|movt|non_lazy|ldr.*g\" | head -10; echo ===apple-kext===; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -fapple-kext -O0 -S -x c++ /home/alacrity/mako-toolchain/pic.c -o - | grep -E \"movw|movt|non_lazy|ldr.*g\" | head -10; echo ===fpic-plus-kext===; /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -fapple-kext -fPIC -O0 -S -x c++ /home/alacrity/mako-toolchain/pic.c -o - | grep -E \"movw|movt|non_lazy|ldr.*g\" | head -10|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 361,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "===default===\n\tmovw\tr0, :lower16:(L_g$non_lazy_ptr-(LPC0_0+4))\n\tmovt\tr0, :upper16:(L_g$non_lazy_ptr-(LPC0_0+4))\n\t.section\t__DATA,__nl_symbol_ptr,non_lazy_symbol_pointers\nL_g$non_lazy_ptr:\n===apple-kext===\n===fpic-plus-kext===\n",
+  "stdout_digest": "blake3:d367a8468f9813fa838d469a40ea7d299cd3ccf8fa11c41fce1f6f5826c965cd",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "7b2c3fd7841e1be8bb56b2fde4f5bcc4d81f4a98238ef80fc2bd7193d83874b5 signed by 2 distinct keys"
+}

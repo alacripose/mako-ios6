@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "echo ===env===; env | grep -i -E \"MACHINE|TARGET|ARCH|KERNEL\" ; echo ===grep===; grep -rn \"ARMPBA8\" /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/Makefile /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/machine_configuration 2>&1 | head -30; echo ===makefile===; head -80 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/Makefile"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c echo ===env===; env | grep -i -E \"MACHINE|TARGET|ARCH|KERNEL\" ; echo ===grep===; grep -rn \"ARMPBA8\" /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/Makefile /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/machine_configuration 2>&1 | head -30; echo ===makefile===; head -80 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/Makefile|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 291,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "===env===\n===grep===\n/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:7:export DEFAULT_ARM_MACHINE_CONFIG = ARMPBA8\n/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:123:export SUPPORTED_ARM_MACHINE_CONFIGS := S5L8920X S5L8922X S5L8930X ARMPBA8 SUN4I OMAP3530 OMAP335X RASPBERRYPI \\\n/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:322:ARCH_FLAGS_ARM_ARMPBA8\t= -arch armv7\n===makefile===\nifndef VERSDIR\nexport VERSDIR=$(shell /bin/pwd)\nendif\nifndef SRCROOT\nexport SRCROOT=$(shell /bin/pwd)\nendif\nifndef OBJROOT\nexport OBJROOT=$(SRCROOT)/BUILD/obj/\nendif\nifndef DSTROOT\nexport DSTROOT=$(SRCROOT)/BUILD/dst/\nendif\nifndef SYMROOT\nexport SYMROOT=$(SRCROOT)/BUILD/sym/\nendif\n\nexport MakeInc_cmd=${VERSDIR}/makedefs/MakeInc.cmd\nexport MakeInc_def=${VERSDIR}/makedefs/MakeInc.def\nexport MakeInc_rule=${VERSDIR}/makedefs/MakeInc.rule\nexport MakeInc_dir=${VERSDIR}/makedefs/MakeInc.dir\n\n\ninclude $(MakeInc_cmd)\ninclude $(MakeInc_def)\n\nALL_SUBDIRS = \\\n\tiokit \\\n\tosfmk \\\n\tbsd  \\\n\tpexpert \\\n\tlibkern \\\n\tlibsa \\\n\tsecurity\n\nCONFIG_SUBDIRS_I386 = config\nCONFIG_SUBDIRS_X86_64 = config\nCONFIG_SUBDIRS_ARM = config\nCONFIG_SUBDIRS_ARM64 = config\n\nINSTINC_SUBDIRS = $(ALL_SUBDIRS) EXTERNAL_HEADERS\nINSTINC_SUBDIRS_I386 = $(INSTINC_SUBDIRS)\nINSTINC_SUBDIRS_X86_64 = $(INSTINC_SUBDIRS)\nINSTINC_SUBDIRS_ARM = $(INSTINC_SUBDIRS)\nINSTINC_SUBDIRS_ARM64 = $(INSTINC_SUBDIRS)\n\nEXPINC_SUBDIRS = $(ALL_SUBDIRS)\nEXPINC_SUBDIRS_I386 = $(EXPINC_SUBDIRS)\nEXPINC_SUBDIRS_X86_64 = $(EXPINC_SUBDIRS)\nEXPINC_SUBDIRS_ARM = $(EXPINC_SUBDIRS)\nEXPINC_SUBDIRS_ARM64 = $(EXPINC_SUBDIRS)\n\nSETUP_SUBDIRS = SETUP\n\nCOMP_SUBDIRS_I386 = $(ALL_SUBDIRS)\nCOMP_SUBDIRS_X86_64 = $(ALL_SUBDIRS)\nCOMP_SUBDIRS_ARM = $(ALL_SUBDIRS)\nCOMP_SUBDIRS_ARM64 = $(ALL_SUBDIRS)\n\nINST_SUBDIRS =\t\\\n\tlibkern\t\\\n\tlibsa   \\\n\tiokit\t\\\n\tosfmk\t\\\n\tbsd\t\\\n\tconfig\t\\\n\tsecurity\n\nINSTALL_KERNEL_FILE = mach_kernel\n\nINSTALL_KERNEL_DIR = /\n\nINSTALL_KERNEL_SYM_DIR = $(INSTALL_KERNEL_DIR)/System/Library/Extensions/KDK/\n\n\nINSTMAN_SUBDIRS = \\\n\tbsd\n\ninclude $(MakeInc_rule)\ninclude $(MakeInc_dir)\n\n",
+  "stdout_digest": "blake3:56870158202f8f27276bbbbc655eec49f909e64535ceddfca7d17a791ba77323",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "f5dfcc5656864164f2e7f0c21b075dec551cb873e078e52b7a54b0ddba9225cd signed by 2 distinct keys"
+}

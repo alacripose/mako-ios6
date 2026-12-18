@@ -1,0 +1,10 @@
+{
+  "bytes": 465,
+  "content": "export MakeInc_cmd=${SRCROOT}/makedefs/MakeInc.cmd\r\nexport MakeInc_def=${SRCROOT}/makedefs/MakeInc.def\r\nexport MakeInc_rule=${SRCROOT}/makedefs/MakeInc.rule\r\nexport MakeInc_dir=${SRCROOT}/makedefs/MakeInc.dir\r\n\r\n\r\ninclude $(MakeInc_cmd)\r\ninclude $(MakeInc_def)\r\n\r\nSETUP_SUBDIRS = \t\\\r\n\tconfig\t\t\\\r\n\tdecomment\t\\\r\n\tmd\r\n\r\nifeq ($(UNAME_S),Darwin)\r\n\tSETUP_SUBDIRS += kextsymboltool\r\n\tSETUP_SUBDIRS += setsegname\r\nendif\r\n\r\ninclude $(MakeInc_rule)\r\ninclude $(MakeInc_dir)\r\n",
+  "digest": "blake3:cfa38920d79a6d7d5ec5f1b74981d4fd404cfad773369f562706456460757397",
+  "held": true,
+  "lines": 21,
+  "path": "F:\\Documents\\mako-ios6\\sources\\xnu-hd2\\xnu\\SETUP\\Makefile",
+  "refusal": null,
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+}
