@@ -1,21 +1,21 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-18T03:06:44Z",
+  "at": "2026-12-18T04:08:27Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
   "code": "boot-watchdog-reset",
-  "detail": "fixed-layout boot test with Ala watching: fastboot boot answered OKAY; the screen left fastboot and showed the Google logo and bootloader unlocked icon, then the phone rebooted at the 20 s APCS watchdog; adb mako at t=36 s and sys.boot_completed=1 at t=69 s; Ala said: Showed the google logo and bootloader unlocked icon past fastboot, then rebooted to lineage; this observation is Ala, not a machine capture; no XNU text, Apple logo or panel-lit result was reported; XNU did not reach SpringBoard and display init execution is unconfirmed",
+  "detail": "final marker boot captured at 60 fps from the OBS virtual camera (Ala iPhone camera view): fastboot boot OKAY; camera frames: M0 all white at 2.267 s; M1 left half white (phone top) at 4.317 s; M2 right half white (phone bottom) at 5.100 s for 8 clean frames (0.133 s); M3 bottom half white (phone left) at 5.683 s; M4 top half white (phone right) at 6.250 s, held 959 frames (15.983 s) until the 20 s APCS watchdog reset at 22.233 s; adb mako online 40 s after boot and sys.boot_completed=1 78 s after boot; M4 is the arm_vm_init exit marker, so the kernel got through the early MMU fix, arm_init and arm_vm_init; the next code after M4 is the return from arm_vm_init then kernel_early_bootstrap() at arm_init.c:181, with no further marker before reset; XNU did not reach SpringBoard",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:8cdba7bf877d4e7af447ede6ccbda3614b33905f4ac068c43db57cf1451319c2",
-  "image_sha256": "2a170cb79f6c648ba0066033b30cb60fe40ae078833f2df3e2ab07dd5d597310",
+  "image_blake3": "blake3:c48d0e132aabed3ea7c245e9c3ac80f5acb03aef2a14cc6c046cd06a1a93c4ed",
+  "image_sha256": "fa378c015dbefc6836a6c2c87b92936d15a7ca7c23d0b09db809c8c5114f8df0",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:d797caec9b125c11acb1d176ad464fe597251bb2f62fcd5f9a3fe08c083cf513",
-  "kernel_sha256": "f936d9d22bb6d4902b73f00409ae6b9a5c6ebaef6ed1a7158051dbf870db653d",
+  "kernel_blake3": "blake3:9e5b551cb60952095e2fb190acf166a6523ad892381b543bd925c9b9cf80a57a",
+  "kernel_sha256": "ac125b02fc847dc4c584f958aa6286d02c62fae4e05e11d786acd1fd3b889339",
   "header": {
     "magic": "ANDROID!",
-    "kernel_size": 9949184,
+    "kernel_size": 9957376,
     "kernel_addr": "0x80300000",
     "ramdisk_size": 0,
     "ramdisk_addr": "0x81800000",
@@ -31,8 +31,8 @@
     "virt_base": "0x80000000",
     "entry_va": "0x8011a8e0",
     "entry_phys": "0x8041a8e0",
-    "bootargs_phys": "0x80c7c000",
-    "bootargs_virt_after_mmu": "0x8097c000",
+    "bootargs_phys": "0x80c7e000",
+    "bootargs_virt_after_mmu": "0x8097e000",
     "top_of_kernel_data_phys": "0x80c80000",
     "mem_size": "0x08000000",
     "kernel_phys": "0x80301000"
@@ -98,6 +98,59 @@
         "t69s": "sys.boot_completed=1"
       },
       "recovered": true
+    },
+    {
+      "n": 5,
+      "result": "watchdog-reset-to-android",
+      "image": "build/mako-boot-test.img",
+      "image_blake3": "blake3:c48d0e132aabed3ea7c245e9c3ac80f5acb03aef2a14cc6c046cd06a1a93c4ed",
+      "observer": "OBS virtual camera capture at 60 fps; frames from Ala iPhone camera view",
+      "fastboot": "fastboot boot build/mako-boot-test.img: Sending boot.img (9726 KB) OKAY [0.312s]; Booting OKAY [0.030s]; Finished. Total time: 0.350s",
+      "marker_sequence_60fps": [
+        {
+          "marker": "M0",
+          "phone": "solid white",
+          "camera": "all white",
+          "start_s": 2.267,
+          "clean_frames": 101
+        },
+        {
+          "marker": "M1",
+          "phone": "top half white",
+          "camera": "left half white",
+          "start_s": 4.317,
+          "clean_frames": 22
+        },
+        {
+          "marker": "M2",
+          "phone": "bottom half white",
+          "camera": "right half white",
+          "start_s": 5.1,
+          "clean_frames": 8
+        },
+        {
+          "marker": "M3",
+          "phone": "left half white",
+          "camera": "bottom half white",
+          "start_s": 5.683,
+          "clean_frames": 13
+        },
+        {
+          "marker": "M4",
+          "phone": "right half white",
+          "camera": "top half white",
+          "start_s": 6.25,
+          "clean_frames": 959,
+          "end_s": 22.233,
+          "held_s": 15.983
+        }
+      ],
+      "watchdog_reset_s": 22.233,
+      "usb": {
+        "adb_online": "40 s after boot",
+        "sys_boot_completed": "78 s after boot"
+      },
+      "recovered": true
     }
   ],
   "screen_observation": {
@@ -132,5 +185,60 @@
     "bootargs_phys": "0x80c7c000",
     "top_of_kernel_data_phys": "0x80c80000",
     "note": "fixed layout tested in attempt 4"
+  },
+  "marker_observation": {
+    "source": "artifacts/obs/run7.mp4; 60 fps; 16.7 ms per frame; 480x270; 27 s; foreground capture from OBS virtual camera made by Ala iPhone camera",
+    "camera_mapping": "portrait top is camera left; portrait bottom is camera right; portrait left is camera bottom; portrait right is camera top",
+    "frames": {
+      "M0": "artifacts/obs/final-M0-white.jpg",
+      "M1": "artifacts/obs/final-M1-top-white.jpg",
+      "M2": "artifacts/obs/final-M2-bottom-white.jpg",
+      "M3": "artifacts/obs/final-M3-left-white.jpg",
+      "M4": "artifacts/obs/final-M4-right-white-held.jpg"
+    },
+    "transitions_60fps": [
+      {
+        "marker": "M0",
+        "phone": "solid white",
+        "camera": "all white",
+        "start_s": 2.267,
+        "clean_frames": 101
+      },
+      {
+        "marker": "M1",
+        "phone": "top half white",
+        "camera": "left half white",
+        "start_s": 4.317,
+        "clean_frames": 22
+      },
+      {
+        "marker": "M2",
+        "phone": "bottom half white",
+        "camera": "right half white",
+        "start_s": 5.1,
+        "clean_frames": 8
+      },
+      {
+        "marker": "M3",
+        "phone": "left half white",
+        "camera": "bottom half white",
+        "start_s": 5.683,
+        "clean_frames": 13
+      },
+      {
+        "marker": "M4",
+        "phone": "right half white",
+        "camera": "top half white",
+        "start_s": 6.25,
+        "clean_frames": 959,
+        "end_s": 22.233,
+        "held_s": 15.983
+      }
+    ],
+    "watchdog_reset_s": 22.233,
+    "last_marker": "M4 (arm_vm_init exit, arm_vm_init.c:508)",
+    "next_code_after_last_marker": "return from arm_vm_init then kernel_early_bootstrap() at arm_init.c:181; no later marker before the watchdog reset, so the next fault lies in that path",
+    "usb": "adb mako online 40 s after boot; sys.boot_completed=1 78 s after boot",
+    "phone_final": "Android sys.boot_completed=1; adb state=device"
   }
 }

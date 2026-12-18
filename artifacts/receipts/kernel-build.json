@@ -1,36 +1,36 @@
 {
   "schema": "mako.kernel-build/1",
-  "at": "2026-12-18T03:06:44Z",
+  "at": "2026-12-18T04:08:15Z",
   "tree": "sources/xnu-hd2",
   "source_only": false,
   "board": {
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 18740,
-    "source_digest": "blake3:bf6641f710ed4d22d62520ecf8e789fd61bbe255368ba438222c5928c0b0416f",
+    "source_bytes": 21273,
+    "source_digest": "blake3:45e8a9e739bb12d0c28d4f63de361430d70c38f9757c66c40c2a1d821a2e34d4",
     "header": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.h",
-    "change": "PE_init_SocSupport_stub calls mako_framebuffer_init() after mako_uart_init()",
-    "framebuffer_init": "real MDP4/DSI panel init is in pe_apq8064_mako.c; host could not confirm it ran on the phone"
+    "change": "PE_init_SocSupport_stub calls mako_framebuffer_init() after mako_uart_init(); mako_marker paints white/black MDP4 DMA_P scanout masks; early MMU identity-map fix and Cortex-A9 c15 exclusion are in locore.s",
+    "framebuffer_init": "real MDP4/DSI panel init in pe_apq8064_mako.c; marker masks M0-M4 observed on the phone"
   },
   "build": {
     "state": "built",
     "path": "build/kernelcache.mako",
-    "bytes": 9649888,
-    "digest": "blake3:d797caec9b125c11acb1d176ad464fe597251bb2f62fcd5f9a3fe08c083cf513",
-    "sha256": "f936d9d22bb6d4902b73f00409ae6b9a5c6ebaef6ed1a7158051dbf870db653d",
+    "bytes": 9654440,
+    "digest": "blake3:9e5b551cb60952095e2fb190acf166a6523ad892381b543bd925c9b9cf80a57a",
+    "sha256": "ac125b02fc847dc4c584f958aa6286d02c62fae4e05e11d786acd1fd3b889339",
     "format": "Mach-O armv7 executable, flags:<NOUNDEFS>",
     "host": "192.168.0.15",
     "host_os": "Debian GNU/Linux 13 (trixie)",
     "build_dir": "/home/alacrity/mako-toolchain/src/xnu-hd2/xnu",
-    "build_log": "/home/alacrity/mako-toolchain/xnu-make22.log",
+    "build_log": "/home/alacrity/mako-toolchain/xnu-make28.log",
     "make_exit": 0,
     "entry": "0x8011a8e0 (__start)",
     "base": "0x80001000"
   },
   "boot_image": {
     "path": "build/mako-boot-test.img",
-    "bytes": 9951232,
-    "blake3": "blake3:8cdba7bf877d4e7af447ede6ccbda3614b33905f4ac068c43db57cf1451319c2",
-    "sha256": "2a170cb79f6c648ba0066033b30cb60fe40ae078833f2df3e2ab07dd5d597310",
+    "bytes": 9959424,
+    "blake3": "blake3:c48d0e132aabed3ea7c245e9c3ac80f5acb03aef2a14cc6c046cd06a1a93c4ed",
+    "sha256": "fa378c015dbefc6836a6c2c87b92936d15a7ca7c23d0b09db809c8c5114f8df0",
     "receipt": "artifacts/receipts/boot-image.json"
   },
   "layout": {
@@ -41,7 +41,9 @@
     "kernel_offset": "0x1000",
     "kernel_phys": "0x80301000",
     "entry_phys": "0x8041a8e0",
-    "bootargs_phys": "0x80c7c000",
-    "top_of_kernel_data_phys": "0x80c80000"
+    "bootargs_phys": "0x80c7e000",
+    "top_of_kernel_data_phys": "0x80c80000",
+    "trampoline_bytes": 784,
+    "trampoline_sha256": "3040916e9405d0d99d71c62c231367556d8b76e6407849dbf9843b9a42f6e541"
   }
 }

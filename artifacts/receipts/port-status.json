@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-18T03:06:54+00:00",
+  "at": "2026-12-18T04:08:28Z",
   "device": "mako",
   "stages": [
     {
@@ -37,7 +37,7 @@
       "evidence": [
         "build/kernelcache.mako"
       ],
-      "detail": "9649888 bytes"
+      "detail": "9654440 bytes"
     },
     {
       "stage": "userspace",
@@ -55,9 +55,15 @@
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
       "code": "boot-watchdog-reset",
-      "detail": "fixed-layout boot test with Ala watching: fastboot boot answered OKAY; the screen left fastboot and showed the Google logo and bootloader unlocked icon, then the phone rebooted at the 20 s APCS watchdog; adb mako at t=36 s and sys.boot_completed=1 at t=69 s; Ala said: Showed the google logo and bootloader unlocked icon past fastboot, then rebooted to lineage; this observation is Ala, not a machine capture; no XNU text, Apple logo or panel-lit result was reported; XNU did not reach SpringBoard and display init execution is unconfirmed",
+      "detail": "final marker boot captured at 60 fps from the OBS virtual camera (Ala iPhone camera view): fastboot boot OKAY; camera frames: M0 all white at 2.267 s; M1 left half white (phone top) at 4.317 s; M2 right half white (phone bottom) at 5.100 s for 8 clean frames (0.133 s); M3 bottom half white (phone left) at 5.683 s; M4 top half white (phone right) at 6.250 s, held 959 frames (15.983 s) until the 20 s APCS watchdog reset at 22.233 s; adb mako online 40 s after boot and sys.boot_completed=1 78 s after boot; M4 is the arm_vm_init exit marker, so the kernel got through the early MMU fix, arm_init and arm_vm_init; the next code after M4 is the return from arm_vm_init then kernel_early_bootstrap() at arm_init.c:181, with no further marker before reset; XNU did not reach SpringBoard",
       "evidence": [
-        "artifacts/receipts/boot.json"
+        "artifacts/receipts/boot.json",
+        "artifacts/obs/final-M0-white.jpg",
+        "artifacts/obs/final-M1-top-white.jpg",
+        "artifacts/obs/final-M2-bottom-white.jpg",
+        "artifacts/obs/final-M3-left-white.jpg",
+        "artifacts/obs/final-M4-right-white-held.jpg",
+        "data/probes/2026-12-18-mako-kernel-boot-test.md"
       ]
     }
   ],
