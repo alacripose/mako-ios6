@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-18T20:06:36Z",
+  "at": "2026-12-19T20:12:24Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "gic-dist-ctr-read-hang",
-  "detail": "The door verified the run 35 capture before boot. The kernel reached marker M28 before the GIC_DIST_CTR read. Marker M29 did not appear, so the read at offset 0x004 hung with MMU on.",
+  "code": "gic-dist-ctrl-read-hang",
+  "detail": "The door verified the run 36 capture before boot. The kernel reached marker M34 before the GIC_DIST_CTRL read at offset 0x000. Marker M35 did not appear, so the control read hung with MMU on.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:397039c420d8db206f61edc6dd630fd5021180493cf01a63290510b529484e4c",
-  "image_sha256": "10232637c998fc231b83e3f5cbfe5458a152aa086d02d71c01f3a3656a0c4bf1",
+  "image_blake3": "blake3:db3dc5684e22eaa7fb80a1467a0410eb9feeb54a70c23fce508af5084fe17f9d",
+  "image_sha256": "1aa38d557146c65c3f15377e7e5f4958d4f8fb45c633107765817f17be623b41",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:94cee7f2d4eb31ffeadb8147b878933d3f6a4f62ce2ecf2c59468eacbcd5cfa2",
-  "kernel_sha256": "39f3e091e0a6f05df2616ca89ad1ede73d7b70061d7770b1e0bfb22d4e778b24",
+  "kernel_blake3": "blake3:ceb75664c025dae6e8a316d2ac08916d1f1f10f3814adbd116362f45047f9965",
+  "kernel_sha256": "b732c118a9ae4c6ce571db110f39adef410471dcf347d785b9b69c47ea56218c",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -181,6 +181,22 @@
       "next_marker_absent": "M29",
       "fault": "GIC_DIST_CTR read at offset 0x004 in pe_apq8064_mako.c line 157 with MMU on",
       "recovered": true
+    },
+    {
+      "n": 36,
+      "image": "build/mako-boot-test.img",
+      "image_blake3": "blake3:db3dc5684e22eaa7fb80a1467a0410eb9feeb54a70c23fce508af5084fe17f9d",
+      "result": "watchdog-reset-to-android",
+      "capture": "artifacts/obs/run36.mp4",
+      "capture_sha256": "8b5046140349422794be8aee02b2d163c2020e7de52ee4560530ffb337047301",
+      "capture_blake3": "blake3:2bc63254e1cef60e6bab74828fc1db64ff26ad0743075ff021a5aaae2f1ffcc4",
+      "capture_bytes": 44225953,
+      "capture_duration_s": 75,
+      "preboot": "artifacts/obs/run36-preboot.json",
+      "last_marker": "M34",
+      "next_marker_absent": "M35",
+      "fault": "GIC_DIST_CTRL read at offset 0x000 in pe_apq8064_mako.c line 158 with MMU on",
+      "recovered": true
     }
   ],
   "screen_observation": {
@@ -296,9 +312,9 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 28444,
-    "source_blake3": "blake3:7ede3bcef78b6bc9a0e641473a682493fb5df4a66ccc6ca2d15dbcaa5c6bc284",
-    "markers": "GIC path markers M17-M21 and M23-M33 unique; pe_armsupport.c keeps M15, M16, M22; patterns M28-M33 added",
+    "source_bytes": 29302,
+    "source_blake3": "blake3:6fc5bf104863de484eadca61a12fde8785c557f277f4263392e37a6b9997fc80",
+    "markers": "GIC path markers M17-M21 and M23-M35 unique; M34 before the GIC_DIST_CTRL read at offset 0x000 and M35 after it; M28 and M29 stay around the GIC_DIST_CTR read at offset 0x004; pe_armsupport.c keeps M15, M16 and M22; patterns M34-M37 added",
     "build_host": "Debian 192.168.0.15",
     "build_exit": 0,
     "kernel_sha256": "39f3e091e0a6f05df2616ca89ad1ede73d7b70061d7770b1e0bfb22d4e778b24",
@@ -372,6 +388,41 @@
       "phone_state_after": "Android, adb serial 01acf2a84f107762, state device.",
       "next": "Add markers around a read of GIC_DIST_CTRL at offset 0x000 and around the GIC_DIST_CTR read. If the control read completes, the fault is the GIC_DIST_CTR offset. If it also hangs, the fault is the distributor mapping, base or read path.",
       "next_verify": "Verify MAKO_GIC_DIST_BASE against the mako device tree and Android kernel."
+    },
+    "run36": {
+      "capture": "artifacts/obs/run36.mp4",
+      "capture_bytes": 44225953,
+      "capture_duration_s": 75,
+      "capture_sha256": "8b5046140349422794be8aee02b2d163c2020e7de52ee4560530ffb337047301",
+      "capture_blake3": "blake3:2bc63254e1cef60e6bab74828fc1db64ff26ad0743075ff021a5aaae2f1ffcc4",
+      "preboot": "artifacts/obs/run36-preboot.json",
+      "preboot_blake3": "blake3:bd5a331925f727c33108167aa4695e9ce956489eb1d2ce19b035997cfd551d1a",
+      "sheets": [
+        "artifacts/obs/run36-sheet-38-58.jpg",
+        "artifacts/obs/run36-sheet-50-60.jpg",
+        "artifacts/obs/run36-sheet-535-585.jpg"
+      ],
+      "frames": [
+        "artifacts/obs/run36-t38.0.jpg",
+        "artifacts/obs/run36-t56.5.jpg"
+      ],
+      "source_bytes": 29302,
+      "source_blake3": "blake3:6fc5bf104863de484eadca61a12fde8785c557f277f4263392e37a6b9997fc80",
+      "kernel_sha256": "b732c118a9ae4c6ce571db110f39adef410471dcf347d785b9b69c47ea56218c",
+      "kernel_blake3": "blake3:ceb75664c025dae6e8a316d2ac08916d1f1f10f3814adbd116362f45047f9965",
+      "boot_image_sha256": "1aa38d557146c65c3f15377e7e5f4958d4f8fb45c633107765817f17be623b41",
+      "boot_image_blake3": "blake3:db3dc5684e22eaa7fb80a1467a0410eb9feeb54a70c23fce508af5084fe17f9d",
+      "boot_image_bytes": 9963520,
+      "marker_sequence": "M0 solid white at 38 s; M20 centre cross at 54.75 s; M21 diagonal split at 55.25 s; M34 at 56.0 s through 57.25 s; screen dark after 57.5 s; Android returned.",
+      "last_marker": "M34",
+      "last_marker_meaning": "M34 is horizontal 3 bands starting white on the phone. The rotated camera shows two vertical white bars, white at both screen edges, each one third of the screen.",
+      "next_marker_absent": "M35",
+      "fault": "GIC_DIST_CTRL read at offset 0x000 in pe_apq8064_mako.c line 158 with MMU on",
+      "localization": "The read of GIC_DIST_CTRL at offset 0x000 hung too. The fault is the distributor mapping, base or read path, not the GIC_DIST_CTR offset. MAKO_GIC_DIST_BASE 0x02000000 matches the Linux mainline qcom-apq8064.dtsi intc node reg <0x02000000 0x1000>, <0x02002000 0x1000>.",
+      "gic_fault_localized": true,
+      "phone_state_after": "Android, adb serial 01acf2a84f107762, state device.",
+      "next": "Read a known-good mapped device register such as the UART status register between markers, then compare its mapping with the GIC distributor mapping in the ARM pmap and ml_io_map code.",
+      "next_verify": "Check how ml_io_map maps 0x02000000 in the xnu-hd2 ARM pmap and what VA and memory attributes mako_gic_dist_base holds at the read."
     }
   }
 }

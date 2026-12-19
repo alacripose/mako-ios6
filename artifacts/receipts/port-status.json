@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-18T20:07:36+00:00",
+  "at": "2026-12-19T20:12:36+00:00",
   "device": "mako",
   "stages": [
     {
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "gic-dist-ctr-read-hang",
-      "detail": "The door verified the run 35 capture before boot. The kernel reached marker M28 before the GIC_DIST_CTR read. Marker M29 did not appear, so the read at offset 0x004 hung with MMU on.",
+      "code": "gic-dist-ctrl-read-hang",
+      "detail": "The door verified the run 36 capture before boot. The kernel reached marker M34 before the GIC_DIST_CTRL read at offset 0x000. Marker M35 did not appear, so the control read hung with MMU on.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]

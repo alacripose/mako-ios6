@@ -18,3 +18,9 @@ The contact sheets are run35-sheet-22-36.jpg and run35-sheet-36-48.jpg.
 The kept frames are run35-t30.5.jpg through run35-t50.0.jpg.
 The last marker held was M28, two vertical white bars in the rotated camera.
 M29 did not appear, so the GIC_DIST_CTR read at offset 0x004 hung with MMU on.
+
+Run 36 is the GIC control-read probe capture: run36.mp4, 44,225,953 bytes, 75 s, full footage with no trimming.
+The preboot receipt is run36-preboot.json.
+The contact sheets are run36-sheet-38-58.jpg, run36-sheet-50-60.jpg and run36-sheet-535-585.jpg.
+The kept frames are run36-t38.0.jpg and run36-t56.5.jpg.
+M34 held from 56.0 s to 57.25 s. M35 did not appear, so the GIC_DIST_CTRL read at offset 0x000 hung with MMU on.
