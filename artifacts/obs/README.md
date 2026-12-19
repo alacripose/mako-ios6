@@ -93,3 +93,10 @@ No contact sheets or kept frames were saved for run 45.
 Grid C4 showed the UART mapped read value 0x00000000. Grid C8 showed the device type used: TEX=0, C=0, B=1, PTE bits 0x00000004. Grid C9 showed the fresh timer VA 0xC00F5000 from pmap_map_device_attr.
 M36 held from 33.07 s to 46.57 s with no grid CA, so the read at the fresh VA with B=1 hung with the MMU on.
 Run 45 frames were checked by text-only pixel sampling through door debian-run on the capture host, with the 180 degree rotation applied; no local image read.
+
+Run 46 is the core state before timer read probe capture: run46.mp4, 42,815,928 bytes, 75 s, full footage with no trimming.
+The preboot receipt is run46-preboot.json.
+No contact sheets or kept frames were saved for run 46.
+Grid C4 showed the UART mapped read value 0x00000000. Grids CB, CC, CD, CE, CF and D0 showed SCTLR 0x00C55879, TTBCR 0x00000002, DACR 0x00000001, TTBR0 0x80C84018, TTBR1 0x80C84018 and ACTLR 0x00000000. Grid C8 showed the device type 0x00000004 (TEX=0, C=0, B=1). Grid C9 showed the fresh timer VA 0xC00F5000. Grid D1 showed the second UART mapped read 0x00000000 just before the timer read.
+M36 held from 50.17 s to 59.53 s with no grid D2, so the mapped timer read itself hung, not the core stopping before it.
+Run 46 frames were checked by text-only pixel sampling through door debian-run on the capture host, with the 180 degree rotation applied; no local image read.
