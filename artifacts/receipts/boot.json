@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-19T20:58:08Z",
+  "at": "2026-12-19T21:38:13Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
   "code": "gic-dist-ctrl-read-hang",
-  "detail": "The door verified the run 37 capture before boot. The kernel showed marker M36 before the UART status read and marker M37 after it. Marker M34 held before the GIC_DIST_CTRL read at offset 0x000. Marker M35 did not appear, so the control read still hangs with MMU on. The UART status read completed, so the fault is the GIC distributor mapping or its read path.",
+  "detail": "The door verified the run 38 capture before boot. The kernel showed six 5x8 bit grids before marker M34. The grids gave these values at the read: mako_gic_dist_base 0xc00f3000; L1 entry from pmap_tte(kernel_pmap, 0xc00f3000) 0x80ca8001; L2 entry at index 0xF3 0x02000012; UART base 0xc0001000; UART L1 entry 0x80ca8001; UART L2 entry at index 0x01 0x16340012. Both L2 entries have the same attribute bits: strongly ordered, privileged read-write, global. Marker M34 held before the GIC_DIST_CTRL read at offset 0x000. Marker M35 did not appear, so the read still hangs with MMU on while the translation is present.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:df144a4dc1cc3203330c933cbbfe3b44c9fea05ba970fc6d3f323312bdeeb4cf",
-  "image_sha256": "6e32190844ebc328c75ccdf52cef98af1bda985edceb42132d141819e88df1ed",
+  "image_blake3": "blake3:05b3642a3d044e1aa4ca28c2fcf25f4b55d180d1d6876b80dbeb01b2f0de0ce2",
+  "image_sha256": "e5cef02491cdf9a5bbae309d5fb55dac256d3e4599853e44eae702aaac3e75b5",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:1c258ecc182e4b955bd09f88b656b3232a3de2002b41aa28bf12eef5c54ee135",
-  "kernel_sha256": "155e62622df98387d3de2cab9102eb723e5165e799b6624cc9f83c9e957856e0",
+  "kernel_blake3": "blake3:abd289ad3ca64e117e8b906746a815f019efc5a941c60bb724e181272519fc3f",
+  "kernel_sha256": "7a36739fd032e8b32ac318af3582f1fe1d52dc39af07a5352522ad1030cf4915",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -214,6 +214,23 @@
       "fault": "GIC_DIST_CTRL read at offset 0x000 in pe_apq8064_mako.c with MMU on",
       "note": "M36 and M37 appeared around the UART status read. The UART status read completed and the GIC_DIST_CTRL read still hung.",
       "recovered": true
+    },
+    {
+      "n": 38,
+      "image": "build/mako-boot-test.img",
+      "image_blake3": "blake3:05b3642a3d044e1aa4ca28c2fcf25f4b55d180d1d6876b80dbeb01b2f0de0ce2",
+      "result": "watchdog-reset-to-android",
+      "capture": "artifacts/obs/run38.mp4",
+      "capture_sha256": "aa869b2baf35c130015235704f3b0734d29a9302addfea12b9581b19de36248a",
+      "capture_blake3": "blake3:ad49dcf302eabc6e70243dde84b98e7a3863983326907cd697fee362eb1f2390",
+      "capture_bytes": 43325595,
+      "capture_duration_s": 75,
+      "preboot": "artifacts/obs/run38-preboot.json",
+      "last_marker": "M34",
+      "next_marker_absent": "M35",
+      "fault": "GIC_DIST_CTRL read at offset 0x000 in pe_apq8064_mako.c with MMU on",
+      "note": "Bit grids before M34 gave mako_gic_dist_base 0xc00f3000, L1 0x80ca8001, L2 PTE 0x02000012, UART VA 0xc0001000, UART L1 0x80ca8001, UART L2 PTE 0x16340012. The translation is present and the attrs match the UART mapping. The read still hung.",
+      "recovered": true
     }
   ],
   "screen_observation": {
@@ -329,30 +346,30 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 29610,
-    "source_blake3": "blake3:cd72d27a858a52ee186187d7c02a3879e02645439ce8d235f386a6003e10f65e",
-    "markers": "GIC path markers M17-M21 and M23-M37 unique; M36 before the UART status read at 0x16340008 and M37 after it; M34 before the GIC_DIST_CTRL read at offset 0x000 and M35 after it; M28 and M29 stay around the GIC_DIST_CTR read at offset 0x004; pe_armsupport.c keeps M15, M16 and M22; patterns M34-M37 match the run36 note",
+    "source_bytes": 32441,
+    "source_blake3": "blake3:1c1b6de48b0c48f10410ee5c24d275961ff1e3e7045a54641894d7fdccd84fec",
+    "markers": "GIC path markers M17-M21 and M23-M37 unique; before M34 six 5x8 bit grids with tags 0xA0-0xA5 give mako_gic_dist_base, the L1 entry from pmap_tte, the L2 PTE for the GIC VA, the UART base, the UART L1 entry and the UART L2 PTE; M34 before the GIC_DIST_CTRL read at offset 0x000 and M35 after it; M28 and M29 stay around the GIC_DIST_CTR read at offset 0x004; pe_armsupport.c keeps M15, M16 and M22",
     "build_host": "Debian 192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "155e62622df98387d3de2cab9102eb723e5165e799b6624cc9f83c9e957856e0",
-    "kernel_blake3": "blake3:1c258ecc182e4b955bd09f88b656b3232a3de2002b41aa28bf12eef5c54ee135",
-    "boot_image_sha256": "6e32190844ebc328c75ccdf52cef98af1bda985edceb42132d141819e88df1ed",
-    "boot_image_blake3": "blake3:df144a4dc1cc3203330c933cbbfe3b44c9fea05ba970fc6d3f323312bdeeb4cf",
+    "kernel_sha256": "7a36739fd032e8b32ac318af3582f1fe1d52dc39af07a5352522ad1030cf4915",
+    "kernel_blake3": "blake3:abd289ad3ca64e117e8b906746a815f019efc5a941c60bb724e181272519fc3f",
+    "boot_image_sha256": "e5cef02491cdf9a5bbae309d5fb55dac256d3e4599853e44eae702aaac3e75b5",
+    "boot_image_blake3": "blake3:05b3642a3d044e1aa4ca28c2fcf25f4b55d180d1d6876b80dbeb01b2f0de0ce2",
     "boot_image_bytes": 9963520,
     "prior_attempt": {
-      "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
-      "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
       "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-      "source_bytes": 29302,
-      "source_blake3": "blake3:6fc5bf104863de484eadca61a12fde8785c557f277f4263392e37a6b9997fc80",
-      "markers": "GIC path markers M17-M21 and M23-M35 unique; M34 before the GIC_DIST_CTRL read at offset 0x000 and M35 after it; M28 and M29 stay around the GIC_DIST_CTR read at offset 0x004; pe_armsupport.c keeps M15, M16 and M22; patterns M34-M37 added",
+      "source_bytes": 29610,
+      "source_blake3": "blake3:cd72d27a858a52ee186187d7c02a3879e02645439ce8d235f386a6003e10f65e",
+      "markers": "GIC path markers M17-M21 and M23-M37 unique; M36 before the UART status read at 0x16340008 and M37 after it; M34 before the GIC_DIST_CTRL read at offset 0x000 and M35 after it; M28 and M29 stay around the GIC_DIST_CTR read at offset 0x004; pe_armsupport.c keeps M15, M16 and M22; patterns M34-M37 match the run36 note",
       "build_host": "Debian 192.168.0.15",
       "build_exit": 0,
-      "kernel_sha256": "39f3e091e0a6f05df2616ca89ad1ede73d7b70061d7770b1e0bfb22d4e778b24",
-      "kernel_blake3": "blake3:94cee7f2d4eb31ffeadb8147b878933d3f6a4f62ce2ecf2c59468eacbcd5cfa2",
-      "boot_image_sha256": "10232637c998fc231b83e3f5cbfe5458a152aa086d02d71c01f3a3656a0c4bf1",
-      "boot_image_blake3": "blake3:397039c420d8db206f61edc6dd630fd5021180493cf01a63290510b529484e4c",
-      "boot_image_bytes": 9963520
+      "kernel_sha256": "155e62622df98387d3de2cab9102eb723e5165e799b6624cc9f83c9e957856e0",
+      "kernel_blake3": "blake3:1c258ecc182e4b955bd09f88b656b3232a3de2002b41aa28bf12eef5c54ee135",
+      "boot_image_sha256": "6e32190844ebc328c75ccdf52cef98af1bda985edceb42132d141819e88df1ed",
+      "boot_image_blake3": "blake3:df144a4dc1cc3203330c933cbbfe3b44c9fea05ba970fc6d3f323312bdeeb4cf",
+      "boot_image_bytes": 9963520,
+      "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
     },
     "run35": {
       "capture": "artifacts/obs/run35.mp4",
@@ -493,6 +510,73 @@
       "phone_state_after": "Android, adb serial 01acf2a84f107762, state device.",
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Compare the GIC distributor mapping with the UART mapping in the ARM pmap and ml_io_map code. Check what VA and memory attributes mako_gic_dist_base holds at the read."
+    },
+    "run38": {
+      "capture": "artifacts/obs/run38.mp4",
+      "capture_bytes": 43325595,
+      "capture_duration_s": 75,
+      "capture_sha256": "aa869b2baf35c130015235704f3b0734d29a9302addfea12b9581b19de36248a",
+      "capture_blake3": "blake3:ad49dcf302eabc6e70243dde84b98e7a3863983326907cd697fee362eb1f2390",
+      "preboot": "artifacts/obs/run38-preboot.json",
+      "preboot_blake3": "blake3:4da2f855876294a6ac51c80ed35743d08cafab890ec6efb9b19e2d993dd2e960",
+      "sheets": [],
+      "frames": [],
+      "source_bytes": 32441,
+      "source_blake3": "blake3:1c1b6de48b0c48f10410ee5c24d275961ff1e3e7045a54641894d7fdccd84fec",
+      "kernel_sha256": "7a36739fd032e8b32ac318af3582f1fe1d52dc39af07a5352522ad1030cf4915",
+      "kernel_blake3": "blake3:abd289ad3ca64e117e8b906746a815f019efc5a941c60bb724e181272519fc3f",
+      "boot_image_sha256": "e5cef02491cdf9a5bbae309d5fb55dac256d3e4599853e44eae702aaac3e75b5",
+      "boot_image_blake3": "blake3:05b3642a3d044e1aa4ca28c2fcf25f4b55d180d1d6876b80dbeb01b2f0de0ce2",
+      "boot_image_bytes": 9963520,
+      "marker_sequence": "M0 solid white at 27.75 s; M20 centre cross completes near 30.8 s; M21 diagonal split completes near 31.5 s; six 5x8 bit grids from 31.5 s to 35.15 s; M34 held 35.5 s to 47.5 s; screen dark near 48.0 s; Android returned.",
+      "grids": [
+        {
+          "tag": "0xA0",
+          "at_s": 32,
+          "value": "0xc00f3000",
+          "meaning": "mako_gic_dist_base at the read"
+        },
+        {
+          "tag": "0xA1",
+          "at_s": 32.6,
+          "value": "0x80ca8001",
+          "meaning": "pmap_tte(kernel_pmap, 0xc00f3000): coarse table base 0x80ca8000"
+        },
+        {
+          "tag": "0xA2",
+          "at_s": 33.2,
+          "value": "0x02000012",
+          "meaning": "L2 entry index 0xF3: small page to 0x02000000 (MAKO_GIC_DIST_BASE)"
+        },
+        {
+          "tag": "0xA3",
+          "at_s": 33.85,
+          "value": "0xc0001000",
+          "meaning": "UART base VA"
+        },
+        {
+          "tag": "0xA4",
+          "at_s": 34.5,
+          "value": "0x80ca8001",
+          "meaning": "L1 entry for 0xc0001000: same coarse table"
+        },
+        {
+          "tag": "0xA5",
+          "at_s": 35.1,
+          "value": "0x16340012",
+          "meaning": "L2 entry index 0x01: small page to 0x16340000 (MAKO_UART_BASE)"
+        }
+      ],
+      "attrs": "0x02000012 and 0x16340012: bits[1:0]=10 small page; B=0; C=0; TEX=000; AP=01; APX=0; S=0; nG=0; strongly ordered, privileged read-write, global",
+      "last_marker": "M34",
+      "last_marker_meaning": "M34 is horizontal 3 bands starting white on the phone. The rotated camera shows two vertical white bars, white at both screen edges.",
+      "next_marker_absent": "M35",
+      "fault": "GIC_DIST_CTRL read at offset 0x000 in pe_apq8064_mako.c with MMU on",
+      "localization": "At the read, mako_gic_dist_base held 0xc00f3000. The L1 entry was 0x80ca8001 and the L2 entry at index 0xF3 was 0x02000012. The translation is present and points to physical 0x02000000. The GIC and UART L2 entries have the same attribute bits. M34 held and M35 did not appear, so the read still hung.",
+      "gic_fault_localized": true,
+      "phone_state_after": "Android, adb serial 01acf2a84f107762, state device.",
+      "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
+      "next": "Check the GIC clock, power and reset state at the read, and the effect of S=0 shareability on the GIC mapping."
     }
   }
 }

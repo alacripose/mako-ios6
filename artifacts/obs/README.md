@@ -31,3 +31,11 @@ The contact sheets are run37-sheet-34-70.jpg, run37-sheet-46-50.jpg, run37-sheet
 The kept frames are run37-t54.5.jpg through run37-t58.0.jpg and run37-g64.5.jpg through run37-g67.25.jpg.
 M36 appeared around 65.25 s and M37 around 66.0 s, so the UART status read completed. M34 held from 66.25 s to 66.75 s. M35 did not appear, so the GIC_DIST_CTRL read at offset 0x000 still hung with MMU on.
 Run 37 frames were checked by text-only pixel sampling through door debian-run on the capture host; no local image read.
+
+Run 38 is the GIC VA and attributes probe capture: run38.mp4, 43,325,595 bytes, 75 s, full footage with no trimming.
+The preboot receipt is run38-preboot.json.
+No contact sheets or kept frames were saved for run 38.
+M0 appeared at 27.75 s. M20 centre cross completed near 30.8 s. M21 diagonal split completed near 31.5 s.
+Six 5x8 bit grids with tags 0xA0-0xA5 appeared from 31.5 s to 35.15 s. They gave mako_gic_dist_base 0xc00f3000, L1 0x80ca8001, GIC L2 PTE 0x02000012, UART VA 0xc0001000, UART L1 0x80ca8001 and UART L2 PTE 0x16340012.
+M34 held from 35.5 s to 47.5 s. M35 did not appear, so the GIC_DIST_CTRL read at offset 0x000 hung with MMU on.
+Run 38 frames were checked by text-only pixel sampling through door debian-run on the capture host; no local image read.
