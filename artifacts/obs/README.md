@@ -24,3 +24,10 @@ The preboot receipt is run36-preboot.json.
 The contact sheets are run36-sheet-38-58.jpg, run36-sheet-50-60.jpg and run36-sheet-535-585.jpg.
 The kept frames are run36-t38.0.jpg and run36-t56.5.jpg.
 M34 held from 56.0 s to 57.25 s. M35 did not appear, so the GIC_DIST_CTRL read at offset 0x000 hung with MMU on.
+
+Run 37 is the UART status-read probe capture: run37.mp4, 41,335,372 bytes, 75 s, full footage with no trimming.
+The preboot receipt is run37-preboot.json.
+The contact sheets are run37-sheet-34-70.jpg, run37-sheet-46-50.jpg, run37-sheet-50-62.jpg, run37-sheet-54-58.jpg, run37-sheet-58-62.jpg, run37-sheet-62-66.jpg and run37-sheet-66-70.jpg.
+The kept frames are run37-t54.5.jpg through run37-t58.0.jpg and run37-g64.5.jpg through run37-g67.25.jpg.
+M36 appeared around 65.25 s and M37 around 66.0 s, so the UART status read completed. M34 held from 66.25 s to 66.75 s. M35 did not appear, so the GIC_DIST_CTRL read at offset 0x000 still hung with MMU on.
+Run 37 frames were checked by text-only pixel sampling through door debian-run on the capture host; no local image read.

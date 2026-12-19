@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-19T20:12:36+00:00",
+  "at": "2026-12-19T20:59:24+00:00",
   "device": "mako",
   "stages": [
     {
@@ -55,7 +55,7 @@
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
       "code": "gic-dist-ctrl-read-hang",
-      "detail": "The door verified the run 36 capture before boot. The kernel reached marker M34 before the GIC_DIST_CTRL read at offset 0x000. Marker M35 did not appear, so the control read hung with MMU on.",
+      "detail": "The door verified the run 37 capture before boot. The kernel showed marker M36 before the UART status read and marker M37 after it. Marker M34 held before the GIC_DIST_CTRL read at offset 0x000. Marker M35 did not appear, so the control read still hangs with MMU on. The UART status read completed, so the fault is the GIC distributor mapping or its read path.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
