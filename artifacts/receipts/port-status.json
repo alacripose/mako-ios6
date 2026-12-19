@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-19T21:40:12+00:00",
+  "at": "2026-12-19T22:12:01+00:00",
   "device": "mako",
   "stages": [
     {
@@ -37,7 +37,7 @@
       "evidence": [
         "build/kernelcache.mako"
       ],
-      "detail": "9658912 bytes"
+      "detail": "9658728 bytes"
     },
     {
       "stage": "userspace",
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "gic-dist-ctrl-read-hang",
-      "detail": "The door verified the run 38 capture before boot. The kernel showed six 5x8 bit grids before marker M34. The grids gave these values at the read: mako_gic_dist_base 0xc00f3000; L1 entry from pmap_tte(kernel_pmap, 0xc00f3000) 0x80ca8001; L2 entry at index 0xF3 0x02000012; UART base 0xc0001000; UART L1 entry 0x80ca8001; UART L2 entry at index 0x01 0x16340012. Both L2 entries have the same attribute bits: strongly ordered, privileged read-write, global. Marker M34 held before the GIC_DIST_CTRL read at offset 0x000. Marker M35 did not appear, so the read still hangs with MMU on while the translation is present.",
+      "code": "gic-dist-typer-read-hang",
+      "detail": "The door verified the run 39 capture before boot. The kernel showed M0, M20, M21 and then M34. M34 held before the GICD_TYPER read at offset 0x004. M35 did not appear, so the GICD_TYPER read hangs with MMU on too. The GCC fabric clock and reset reads after M35 were not reached.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]

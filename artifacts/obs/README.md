@@ -39,3 +39,11 @@ M0 appeared at 27.75 s. M20 centre cross completed near 30.8 s. M21 diagonal spl
 Six 5x8 bit grids with tags 0xA0-0xA5 appeared from 31.5 s to 35.15 s. They gave mako_gic_dist_base 0xc00f3000, L1 0x80ca8001, GIC L2 PTE 0x02000012, UART VA 0xc0001000, UART L1 0x80ca8001 and UART L2 PTE 0x16340012.
 M34 held from 35.5 s to 47.5 s. M35 did not appear, so the GIC_DIST_CTRL read at offset 0x000 hung with MMU on.
 Run 38 frames were checked by text-only pixel sampling through door debian-run on the capture host; no local image read.
+
+Run 39 is the GICD_TYPER-read and GCC clock-reset probe capture: run39.mp4, 43,224,160 bytes, 75 s, full footage with no trimming.
+The preboot receipt is run39-preboot.json.
+No contact sheets or kept frames were saved for run 39.
+M0 appeared at 33.3 s. M20 centre cross completed near 36.4 s. M21 diagonal split appeared near 36.6 s.
+M34 held from 37.4 s to 53.27 s. M35 did not appear, so the GICD_TYPER read at offset 0x004 hung with MMU on.
+The GCC clock and reset reads after M35 were not reached.
+Run 39 frames were checked by text-only pixel sampling through door debian-run on the capture host; no local image read.
