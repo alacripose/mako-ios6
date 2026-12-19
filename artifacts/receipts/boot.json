@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-19T23:15:31Z",
+  "at": "2026-12-19T23:37:47Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "fresh-timer-va-read-hang",
-  "detail": "The door verified the run 44 capture before boot. In the kernel with the MMU on, grid C4 showed the UART page first word 0x00000000, so the mapped path worked. Grid C5 showed the kernel timer VA 0xC00F5000. Grid C6 showed the fresh ml_io_map VA 0xC00F6000. The read of the fresh VA at 0x0200A000 offset 0x000 hung: M36 held from 33.53 s to 46.50 s and grid C7 did not appear.",
+  "code": "timer-b1-va-read-hang",
+  "detail": "The door verified the run 45 capture before boot. In the kernel with the MMU on, grid C4 showed the UART page first word 0x00000000, so the mapped path worked. Grid C8 showed the device type painted for the fresh timer map: TEX=0, C=0, B=1 encoded as PTE attribute bits 0x00000004. Grid C9 showed the fresh VA 0xC00F5000 from pmap_map_device_attr. The read of that VA at 0x0200A000 offset 0x000 hung: M36 held from 33.07 s to 46.57 s and grid CA did not appear.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:de622c21f76d1b00ae3fd817054e22a8e140b76e2658a2bdf780556a3ebffc22",
-  "image_sha256": "cdf02bb3311a234e8d27cebdaa7a50c9183a813e9f21cef3926b71c192fc61a2",
+  "image_blake3": "blake3:d6ad49c631a2b2a58262574ba83deaebcbfbfe34a316337f93b0018f72f2fa26",
+  "image_sha256": "f71452035b9c89e0cd27cf5b24c86236ae22420e8659fad9b84205152e6b5d14",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:ba0d95c9a7cc9e94262d2d807528932a91e7311a59a27bbd30fa82e3b11d3fee",
-  "kernel_sha256": "bfcfe3ea59b5e232a5333b3b53c09f21ada1343c76f4db24ce6dfe47e4848f22",
+  "kernel_blake3": "blake3:9e0554321ebfd27b0bcb3dabec2719d448d3fdf3e7dc56131634e196c9121113",
+  "kernel_sha256": "7260dfffc72ab1abe479d7d3cecb75dc2ac12a5ae8e7f04c4c3f971b01a43abe",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -448,15 +448,15 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 31426,
-    "source_blake3": "blake3:023569b585afca5223e940addd3d10d993e821a0f6e63619980f392b6b57d704",
+    "source_bytes": 31747,
+    "source_blake3": "blake3:de69b38bb70acba65dbe197bf7c02b4a80570f8af19eb2b6f46fb555ac5f7cfa",
     "markers": "GIC path markers M17-M21 and M23-M39 unique; M36 before the timer control read at 0x0200A000 offset 0x000, M37 after it and grid 0xB5; M38 before the distributor read at 0x02000000 offset 0x000, M39 after it and grid 0xB6; GCC and CPU interface reads are not in this boot; pe_armsupport.c keeps M15, M16 and M22",
     "build_host": "Debian 192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "bfcfe3ea59b5e232a5333b3b53c09f21ada1343c76f4db24ce6dfe47e4848f22",
-    "kernel_blake3": "blake3:ba0d95c9a7cc9e94262d2d807528932a91e7311a59a27bbd30fa82e3b11d3fee",
-    "boot_image_sha256": "cdf02bb3311a234e8d27cebdaa7a50c9183a813e9f21cef3926b71c192fc61a2",
-    "boot_image_blake3": "blake3:de622c21f76d1b00ae3fd817054e22a8e140b76e2658a2bdf780556a3ebffc22",
+    "kernel_sha256": "7260dfffc72ab1abe479d7d3cecb75dc2ac12a5ae8e7f04c4c3f971b01a43abe",
+    "kernel_blake3": "blake3:9e0554321ebfd27b0bcb3dabec2719d448d3fdf3e7dc56131634e196c9121113",
+    "boot_image_sha256": "f71452035b9c89e0cd27cf5b24c86236ae22420e8659fad9b84205152e6b5d14",
+    "boot_image_blake3": "blake3:d6ad49c631a2b2a58262574ba83deaebcbfbfe34a316337f93b0018f72f2fa26",
     "boot_image_bytes": 9963520,
     "prior_attempt": {
       "run": 43,
@@ -983,6 +983,49 @@
       "gic_fault_localized": true,
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
+    },
+    "boot_image_receipt_blake3": "blake3:ec3694f064d22cd940ceacfc6c37b273805f2bc6b6d523e60b55c5e649586f78",
+    "run45": {
+      "capture": "artifacts/obs/run45.mp4",
+      "capture_bytes": 41880126,
+      "capture_duration_s": 75,
+      "capture_sha256": "d29144c6e9ecf3ad7011bfd16e067842b1ee8cffcc4cd63b1ea5d6370a3b326a",
+      "capture_blake3": "blake3:99c6c1ed8bca7a6e9089237becaa09ddd4b6da335e782ee8b0d0604cb359f48e",
+      "preboot": "artifacts/obs/run45-preboot.json",
+      "preboot_blake3": "blake3:c02cea82f60fdc67fef7c2c0a4d1bedcf2dc134df69eab02d202372cb648eeca",
+      "marker_sequence": "Shim grids C0..C3 (C3 timer value 0x00000000 at 26.67-27.27 s). Kernel M20 30.37-30.53 s, M21 30.80-31.17 s, dark 31.27-31.33 s. Grid C4 UART value 0x00000000 clean 31.37-31.53 s. Grid C8 type 0x00000004 clean 32.07-32.17 s. Grid C9 fresh VA 0xC00F5000 clean 32.70-32.73 s. M36 held 33.07-46.57 s. Dark 46.60 s; Android returned.",
+      "grids": [
+        {
+          "tag": "C4",
+          "value": "0x00000000",
+          "meaning": "UART 0x16340000 + 0x000 mapped read control"
+        },
+        {
+          "tag": "C8",
+          "value": "0x00000004",
+          "meaning": "device type used: TEX=0, C=0, B=1, PTE bits 0x00000004"
+        },
+        {
+          "tag": "C9",
+          "value": "0xC00F5000",
+          "meaning": "fresh VA from pmap_map_device_attr(MAKO_TIMER_BASE, 4096, 0x4)"
+        },
+        {
+          "tag": "CA",
+          "value": null,
+          "meaning": "fresh VA read value; did not appear"
+        }
+      ],
+      "uart_read": "returned 0x00000000 at 0x16340000 + 0x000; grid C4",
+      "type_used": "TEX=0, C=0, B=1; PTE attribute bits 0x00000004",
+      "fresh_timer_va": "0xC00F5000",
+      "fresh_timer_read": "hung: M36 held 33.07-46.57 s, M37 absent, grid CA absent",
+      "last_marker": "M36",
+      "fault": "mapped read of the timer page with device type TEX=0, C=0, B=1 at fresh VA 0xC00F5000 hung",
+      "localization": "The UART mapped read answered. The kernel pmap could not express B=1 as it stood; pmap_map_device_attr set the L2 attribute field TEX/C/B to 0x00000004 on a fresh mapping. The read at that fresh VA hung. So the B bufferable ordering type is not the cause.",
+      "gic_fault_localized": true,
+      "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38 with the 180 degree rotation applied; no local image read.",
+      "next": "The ordering type is not the cause. Next suspect: what the kernel does to the core before the read."
     }
   }
 }

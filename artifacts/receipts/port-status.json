@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-19T23:16:19+00:00",
+  "at": "2026-12-19T23:40:54+00:00",
   "device": "mako",
   "stages": [
     {
@@ -37,7 +37,7 @@
       "evidence": [
         "build/kernelcache.mako"
       ],
-      "detail": "9658728 bytes"
+      "detail": "9658832 bytes"
     },
     {
       "stage": "userspace",
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "fresh-timer-va-read-hang",
-      "detail": "The door verified the run 44 capture before boot. In the kernel with the MMU on, grid C4 showed the UART page first word 0x00000000, so the mapped path worked. Grid C5 showed the kernel timer VA 0xC00F5000. Grid C6 showed the fresh ml_io_map VA 0xC00F6000. The read of the fresh VA at 0x0200A000 offset 0x000 hung: M36 held from 33.53 s to 46.50 s and grid C7 did not appear.",
+      "code": "timer-b1-va-read-hang",
+      "detail": "The door verified the run 45 capture before boot. In the kernel with the MMU on, grid C4 showed the UART page first word 0x00000000, so the mapped path worked. Grid C8 showed the device type painted for the fresh timer map: TEX=0, C=0, B=1 encoded as PTE attribute bits 0x00000004. Grid C9 showed the fresh VA 0xC00F5000 from pmap_map_device_attr. The read of that VA at 0x0200A000 offset 0x000 hung: M36 held from 33.07 s to 46.57 s and grid CA did not appear.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]

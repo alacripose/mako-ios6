@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\mako-ios6\\tools\\landing.py|blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\landing.py|blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"916c1950ed80af4623b296e8c7a769eb0e6e000733e79b19125dcd09265f6b78\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"fef3c616a3b1089692b71dff7c11af74e21efe87ff868637826875ff08416e26a018466882ffa86898b30e607e620d7e01b348649f0af582843159082b831500\",\n    \"93b237e9bdc1fa4f4f63f34134ddf4509f733c4ea88542e91f47d1da525712509485fc03569f7d392361db99b8a149ce23906fd8be65d05e3197d6aac094250d\"\n  ]\n}",
+    "signers": 2,
+    "verified": "916c1950ed80af4623b296e8c7a769eb0e6e000733e79b19125dcd09265f6b78 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\mako-ios6\\tools\\landing.py",
+  "script_digest": "blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133",
+  "seconds": 0.155,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "wrote site/index.html\n",
+  "stdout_digest": "blake3:060853d7baf81cddead700807a8d83162697a86f8c8e234b3ffdac6134e876c6",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+}

@@ -86,3 +86,10 @@ No contact sheets or kept frames were saved for run 44.
 Grid C4 showed the UART mapped read value 0x00000000. Grid C5 showed mako_timer_base 0xC00F5000. Grid C6 showed the fresh ml_io_map timer VA 0xC00F6000.
 M36 held from 33.53 s to 46.50 s with no grid C7, so the read at the fresh VA hung with the MMU on.
 Run 44 frames were checked by text-only pixel sampling through door debian-run on the capture host, with the 180 degree rotation applied; no local image read.
+
+Run 45 is the timer B=1 device type probe capture: run45.mp4, 41,880,126 bytes, 75 s, full footage with no trimming.
+The preboot receipt is run45-preboot.json.
+No contact sheets or kept frames were saved for run 45.
+Grid C4 showed the UART mapped read value 0x00000000. Grid C8 showed the device type used: TEX=0, C=0, B=1, PTE bits 0x00000004. Grid C9 showed the fresh timer VA 0xC00F5000 from pmap_map_device_attr.
+M36 held from 33.07 s to 46.57 s with no grid CA, so the read at the fresh VA with B=1 hung with the MMU on.
+Run 45 frames were checked by text-only pixel sampling through door debian-run on the capture host, with the 180 degree rotation applied; no local image read.

@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\mako-ios6\\tools\\port.py|blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\port.py|blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"15373f95fd9fb5695c859d1c2bdff5be90d20a1da5f4c436c4cf811a93dda714\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"d6a0c325e301ae0368be041ec20676764ef25b399711f7e71b61fa9d06e734629e043b2f3946371a4d12ef3859b864b3cac0ab73c9d7fe24597e8fd14ed82a0c\",\n    \"5242c1da2ed03d25d20d66aabbd12f148d2b23ab7e5a6877b2873b1ea7402c342d32360311cac7af5199aadc9fa61d37a759980759359f1045ad80039672b703\"\n  ]\n}",
+    "signers": 2,
+    "verified": "15373f95fd9fb5695c859d1c2bdff5be90d20a1da5f4c436c4cf811a93dda714 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\mako-ios6\\tools\\port.py",
+  "script_digest": "blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2",
+  "seconds": 0.235,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "# The next step\n\nWritten by `python tools/port.py plan` from `port-status.json`.\n\n| stage | state | code | what proves it |\n|---|---|---|---|\n| device | passed |  | 01acf2a84f107762 · Android 9 · msm8960 |\n| bootloader | passed |  | mako · mako 8GB · bootloader MAKOZ30f · unlocked |\n| shim | passed |  | 4096 bytes |\n| kernel | passed |  | 9658832 bytes |\n| userspace | passed | userspace-staged | iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest |\n| boot | blocked | timer-b1-va-read-hang | The door verified the run 45 capture before boot. In the kernel with the MMU on, grid C4 showed the UART page first word 0x00000000, so the mapped path worked. Grid C8 showed the device type painted for the fresh timer map: TEX=0, C=0, B=1 encoded as PTE attribute bits 0x00000004. Grid C9 showed the fresh VA 0xC00F5000 from pmap_map_device_attr. The read of that VA at 0x0200A000 offset 0x000 hung: M36 held from 33.07 s to 46.57 s and grid CA did not appear. |\n\n## What has to be supplied\n\n- **boot** — The door verified the run 45 capture before boot. In the kernel with the MMU on, grid C4 showed the UART page first word 0x00000000, so the mapped path worked. Grid C8 showed the device type painted for the fresh timer map: TEX=0, C=0, B=1 encoded as PTE attribute bits 0x00000004. Grid C9 showed the fresh VA 0xC00F5000 from pmap_map_device_attr. The read of that VA at 0x0200A000 offset 0x000 hung: M36 held from 33.07 s to 46.57 s and grid CA did not appear.\n\n",
+  "stdout_digest": "blake3:a063c3eb5d7f6ee7cc24b11d011d9c9f142c7fd727adc2f211f1b6da1f9633bf",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+}
