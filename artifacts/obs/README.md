@@ -71,3 +71,11 @@ M0 appeared at 37.27 s. M20 centre cross was visible near 40.2 s. M21 diagonal s
 M36 held from 41.03 s to 57.23 s with no grid. M36 sits before the timer control read at 0x0200A000 + 0x000, so that read hung with MMU on.
 The distributor read at 0x02000000 + 0x000 was not reached.
 Run 42 frames were checked by text-only pixel sampling through door debian-run on the capture host; no local image read.
+
+Run 43 is the MMU-off shim probe capture: run43.mp4, 39,457,413 bytes, 75 s, full footage with no trimming.
+The preboot receipt is run43-preboot.json.
+No contact sheets or kept frames were saved for run 43.
+The shim read UART 0x16340000 (grid C0), GCC 0x00900000 (C1), GIC distributor 0x02000000 (C2) and timer 0x0200A000 (C3) with the MMU off, and painted each grid at once.
+Grid C0 was caught mid-paint at 30.93 s. Grid C3 showed tag C3 and value 0x00000000 from 31.00 s to 31.60 s, so all four reads returned. Grids C1 and C2 fell between sampled frames.
+The unchanged kernel then hung at M36 from 34.80 s to 50.97 s.
+Run 43 frames were checked by text-only pixel sampling through door debian-run on the capture host; no local image read.

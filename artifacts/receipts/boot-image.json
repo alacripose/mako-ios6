@@ -76,8 +76,8 @@
   "bootargs_virt_after_mmu": "0x8097f000",
   "top_of_kernel_data_phys": "0x80c80000",
   "mem_size": "0x08000000",
-  "trampoline_bytes": 784,
-  "trampoline_sha256": "d6b5e2d7f45a837545a81b8f5995b51f216046f164c5fa4a140aa2643f56075c",
+  "trampoline_bytes": 1024,
+  "trampoline_sha256": "ae8e07b0b423735d87248e21812347b6a405822e389c99023708345ccb278a91",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -93,6 +93,6 @@
   "image": {
     "path": "/home/alacrity/mako-toolchain/mako-ios6/build/mako-boot-test.img",
     "bytes": 9963520,
-    "sha256": "e6b95cfaba36158a096fa6e8bf4a97733e68073cf3ac5a663921049da6b47fb4"
+    "sha256": "ebae639e6da83b4326b98a404c8c1c80def93f84ec76689704f5e4a4e00ada2e"
   }
 }

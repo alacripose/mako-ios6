@@ -1,7 +1,11 @@
 /*
  * mako_boot.S - first instructions at boot image kernel_addr.
  * Arms APQ8064 APCS watchdog, paints a visible marker into the bootloader-active
- * MDP4 DMA_P scanout buffer, prints one bounded UARTDM line, jumps to XNU __start physical.
+ * MDP4 DMA_P scanout buffer, then with the MMU off reads the first word of four
+ * device pages and paints a 5x8 bit grid right after each read. The reads are
+ * UART 0x16340000 grid C0, GCC 0x00900000 grid C1, GIC distributor 0x02000000
+ * grid C2 and timer 0x0200A000 grid C3. Then it prints one bounded UARTDM line
+ * and jumps to XNU __start physical.
  */
     .syntax unified
     .arm
@@ -47,6 +51,32 @@ _start:
     movt    r4, #0x0510
     adr     r5, mdp_pipe_table
     bl      apply_table
+
+    /* MMU-off probe: read the first word, then paint its grid before the next read.
+     * A hang leaves the previous grid on screen. */
+    movw    r4, #0x0000
+    movt    r4, #0x1634
+    ldr     r1, [r4, #0]
+    mov     r0, #0xC0
+    bl      paint_grid
+
+    movw    r4, #0x0000
+    movt    r4, #0x0090
+    ldr     r1, [r4, #0]
+    mov     r0, #0xC1
+    bl      paint_grid
+
+    movw    r4, #0x0000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0]
+    mov     r0, #0xC2
+    bl      paint_grid
+
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0]
+    mov     r0, #0xC3
+    bl      paint_grid
 
     movw    r4, #0x0000
     movt    r4, #0x1634
@@ -174,6 +204,59 @@ byte_loop:
     b       byte_loop
 fill_done:
     bx      lr
+
+/* paint_grid(r0=tag, r1=value): 5 rows by 8 columns of 96x256 pixel cells.
+ * Row 0 is the tag byte, bits 7..0 from left to right. Rows 1..4 are value
+ * bits 31..0, bit 31 top left. White is 1, black is 0. Same layout as the
+ * kernel mako_marker_word grid, on the 0x82000000 buffer with 0x900 stride.
+ */
+paint_grid:
+    mov     r12, lr
+    mov     r9, r0
+    mov     r10, r1
+    movw    r5, #0x0000
+    movt    r5, #0x8200
+    movw    r6, #0x0900
+    mov     r4, #0
+pg_row:
+    cmp     r4, #1280
+    bhs     pg_done
+    lsr     r7, r4, #8
+    cmp     r7, #0
+    bne     pg_value
+    mov     r8, r9
+    b       pg_byte
+pg_value:
+    mov     r2, #4
+    sub     r2, r2, r7
+    mov     r3, r2, lsl #3
+    mov     r8, r10, lsr r3
+pg_byte:
+    mov     r11, r4
+    mul     r11, r11, r6
+    add     r11, r11, r5
+    mov     r7, #0
+pg_col:
+    cmp     r7, #8
+    bhs     pg_next
+    mov     r2, #7
+    sub     r2, r2, r7
+    mov     r2, r8, lsr r2
+    tst     r2, #1
+    moveq   r2, #0
+    movne   r2, #0xFFFFFFFF
+    mov     r3, #288
+    mul     r3, r7, r3
+    add     r0, r11, r3
+    mov     r1, #288
+    bl      fill_area
+    add     r7, r7, #1
+    b       pg_col
+pg_next:
+    add     r4, r4, #1
+    b       pg_row
+pg_done:
+    bx      r12
 
 /* apply_table: r4=MMIO base, r5=table of (offset,value) pairs ending 0xffffffff */
 apply_table:
