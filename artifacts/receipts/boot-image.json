@@ -2,7 +2,7 @@
   "schema": "mako.boot-image/1",
   "kernel": "/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys",
   "kernel_bytes": 9658728,
-  "kernel_sha256": "1636f7d0b9b570af63a62d22e17b1dd491837241ad5a69bab218df573c10f179",
+  "kernel_sha256": "53cdeca29d510a97f93274c52462281c2c57280b1b77ca252e98e4c237124f7e",
   "segments": [
     {
       "name": "__TEXT",
@@ -93,6 +93,6 @@
   "image": {
     "path": "/home/alacrity/mako-toolchain/mako-ios6/build/mako-boot-test.img",
     "bytes": 9963520,
-    "sha256": "ab3a0d5f5e5def239800e122cf68e32b31bd9c74a5ca655382a74b490f9cf70e"
+    "sha256": "e6b95cfaba36158a096fa6e8bf4a97733e68073cf3ac5a663921049da6b47fb4"
   }
 }

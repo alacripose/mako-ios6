@@ -1,6 +1,6 @@
 {
   "schema": "mako.gate-run/1",
-  "at": "2026-12-19T22:46:10Z",
+  "at": "2026-12-19T22:54:55Z",
   "command": "python tools/gate.py",
   "route": "door script tools/gate.py with T-MAKO-0001",
   "exit": 0,
