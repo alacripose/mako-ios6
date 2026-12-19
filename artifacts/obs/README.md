@@ -79,3 +79,10 @@ The shim read UART 0x16340000 (grid C0), GCC 0x00900000 (C1), GIC distributor 0x
 Grid C0 was caught mid-paint at 30.93 s. Grid C3 showed tag C3 and value 0x00000000 from 31.00 s to 31.60 s, so all four reads returned. Grids C1 and C2 fell between sampled frames.
 The unchanged kernel then hung at M36 from 34.80 s to 50.97 s.
 Run 43 frames were checked by text-only pixel sampling through door debian-run on the capture host; no local image read.
+
+Run 44 is the second timer map probe capture: run44.mp4, 39,501,046 bytes, 75 s, full footage with no trimming.
+The preboot receipt is run44-preboot.json.
+No contact sheets or kept frames were saved for run 44.
+Grid C4 showed the UART mapped read value 0x00000000. Grid C5 showed mako_timer_base 0xC00F5000. Grid C6 showed the fresh ml_io_map timer VA 0xC00F6000.
+M36 held from 33.53 s to 46.50 s with no grid C7, so the read at the fresh VA hung with the MMU on.
+Run 44 frames were checked by text-only pixel sampling through door debian-run on the capture host, with the 180 degree rotation applied; no local image read.

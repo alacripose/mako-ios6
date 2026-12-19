@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-19T23:07:42+00:00",
+  "at": "2026-12-19T23:16:19+00:00",
   "device": "mako",
   "stages": [
     {
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "kernel-timer-read-hang-after-shim-answers",
-      "detail": "The door verified the run 43 capture before boot. In the shim, with the MMU off, the reads of UART 0x16340000, GCC 0x00900000, GIC distributor 0x02000000 and timer 0x0200A000 all returned. Grid C0 (UART) was caught mid-paint at 30.93 s. Grid C3 (timer) showed tag C3 and value 0x00000000 from 31.00 s to 31.60 s. Grids C1 and C2 each showed for less than one sampled frame and were not decoded. The unchanged kernel then started, showed M20, M21 and M36, and hung at the timer read with MMU on. M36 held from 34.80 s to 50.97 s.",
+      "code": "fresh-timer-va-read-hang",
+      "detail": "The door verified the run 44 capture before boot. In the kernel with the MMU on, grid C4 showed the UART page first word 0x00000000, so the mapped path worked. Grid C5 showed the kernel timer VA 0xC00F5000. Grid C6 showed the fresh ml_io_map VA 0xC00F6000. The read of the fresh VA at 0x0200A000 offset 0x000 hung: M36 held from 33.53 s to 46.50 s and grid C7 did not appear.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
