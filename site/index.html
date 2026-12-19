@@ -60,7 +60,7 @@
 <tr data-state="passed"><td class="stage">shim</td><td><span class="chip">passed</span></td><td class="code"></td><td>4096 bytes</td></tr>
 <tr data-state="passed"><td class="stage">kernel</td><td><span class="chip">passed</span></td><td class="code"></td><td>9658728 bytes</td></tr>
 <tr data-state="passed"><td class="stage">userspace</td><td><span class="chip">passed</span></td><td class="code">userspace-staged</td><td>iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest</td></tr>
-<tr data-state="blocked"><td class="stage">boot</td><td><span class="chip">blocked</span></td><td class="code">gic-dist-typer-read-hang</td><td>The door verified the run 39 capture before boot. The kernel showed M0, M20, M21 and then M34. M34 held before the GICD_TYPER read at offset 0x004. M35 did not appear, so the GICD_TYPER read hangs with MMU on too. The GCC fabric clock and reset reads after M35 were not reached.</td></tr>
+<tr data-state="blocked"><td class="stage">boot</td><td><span class="chip">blocked</span></td><td class="code">gcc-read-hang</td><td>The door verified the run 40 capture before boot. The kernel showed M0, M20, M21 and then M36. M36 sits before the first GCC read at 0x00900000 + 0x2FC0. M36 held from 32.2 s to 48.0 s and no grid appeared, so the first GCC read hung with MMU on. The GIC CPU interface read and the GICD_TYPER read were not reached.</td></tr>
     </tbody>
   </table>
 

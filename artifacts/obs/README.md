@@ -47,3 +47,11 @@ M0 appeared at 33.3 s. M20 centre cross completed near 36.4 s. M21 diagonal spli
 M34 held from 37.4 s to 53.27 s. M35 did not appear, so the GICD_TYPER read at offset 0x004 hung with MMU on.
 The GCC clock and reset reads after M35 were not reached.
 Run 39 frames were checked by text-only pixel sampling through door debian-run on the capture host; no local image read.
+
+Run 40 is the GCC-first and GIC CPU interface probe capture: run40.mp4, 35,724,634 bytes, 75 s, full footage with no trimming.
+The preboot receipt is run40-preboot.json.
+No contact sheets or kept frames were saved for run 40.
+M0 appeared at 28.0 s. M20 centre cross completed near 31.2 s. M21 diagonal split appeared near 31.6 s.
+M36 held from 32.2 s to 48.0 s. No grid appeared, so the first GCC read at 0x00900000 + 0x2FC0 hung with MMU on.
+The GIC CPU interface read at 0x02002000 and the GICD_TYPER read at 0x004 were not reached.
+Run 40 frames were checked by text-only pixel sampling through door debian-run on the capture host; no local image read.

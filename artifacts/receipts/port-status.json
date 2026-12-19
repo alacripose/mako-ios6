@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-19T22:12:01+00:00",
+  "at": "2026-12-19T22:34:32+00:00",
   "device": "mako",
   "stages": [
     {
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "gic-dist-typer-read-hang",
-      "detail": "The door verified the run 39 capture before boot. The kernel showed M0, M20, M21 and then M34. M34 held before the GICD_TYPER read at offset 0x004. M35 did not appear, so the GICD_TYPER read hangs with MMU on too. The GCC fabric clock and reset reads after M35 were not reached.",
+      "code": "gcc-read-hang",
+      "detail": "The door verified the run 40 capture before boot. The kernel showed M0, M20, M21 and then M36. M36 sits before the first GCC read at 0x00900000 + 0x2FC0. M36 held from 32.2 s to 48.0 s and no grid appeared, so the first GCC read hung with MMU on. The GIC CPU interface read and the GICD_TYPER read were not reached.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
