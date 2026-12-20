@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T04:58:57Z",
+  "at": "2026-12-20T05:15:12Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "existing-gic-cpu-page-hang-tre-clear",
-  "detail": "Run 60 read UART control first (C4 0x00000000, E8 0xFFFFFFFF, D6 0x00000000), then SCTLR 0x00C55879 and TRE bit 28 0x00000000, then PRRR 0x00000000 and NMRR 0x00000000. Run 59 single 4 KB timer map remained: C8 attr 4, C9 VA 0xC00F5000, D3/A3 PTE 0x0200A016, A4 VA 0xC00F5000; UART A0 0x16340012, GIC A1 0x02000012, GCC A2 0x00900012. F9 pending existing kernel GIC CPU page offset 0 read held 42.13-45.93 s, dark 45.93 s, DA never appeared: existing kernel GIC CPU page read through mako_gic_cpu_base hung. Not reached: 1 MB section map C2/CA/CB, section timer read EA/DC, B=1 byte EF/D1, mapped timer word EE/D0, timer 0 E9/D5, GIC EC/D7, GCC ED/D8. Reading: SCTLR TRE bit 28 is clear, so PRRR is not used and page bits are read directly; PRRR zero does not collapse maps. Hang is not limited to the timer page. Android returned.",
+  "code": "watchdog-before-section-map-dacr-client-l1-table",
+  "detail": "Run 61 read UART control first (C4 0x00000000, E8 0xFFFFFFFF, D6 0x00000000), then SCTLR 0x00C55879 and TRE bit 28 0, PRRR 0 and NMRR 0, then DACR B4 0x00000001 and B5 0x00000001 (domain 0 Client). Run 59 single 4 KB timer map remained: C8 attr 4, C9 VA 0xC00F5000, D3/A3 PTE 0x0200A016, A4 VA 0xC00F5000; UART A0 0x16340012, GIC A1 0x02000012, GCC A2 0x00900012. B6 gic2_va 0xC00F6000; B8 L1 entry for gic2_va covering physical 0x02000000 = 0x80CA8001 at 51.63-51.70 s; B7 L1 entry for timer_va covering physical 0x0200A000 = 0x80CA8001 at 51.77-52.27 s. Both are table descriptors to L2 table PA 0x80CA8000, not Normal cacheable sections. The BB section-entry scan started at 52.33 s, painting from 0x80CA8001 toward zero. Watchdog dark came at 52.70 s, about 19.9 s after shim E0 at 32.77 s. BB final value and BC did not appear. Not reached: GIC CPU B9/BA/BD, section map C2/CA/CB, section timer offset 0x08 read EA/DC, existing GIC CPU F9/DA, B=1 byte EF/D1, mapped word EE/D0, timer 0 E9/D5, GIC EC/D7, GCC ED/D8. Reading: both L1 entries are table descriptors, so the section-entry cause is not supported for those pages. DACR domain 0 is Client. Read widths and alignments are 32-bit at 4-byte aligned offsets and one 8-bit byte read, with no 4 KB boundary crossing. Android returned.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:f438937a6e431206d4ae5142da149e38e18a63673e202bb21994ac9e20fb18ed",
-  "image_sha256": "f4ee73236e75a3280f5431f8d5f5d03aab1816e78eb6ce45df84affa1e8b8c2b",
+  "image_blake3": "blake3:d73a22fb03f3abce0b06cbd8dc7479bca59ebfabc8852f85664fbd3a36a83d12",
+  "image_sha256": "330d577eac2d995ec34647d1e15544cc07f3dd0d6926a4fb573d13dbda80c3c8",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:fb8ce0eccfa1988f7c05c1148449ab8f2bcb7e8f25c0ae782950107ab93fa177",
-  "kernel_sha256": "85ff88d530ffc7b71fca425df81b452bf04e73e28bbe96ebe41863adb7c7848a",
+  "kernel_blake3": "blake3:262a37aa336f00f27ac1524278f43b4776acbe336b6ffcefb0a47bcb2adccb7d",
+  "kernel_sha256": "74c941abb2ee772b257ec87c5bc91bc51cd398d84704453e27317de96b5e66bc",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -448,17 +448,17 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 36640,
-    "source_blake3": "blake3:64d50cfd34eedc1d2629f3d550ff6489b24fc23653fd0ba3f2b5db656b8d31de",
+    "source_bytes": 37881,
+    "source_blake3": "blake3:2d36d9fb572c20c94978ac6c56370a800d3646c0a147ba085f96cf176c5968e2",
     "markers": "GIC path markers M17-M21 and M23-M39 unique; M36 before the timer control read at 0x0200A000 offset 0x000, M37 after it and grid 0xB5; M38 before the distributor read at 0x02000000 offset 0x000, M39 after it and grid 0xB6; GCC and CPU interface reads are not in this boot; pe_armsupport.c keeps M15, M16 and M22",
     "build_host": "192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "85ff88d530ffc7b71fca425df81b452bf04e73e28bbe96ebe41863adb7c7848a",
-    "kernel_blake3": "blake3:fb8ce0eccfa1988f7c05c1148449ab8f2bcb7e8f25c0ae782950107ab93fa177",
-    "boot_image_sha256": "f4ee73236e75a3280f5431f8d5f5d03aab1816e78eb6ce45df84affa1e8b8c2b",
-    "boot_image_blake3": "blake3:f438937a6e431206d4ae5142da149e38e18a63673e202bb21994ac9e20fb18ed",
+    "kernel_sha256": "74c941abb2ee772b257ec87c5bc91bc51cd398d84704453e27317de96b5e66bc",
+    "kernel_blake3": "blake3:262a37aa336f00f27ac1524278f43b4776acbe336b6ffcefb0a47bcb2adccb7d",
+    "boot_image_sha256": "330d577eac2d995ec34647d1e15544cc07f3dd0d6926a4fb573d13dbda80c3c8",
+    "boot_image_blake3": "blake3:d73a22fb03f3abce0b06cbd8dc7479bca59ebfabc8852f85664fbd3a36a83d12",
     "boot_image_bytes": 9963520,
-    "prior_attempt": "run59",
+    "prior_attempt": "run60",
     "run35": {
       "capture": "artifacts/obs/run35.mp4",
       "capture_bytes": 42546253,
@@ -972,7 +972,7 @@
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
     },
-    "boot_image_receipt_blake3": "5460e0c0d1cd956e2fc369285676a02759ea8744add76c8818e56edbb14c2204",
+    "boot_image_receipt_blake3": "blake3:c4aa59d14737dc7826e615dec752cc3e5067f89a76ffbf15504d90d11cf6be1b",
     "run45": {
       "capture": "artifacts/obs/run45.mp4",
       "capture_bytes": 41880126,
@@ -2548,6 +2548,270 @@
       "not_checked": "1 MB section map, section timer offset 0x08 read, B=1 timer byte, mapped timer word, timer 0, GIC distributor and GCC not reached.",
       "frame_sampling": "Text-only frame scan every frame 34.2-43.0 s over ssh confirmed C4, E8, D6 0x00000000, C0 0x00C55879 at 35.83-35.90 s, C1 0, C5 0, C6 0, F9 0xFFFFFFFF from 42.13 s; dark at 45.93 s.",
       "next": "Run 61 should test one 1 MB section timer map before the existing GIC CPU page read, so the section path is reached; TRE clear already rules out PRRR remap collapse."
+    },
+    "run61": {
+      "capture": "artifacts/obs/run61.mp4",
+      "capture_bytes": 40308285,
+      "capture_duration_s": 75,
+      "capture_sha256": "6400771aabc9bd754d34859b3a946b0b7bda94e3eddf8c4bf3a6f1d0336e6a54",
+      "capture_blake3": "blake3:6187c8f48fee4d70cdc9cb350cde90102c7a3172d9ebda2be469b8052dd05b94",
+      "preboot": "artifacts/obs/run61-preboot.json",
+      "preboot_blake3": "blake3:169d65d78a31b87b1c9a67ea7e3b56c8180d9dfabbfc791b9e54946cf98db0e3",
+      "marker_sequence": "Shim F1 0x00001594, F2 0x0022BB26, F3 0x000078E2, F4 0x0072A39A, F5 1, F6 1, F7 0x01000101, E0 at 32.77 s. C4 0, E8 0xFFFFFFFF, D6 0x00000000, C0 SCTLR 0x00C55879, C1 TRE bit 0, C5 PRRR 0, C6 NMRR 0. DACR B4 0x00000001 from 45.33 s, B5 0x00000001 from 45.47 s: domain 0 Client. Single timer map C8 4, C9 0xC00F5000, D3/A3 0x0200A016, A4 0xC00F5000, A0 0x16340012, A1 0x02000012, A2 0x00900012. B6 gic2_va 0xC00F6000, B8 L1 entry 0x80CA8001 at 51.63-51.70 s, B7 L1 entry 0x80CA8001 at 51.77-52.27 s. Both L1 entries are table descriptors to PA 0x80CA8000. BB section-entry scan started at 52.33 s; watchdog dark at 52.70 s; final BB and BC did not appear. Section map and later reads not reached.",
+      "grids": [
+        {
+          "tag": "F1",
+          "value": "0x00001594",
+          "meaning": "shim clock 1"
+        },
+        {
+          "tag": "F2",
+          "value": "0x0022BB26",
+          "meaning": "shim clock 2"
+        },
+        {
+          "tag": "F3",
+          "value": "0x000078E2",
+          "meaning": "shim clock 3"
+        },
+        {
+          "tag": "F4",
+          "value": "0x0072A39A",
+          "meaning": "shim clock 4"
+        },
+        {
+          "tag": "F5",
+          "value": "0x00000001",
+          "meaning": "shim state 5"
+        },
+        {
+          "tag": "F6",
+          "value": "0x00000001",
+          "meaning": "shim state 6"
+        },
+        {
+          "tag": "F7",
+          "value": "0x01000101",
+          "meaning": "shim state 7"
+        },
+        {
+          "tag": "C4",
+          "value": "0x00000000",
+          "meaning": "UART control raw read"
+        },
+        {
+          "tag": "E8",
+          "value": "0xFFFFFFFF",
+          "meaning": "pending UART control read"
+        },
+        {
+          "tag": "D6",
+          "value": "0x00000000",
+          "meaning": "UART control second raw read"
+        },
+        {
+          "tag": "C0",
+          "value": "0x00C55879",
+          "meaning": "SCTLR"
+        },
+        {
+          "tag": "C1",
+          "value": "0x00000000",
+          "meaning": "TRE bit 28 clear"
+        },
+        {
+          "tag": "C5",
+          "value": "0x00000000",
+          "meaning": "PRRR"
+        },
+        {
+          "tag": "C6",
+          "value": "0x00000000",
+          "meaning": "NMRR"
+        },
+        {
+          "tag": "B4",
+          "value": "0x00000001",
+          "meaning": "DACR from 45.33 s"
+        },
+        {
+          "tag": "B5",
+          "value": "0x00000001",
+          "meaning": "DACR low domain bits from 45.47 s: domain 0 Client"
+        },
+        {
+          "tag": "C8",
+          "value": "0x00000004",
+          "meaning": "single timer map attr TEX=0 C=0 B=1"
+        },
+        {
+          "tag": "C9",
+          "value": "0xC00F5000",
+          "meaning": "single timer VA"
+        },
+        {
+          "tag": "D3",
+          "value": "0x0200A016",
+          "meaning": "single timer PTE"
+        },
+        {
+          "tag": "A3",
+          "value": "0x0200A016",
+          "meaning": "single timer PTE"
+        },
+        {
+          "tag": "A4",
+          "value": "0xC00F5000",
+          "meaning": "single timer VA"
+        },
+        {
+          "tag": "A0",
+          "value": "0x16340012",
+          "meaning": "UART PTE"
+        },
+        {
+          "tag": "A1",
+          "value": "0x02000012",
+          "meaning": "GIC distributor PTE"
+        },
+        {
+          "tag": "A2",
+          "value": "0x00900012",
+          "meaning": "GCC PTE"
+        },
+        {
+          "tag": "B6",
+          "value": "0xC00F6000",
+          "meaning": "GIC distributor S=0 mapped VA"
+        },
+        {
+          "tag": "B8",
+          "value": "0x80CA8001",
+          "meaning": "L1 entry for gic2_va covering physical 0x02000000 from 51.63-51.70 s: table descriptor to L2 PA 0x80CA8000, not a section entry"
+        },
+        {
+          "tag": "B7",
+          "value": "0x80CA8001",
+          "meaning": "L1 entry for timer_va covering physical 0x0200A000 from 51.77-52.27 s: table descriptor to L2 PA 0x80CA8000, not a section entry"
+        },
+        {
+          "tag": "BB",
+          "value": null,
+          "meaning": "section-entry scan for physical 0x02000000 started at 52.33 s; final value not confirmed before dark at 52.70 s"
+        },
+        {
+          "tag": "BC",
+          "value": null,
+          "meaning": "section scan index not reached"
+        },
+        {
+          "tag": "B9",
+          "value": null,
+          "meaning": "GIC CPU VA not reached"
+        },
+        {
+          "tag": "BA",
+          "value": null,
+          "meaning": "GIC CPU L1 entry not reached"
+        },
+        {
+          "tag": "BD",
+          "value": null,
+          "meaning": "GIC CPU PTE not reached"
+        },
+        {
+          "tag": "C2",
+          "value": null,
+          "meaning": "1 MB section old L1 entry not reached"
+        },
+        {
+          "tag": "CA",
+          "value": null,
+          "meaning": "1 MB section descriptor not reached"
+        },
+        {
+          "tag": "CB",
+          "value": null,
+          "meaning": "1 MB section VA not reached"
+        },
+        {
+          "tag": "EA",
+          "value": null,
+          "meaning": "pending section timer offset 0x08 read not reached"
+        },
+        {
+          "tag": "DC",
+          "value": null,
+          "meaning": "section timer offset 0x08 result not reached"
+        },
+        {
+          "tag": "F9",
+          "value": null,
+          "meaning": "pending existing GIC CPU page read not reached"
+        },
+        {
+          "tag": "DA",
+          "value": null,
+          "meaning": "existing GIC CPU page result not reached"
+        },
+        {
+          "tag": "EF",
+          "value": null,
+          "meaning": "pending B=1 timer byte not reached"
+        },
+        {
+          "tag": "D1",
+          "value": null,
+          "meaning": "B=1 timer byte result not reached"
+        },
+        {
+          "tag": "EE",
+          "value": null,
+          "meaning": "pending mapped timer word not reached"
+        },
+        {
+          "tag": "D0",
+          "value": null,
+          "meaning": "mapped timer word result not reached"
+        },
+        {
+          "tag": "E9",
+          "value": null,
+          "meaning": "pending timer 0 not reached"
+        },
+        {
+          "tag": "D5",
+          "value": null,
+          "meaning": "timer 0 result not reached"
+        },
+        {
+          "tag": "EC",
+          "value": null,
+          "meaning": "pending GIC not reached"
+        },
+        {
+          "tag": "D7",
+          "value": null,
+          "meaning": "GIC result not reached"
+        },
+        {
+          "tag": "ED",
+          "value": null,
+          "meaning": "pending GCC not reached"
+        },
+        {
+          "tag": "D8",
+          "value": null,
+          "meaning": "GCC result not reached"
+        }
+      ],
+      "where_hang": "BB section-entry scan started at 52.33 s; watchdog dark at 52.70 s, about 19.9 s after shim E0 at 32.77 s; final BB and BC did not appear.",
+      "last_marker": "BB",
+      "fault": "watchdog dark after BB started; section map and read not reached; DACR domain 0 Client; L1 entries 0x80CA8001 are table descriptors to PA 0x80CA8000",
+      "prose_and_lifestream": "prose-fundamentals tools holds gate, blake3_pure and sweep, no separate writer script; tools/prose_write.py calls family_prose_gate.rewrite for note and README paragraph. Lifestream and collab refused --as juno as roster-row-absent; recorded as door answer and not retried.",
+      "not_checked": "BB final value and BC, GIC CPU VA/L1/PTE B9/BA/BD, section map C2/CA/CB, section timer offset 0x08 read EA/DC, existing GIC CPU F9/DA, B=1 byte EF/D1, mapped word EE/D0, timer 0 E9/D5, GIC EC/D7, GCC ED/D8 not reached.",
+      "frame_sampling": "Text-only frame scan every frame confirmed F1-F7, C4, E8, D6, C0, C1, C5, C6, B4 0x00000001 from 45.33 s, B5 0x00000001 from 45.47 s, B6 0xC00F6000, B8 0x80CA8001 at 51.63-51.70 s, B7 0x80CA8001 at 51.77-52.27 s, and BB paint from 52.33 s; dark at 52.70 s; no local image read, no frames or sheets.",
+      "next": "Run 62 should move the 1 MB section map and offset 0x08 read immediately after early probe and before redundant L1 scan markers, so it completes before the 20 s watchdog (shim E0 to dark about 19.9 s)."
     }
   }
 }
