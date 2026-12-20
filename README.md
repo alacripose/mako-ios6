@@ -20,6 +20,8 @@ generated from it by `python tools/landing.py`.
 
 Run 63 (2026-12-20) mapped PA 0x02000000 as a 1 MB section at VA 0xF0000000 with descriptor 0x02000406. The GIC distributor control at PA 0x02000000 offset 0 read 0x00000001 through VA 0xF0000000 (A9/AA at 47.83-48.40 s), and GIC CPU offset 0 at PA 0x02002000 read 0x00000001 through VA 0xF0002000 (EA/DC at 48.83-49.43 s) with no data abort (FA/FB absent). The page-based GIC CPU read at PA 0x02002000 still hung (B9 0xC00F4000, BA 0x80CA8001, BD 0x02002012, F9 pending 51.40-74.97 s, DA absent). the section route answered while the page route did not. The run 62 timer value 0x0004765C at PA 0x0200A008 matches the Linux timer record GPT count offset and is consistent with a 32-bit counter at 32768 Hz. Full note: data/probes/2026-12-20-mako-section-gic-block-probe.md.
 
+Run 64 (2026-12-20) re-read the section control at VA 0xF0002000 as 0x00000001. A fresh 4 KB B=1 shared device page at VA 0xC00F5000 installed L2 descriptor 0x02002016 and aborted with FSR 0x00000007 and FAR 0xC00F5000. A fresh 4 KB B=0 strongly ordered page at VA 0xC00F6000 installed L2 descriptor 0x02002012 and aborted with FSR 0x00000007 and FAR 0xC00F6000. Both fresh pages abort, so the B=1 memory type did not answer and strongly ordered is not shown as the fault. The 40 s watchdog dark at 65.87 s is inside the 90 s capture. Full note: data/probes/2026-12-20-mako-section-control-fresh-page-type-probe.md.
+
 ## Kernel board and sub-items
 
 The mako board lives in `sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c` and `.h`, is listed in
