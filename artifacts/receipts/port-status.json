@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T04:13:34+00:00",
+  "at": "2026-12-20T04:23:14+00:00",
   "device": "mako",
   "stages": [
     {
@@ -37,7 +37,7 @@
       "evidence": [
         "build/kernelcache.mako"
       ],
-      "detail": "9658832 bytes"
+      "detail": "9658920 bytes"
     },
     {
       "stage": "userspace",
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "mapped-alias-timer8-read-hang-same-pte-attrs",
-      "detail": "Run 56 kept the run 55 maps and PTEs with pending labels and read in order UART offset 0 (D6), alias timer offset 0x08 (D9), B=1 timer offset 0x08 (D0), plain timer offset 0x08 (D4), timer offset 0 (D5), GIC (D7), GCC (D8). PTEs: UART 0x16340012 (A0), GIC 0x02000012 (A1), GCC 0x00900012 (A2), plain timer 0x0200A012 (D3), alias timer 0x0200A052 (A5) at VA 0xC00FB000 (A6), B=1 timer 0x0200A016 (A3) at VA 0xC00FC000 (A4). E8 0xFFFFFFFF at 45.00 s, D6 0x00000000 at 45.50 s. EB 0xFFFFFFFF held 46.00-51.27 s, dark 51.50 s, D9 never appeared: alias timer offset 0x08 hung. B=1 (EE/D0), plain timer 0x08 (EA/D4), timer 0 (E9/D5), GIC (EC/D7) and GCC (ED/D8) not reached. Shim clocks ran: F1 0x00001593, F2 0x0022BB3C, F3 0x000078E2, F4 0x0072A383, F5 1, F6 1, F7 0x01000101. Android returned.",
+      "code": "mapped-b1-timer8-read-hang-same-pte-attrs",
+      "detail": "Run 57 kept the run 56 maps and PTEs with pending labels and read in order UART offset 0 (D6), B=1 timer offset 0x08 word (D0), B=1 timer offset 0x0B byte (D1), plain timer offset 0x08 word (D4), plain timer offset 0x0B byte (D2), timer offset 0 (D5), GIC distributor offset 0 (D7), existing kernel GIC CPU page offset 0 (DA), GCC offset 0 (D8) last. E8 0xFFFFFFFF at 45.50 s, D6 0x00000000 at 46.00-46.10 s. EE 0xFFFFFFFF held 46.50-51.20 s, dark 51.20 s, D0 never appeared: B=1 timer offset 0x08 word read hung. Byte EF/D1, plain timer EA/D4, byte F8/D2, timer 0 E9/D5, GIC EC/D7, existing kernel GIC CPU page F9/DA and GCC ED/D8 not reached. Kernel already maps UART, GIC distributor and GIC CPU through ml_io_map; UART is not the only mapped device page. Android returned.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
