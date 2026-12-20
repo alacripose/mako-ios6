@@ -1,0 +1,61 @@
+{
+  "schema": "mako.prepared-not-booted/1",
+  "at": "2026-12-20T13:11:19.644Z",
+  "run": 78,
+  "state": "prepared-not-booted",
+  "code": "phone-absent-before-boot",
+  "booted": false,
+  "capture": false,
+  "detail": "Run 78 checked adb and fastboot through the door at 13:00:39Z and 13:06:50Z and the phone was absent. No boot, capture, marker readback or Android return time ran. Source proof found no VFP or Advanced SIMD instruction on the A5 to marker 90 path, -msoft-float compile flags, 0 VFP instructions in arm_init.o, cache.o, printf.o, pe_kprintf.o and pe_apq8064_mako.o, no CPACR write before marker 90 because init_vfp is called at arm_init.c:272 after marker 90, and no FPEXC.EN write before marker 90. Step 4 was not triggered. Run 76 source, kernel and boot image remain unchanged and ready.",
+  "kernel": "build/kernelcache.mako",
+  "kernel_bytes": 9666008,
+  "kernel_sha256": "c28621df868475672affb2427b9059dfcd1dc3a9e094fb498be335a133130e68",
+  "kernel_blake3": "blake3:ff6c4c790ad5f32d00dc1f800a5051653b461b7676f96a767410ecc12f05f7b9",
+  "image": "build/mako-boot-test.img",
+  "image_bytes": 9967616,
+  "image_sha256": "0a547d65f5be81ac6efd0f21f157409abcc68ec798ecf163348c7e80d6c75c69",
+  "image_blake3": "blake3:cbd31c995f709e854b013aea4bac0ee5d9903405f5da826f8085f78cad0836d5",
+  "boot_image_receipt": "artifacts/receipts/boot-image-run76.json",
+  "cmdline": "console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug",
+  "cmdline_contains_no_cache": false,
+  "watchdog_seconds": 100,
+  "watchdog_value": "0x00320000",
+  "trampoline_sha256": "e900138704a3345fb41e74277ae4081d3d3383165c99ca2af2852ea9ff48c2fa",
+  "source_changed": false,
+  "fix_applied": false,
+  "sweep_note": "data/probes/2026-12-20-mako-run78-vfp-proof-no-change-and-phone-absent-prepared-record.md",
+  "sweep_note_blake3": "blake3:80ca9ff44296fc2e44dc8da2d7a1dbe28e7a720352bf28e91fc66f440768fc06",
+  "vfp_proof": {
+    "path_interval": "osfmk/arm/arm_init.c:213-233",
+    "vfp_or_simd_in_path": false,
+    "float_or_double_in_path": false,
+    "compile_flags": "makedefs/MakeInc.def:378-380 CFLAGS_ARM includes -msoft-float",
+    "object_vfp_instruction_counts": {
+      "arm_init_o": 0,
+      "cache_o": 0,
+      "printf_o": 0,
+      "pe_kprintf_o": 0,
+      "pe_apq8064_mako_o": 0
+    },
+    "cpacr_before_marker_90": false,
+    "cpacr_write": "osfmk/arm/armv/vfp.s:43-57 init_vfp writes 0xf00000 to CP15 c1 c0 2, called at arm_init.c:272 after marker 90",
+    "fpexc_en_before_marker_90": false
+  },
+  "next_stops": [
+    "boot the ready run 76 image and decode A5, A9, B8, BC, raw serial, B7, A6, A7, A8, 90 and the rest",
+    "cache_initialize A7/A8 at arm_init.c:231 and cache.s:183-241, no cache hook and no D-cache invalidate before enable at cache.s:220-225",
+    "init_vfp at arm_init.c:272 and vfp.s:43-57 sets CPACR but not FPEXC.EN, a later problem after marker 90"
+  ],
+  "phone_preflight": "data/run78/phone-preflight.json",
+  "lifestream_refusal": {
+    "at": "2026-12-20T13:07:39.221Z",
+    "refusal": "roster-row-absent",
+    "record": "data/run78/lifestream78.json"
+  },
+  "debian": {
+    "host": "192.168.0.15",
+    "reached": true,
+    "read_only": true,
+    "uname": "Linux cua-driver 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux"
+  }
+}
