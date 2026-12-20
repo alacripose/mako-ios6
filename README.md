@@ -54,6 +54,8 @@ Run 79 (2026-12-20) ran one boot and one 90 s capture after the phone answered a
 
 Run 80 (2026-12-20) ran after the phone answered adb at 21:24:18Z. One kernel file changed, the Debian rebuild exited 0, and the rebuilt image is sha256 be3f78e4647462527d08b7602fd8926ee2b06b6eed8a845e23aa4edee9234bd3. A first fastboot boot at 21:25:36Z used the stale pre-run80 local image and was discarded. The rebuilt image booted at 21:31:02Z and one 90 s capture was decoded. Marker 70 reads L1 slot 0xF02 descriptor 0x16300402 after mako_map_device_sections, and the two source functions do not rewrite or clear that slot. The GCC offsets 0x2c60, 0x2c64 and 0x2ca0 all fault with full FSR word 0x00000005 and FAR equal VA at 0xF0102C60, 0xF0102C64 and 0xF0102CA0. Markers 71, 72, 73 and the late A5 to BC sequence were not reached because the capture ends at 9C at 89.97 s. The phone did not return to adb by 21:39:04Z and fastboot was empty, so no reset was observed and the reset answer is unknown. Full note: data/probes/2026-12-20-mako-run80-uart-section-l1-descriptor-and-gcc-clock-reads.md.
 
+Run 81 (2026-12-20) did not start because the phone was dark. Phone preflight through the door at 21:48:20Z and 21:48:41Z showed adb devices with no device line, empty fastboot devices, and getprop refused run-failed with no devices. Per step 1 the run stopped after the phone check. No kernel change, Debian rebuild, boot image copy, fastboot boot, 90 s capture, decode, TTBCR/TTBR/DACR read, clock read or raw serial read ran. Ala needs to bring the phone back by hand. Full note: data/probes/2026-12-20-mako-run81-phone-dark-run-not-started.md.
+
 ## Kernel board and sub-items
 
 The mako board lives in `sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c` and `.h`, is listed in

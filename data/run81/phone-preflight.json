@@ -1,0 +1,43 @@
+{
+  "schema": "mako.phone-preflight/1",
+  "at": "2026-12-20T21:48:41.803Z",
+  "adb": {
+    "at": "2026-12-20T21:48:41.804Z",
+    "program": "adb.exe",
+    "args": [
+      "devices",
+      "-l"
+    ],
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "List of devices attached\r\n\r\n",
+    "stderr": ""
+  },
+  "fastboot": {
+    "at": "2026-12-20T21:48:41.897Z",
+    "program": "fastboot.exe",
+    "args": [
+      "devices"
+    ],
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "boot_completed": {
+    "at": "2026-12-20T21:48:41.989Z",
+    "program": "adb.exe",
+    "args": [
+      "shell",
+      "getprop",
+      "sys.boot_completed"
+    ],
+    "held": false,
+    "refusal": "run-failed",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "adb.exe: no devices/emulators found\r\n"
+  }
+}
