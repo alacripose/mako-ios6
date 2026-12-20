@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T03:18:53+00:00",
+  "at": "2026-12-20T03:29:16+00:00",
   "device": "mako",
   "stages": [
     {
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "timer-enabled-mapped-timer-read-still-hangs",
-      "detail": "Run 50 enabled GPT_ENABLE bit 0 and DGT_ENABLE bit 0 with the MMU off, then read status and counters twice. F1 GPT_COUNT 0x00001593, F2 DGT_COUNT 0x0022BA91, F3 GPT_COUNT 0x000078E1, F4 DGT_COUNT 0x0072A2A9, F5 GPT_ENABLE 0x00000001, F6 DGT_ENABLE 0x00000001, F7 SPSS_TIMER_STATUS 0x01000101. GPT delta 25422 counts is 0.7758 s at 32768 Hz; DGT delta 5240856 counts is 0.7764 s at 6.75 MHz. Both clocks run and the sleep clock route is present. Kernel C4 UART 0x00000000, C8 type 0x00000000, C9 VA 0xC00F5000, D3 PTE 0x0200A012, D1 UART 0x00000000, M36 to dark 47.90 s, no D2. The mapped timer read still hangs after enable. Android returned.",
+      "code": "mapped-timer-offset-hang-same-pte-attrs",
+      "detail": "Run 51 mapped GIC distributor and GCC with the same plain S=0 AP=PRW attr and read PTEs side by side: UART 0x16340012 (A0), GIC 0x02000012 (A1), GCC 0x00900012 (A2), timer 0x0200A012 (D3); all low 12 bits 0x012. Mapped UART read D6 0x00000000. Mapped timer GPT_COUNT at offset 0x08 hung: M36 held to dark 46.70 s, no D4. GCC (D8), GIC (D7) and timer offset 0 (D5) reads were not reached. Shim clocks still ran: F1 0x00001594, F2 0x0022BB87, F3 0x000078E3, F4 0x0072A46D, F5 1, F6 1, F7 0x01000101. Android returned.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
