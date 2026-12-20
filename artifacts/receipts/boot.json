@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T04:06:02Z",
+  "at": "2026-12-20T04:13:24Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "mapped-timer8-read-hang-same-pte-attrs",
-  "detail": "Run 55 kept the same maps and PTEs with pending labels and added a third timer map with TEX=0 C=0 B=1 AP kept (attr 0x00000004, PTE 0x0200A016 at VA 0xC00FC000, page 0x0200A000). PTEs: UART 0x16340012 (A0), GIC 0x02000012 (A1), GCC 0x00900012 (A2), plain timer 0x0200A012 (D3), alias timer 0x0200A052 (A5) at VA 0xC00FB000 (A6), B=1 timer 0x0200A016 (A3) at VA 0xC00FC000 (A4). E8 0xFFFFFFFF at 39.57 s, D6 0x00000000 at 40.07 s. EA 0xFFFFFFFF held 40.57-45.80 s, dark 46.30 s, D4 never appeared: plain timer offset 0x08 hung. Alias (EB/D9), B=1 (EE/D0), timer 0 (E9/D5), GIC (EC/D7) and GCC (ED/D8) not reached. Shim clocks ran: F1 0x0000158E, F2 0x0022B2F4, F3 0x000078D2, F4 0x00729301, F5 1, F6 1, F7 0x01000101. Android returned.",
+  "code": "mapped-alias-timer8-read-hang-same-pte-attrs",
+  "detail": "Run 56 kept the run 55 maps and PTEs with pending labels and read in order UART offset 0 (D6), alias timer offset 0x08 (D9), B=1 timer offset 0x08 (D0), plain timer offset 0x08 (D4), timer offset 0 (D5), GIC (D7), GCC (D8). PTEs: UART 0x16340012 (A0), GIC 0x02000012 (A1), GCC 0x00900012 (A2), plain timer 0x0200A012 (D3), alias timer 0x0200A052 (A5) at VA 0xC00FB000 (A6), B=1 timer 0x0200A016 (A3) at VA 0xC00FC000 (A4). E8 0xFFFFFFFF at 45.00 s, D6 0x00000000 at 45.50 s. EB 0xFFFFFFFF held 46.00-51.27 s, dark 51.50 s, D9 never appeared: alias timer offset 0x08 hung. B=1 (EE/D0), plain timer 0x08 (EA/D4), timer 0 (E9/D5), GIC (EC/D7) and GCC (ED/D8) not reached. Shim clocks ran: F1 0x00001593, F2 0x0022BB3C, F3 0x000078E2, F4 0x0072A383, F5 1, F6 1, F7 0x01000101. Android returned.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:d9a473b876a72ac960813c6f1979c0d88bb9cfa66f7ddf958763965fd4bf2dff",
-  "image_sha256": "647fa2aab11d77058f0c16e956af8482779bd4fb0b0884242c2057a945478272",
+  "image_blake3": "blake3:bd4c96ffa29bbd040d5bd6242ccf640a45f9a3ee9b75218f1b14d92f6f8b34af",
+  "image_sha256": "bddfad44b8ae028d08dcfe74b2a692ff7da9cdee5cf340167331546efe77b2d6",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:fb2496a850f21e80e1983045cb0e01da72b07ef4b5f9b3beae12d468ed363fbc",
-  "kernel_sha256": "5a45821abd7ce8ade25c5c0bdad39c63e35e4052f358af7ea644bb99c8d2f812",
+  "kernel_blake3": "blake3:d0f9398c6d142641bfbcf80eaee96f1dd0b8cf6384aa88578f6114923862ffcb",
+  "kernel_sha256": "9a4adb4f684de2c54673555406c852f424876735ecbef37de7080dac6c6175b6",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -1807,6 +1807,137 @@
       "not_checked": "Alias timer 0x08 (D9), B=1 timer 0x08 (D0), timer offset 0 (D5), GIC (D7) and GCC (D8) were not reached. Plain-versus-alias and plain-versus-B=1 read comparison not done.",
       "frame_sampling": "Second text-only frame sampling at 0.25 s steps over ssh showed E8 0xFFFFFFFF at 39.57 s, D6 0x00000000 at 40.07 s, EA 0xFFFFFFFF from 40.57 s through 45.80 s, dark at 46.30 s; main decoder skipped clean E8/EA grids due to its brightness threshold.",
       "next": "Run 56 reorder: UART offset 0 (D6), alias timer 0x08 (D9), B=1 timer 0x08 (D0), plain timer 0x08 (D4), timer offset 0 (D5), GIC (D7), GCC (D8) last."
+    },
+    "run56": {
+      "capture": "artifacts/obs/run56.mp4",
+      "capture_bytes": 37219279,
+      "capture_duration_s": 75,
+      "capture_sha256": "a2bb72b09fa916894add0bcef740b253e643fdf41177759188eb276cdbe72baf",
+      "capture_blake3": "blake3:eb06be7a0b31562380db29a895f6211fcb180920801e740711ab2b98fdc1d7cc",
+      "preboot": "artifacts/obs/run56-preboot.json",
+      "preboot_blake3": "blake3:b8bd2250699ef7c049dda4cec96d8718e23780922e72e3d5542fb95ede31aa64",
+      "marker_sequence": "Shim baseline E0-E7 and enable F1 GPT_COUNT 0x00001593, F2 DGT_COUNT 0x0022BB3C, F3 GPT_COUNT 0x000078E2, F4 DGT_COUNT 0x0072A383, F5 GPT_ENABLE 1, F6 DGT_ENABLE 1, F7 SPSS_TIMER_STATUS 0x01000101. Kernel C4 UART 0x00000000, C8 attr 0, C9 timer VA 0xC00F5000, D3 plain timer PTE 0x0200A012, A0 UART PTE 0x16340012, A1 GIC PTE 0x02000012, A2 GCC PTE 0x00900012, A5 alias PTE 0x0200A052, A6 alias VA 0xC00FB000, A3 B=1 PTE 0x0200A016, A4 B=1 VA 0xC00FC000, E8 0xFFFFFFFF at 45.00 s, D6 0x00000000 at 45.50 s, EB 0xFFFFFFFF pending alias timer 0x08 held 46.00-51.27 s, dark 51.50 s, no D9; EE/D0, EA/D4, E9/D5, EC/D7, ED/D8 not reached.",
+      "grids": [
+        {
+          "tag": "D3",
+          "value": "0x0200A012",
+          "meaning": "plain timer PTE valid AP=PRW S=0 TEX=0 C=0 B=0"
+        },
+        {
+          "tag": "A0",
+          "value": "0x16340012",
+          "meaning": "UART PTE valid AP=PRW S=0"
+        },
+        {
+          "tag": "A1",
+          "value": "0x02000012",
+          "meaning": "GIC distributor PTE valid AP=PRW S=0"
+        },
+        {
+          "tag": "A2",
+          "value": "0x00900012",
+          "meaning": "GCC PTE valid AP=PRW S=0"
+        },
+        {
+          "tag": "A5",
+          "value": "0x0200A052",
+          "meaning": "alias timer PTE, TEX=1 (0x40), same page 0x0200A000"
+        },
+        {
+          "tag": "A6",
+          "value": "0xC00FB000",
+          "meaning": "alias timer VA"
+        },
+        {
+          "tag": "A3",
+          "value": "0x0200A016",
+          "meaning": "B=1 timer PTE, TEX=0 C=0 B=1 (0x04), same page 0x0200A000"
+        },
+        {
+          "tag": "A4",
+          "value": "0xC00FC000",
+          "meaning": "B=1 timer VA"
+        },
+        {
+          "tag": "E8",
+          "value": "0xFFFFFFFF",
+          "meaning": "pending label for UART offset 0; seen before D6 at 45.00 s"
+        },
+        {
+          "tag": "D6",
+          "value": "0x00000000",
+          "meaning": "mapped UART offset 0 read"
+        },
+        {
+          "tag": "EB",
+          "value": "0xFFFFFFFF",
+          "meaning": "pending label for alias timer offset 0x08; held 46.00-51.27 s, so this read hung"
+        },
+        {
+          "tag": "D9",
+          "value": null,
+          "meaning": "alias timer offset 0x08 result; did not appear, alias timer offset 0x08 hung"
+        },
+        {
+          "tag": "EE",
+          "value": null,
+          "meaning": "pending B=1 timer offset 0x08; not reached"
+        },
+        {
+          "tag": "D0",
+          "value": null,
+          "meaning": "B=1 timer offset 0x08 result; not reached"
+        },
+        {
+          "tag": "EA",
+          "value": null,
+          "meaning": "pending plain timer offset 0x08; not reached"
+        },
+        {
+          "tag": "D4",
+          "value": null,
+          "meaning": "plain timer offset 0x08 result; not reached"
+        },
+        {
+          "tag": "E9",
+          "value": null,
+          "meaning": "pending timer offset 0; not reached"
+        },
+        {
+          "tag": "D5",
+          "value": null,
+          "meaning": "timer offset 0 result; not reached"
+        },
+        {
+          "tag": "EC",
+          "value": null,
+          "meaning": "pending GIC distributor offset 0; not reached"
+        },
+        {
+          "tag": "D7",
+          "value": null,
+          "meaning": "GIC distributor offset 0 result; not reached"
+        },
+        {
+          "tag": "ED",
+          "value": null,
+          "meaning": "pending GCC offset 0; not reached"
+        },
+        {
+          "tag": "D8",
+          "value": null,
+          "meaning": "GCC offset 0 result; not reached"
+        }
+      ],
+      "where_hang": "Pending label EB 0xFFFFFFFF for alias timer offset 0x08 held from 46.00 s to dark at 51.50 s; D9 never appeared.",
+      "last_marker": "EB",
+      "fault": "mapped alias timer offset 0x08 read hangs with PTE 0x0200A052 while mapped UART answers with PTE 0x16340012",
+      "pending_label_pattern": "A pending label grid (E8..EE, value 0xFFFFFFFF) is painted before each read and a result grid after each read that returns; the last pending label names the hung read.",
+      "alternative_maps": "Alias TEX=1 timer PTE 0x0200A052 at VA 0xC00FB000 hangs on read at offset 0x08. B=1 timer PTE 0x0200A016 at VA 0xC00FC000 was mapped but not read.",
+      "prose_and_lifestream": "prose-fundamentals tools holds only the gate and rule files, no writer script; rules applied and gate run. Lifestream refused --as juno as roster-row-absent; recorded as the door answer and not retried.",
+      "not_checked": "B=1 timer 0x08 (D0), plain timer 0x08 (D4), timer offset 0 (D5), GIC (D7) and GCC (D8) were not reached. Plain-versus-alias and plain-versus-B=1 read comparison not done.",
+      "frame_sampling": "Second text-only frame sampling at 0.25 s steps over ssh showed E8 0xFFFFFFFF at 45.00 s, D6 0x00000000 at 45.50 s, EB 0xFFFFFFFF from 46.00 s through 51.27 s, dark at 51.50 s; main decoder skipped clean E8/EB grids due to its brightness threshold.",
+      "next": "Run 57 reorder: UART offset 0 (D6), B=1 timer 0x08 (D0), plain timer 0x08 (D4), timer offset 0 (D5), GIC (D7), GCC (D8) last."
     }
   }
 }
