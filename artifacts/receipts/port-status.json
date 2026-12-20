@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T06:59:59+00:00",
+  "at": "2026-12-20T07:28:37+00:00",
   "device": "mako",
   "stages": [
     {
@@ -37,7 +37,7 @@
       "evidence": [
         "build/kernelcache.mako"
       ],
-      "detail": "9664728 bytes"
+      "detail": "9665092 bytes"
     },
     {
       "stage": "userspace",
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "watchdog-after-live-table-descriptor-abort-probe",
-      "detail": "Run 65: TTBCR 0x00000002, TTBR0 0x80C88018, TTBR1 0x80C88018, selected live base 0x80C88000. Live L1 word B3 0x80CAC001, live L2 base B4 0x80CAC000, old live L2 word B5 0. Replacement flag C1 0. Wrote page descriptor C7 0x02002016 and read it back BB 0x02002016 from the live L2 table. Ran DSB, TLBIALL, ISB, then BD pending at 41.30-41.37 s; page read still aborted FA DFSR 0x00000007 at 41.80-41.90 s, FB DFAR 0xC00F5000 at 42.33-42.37 s, BE 0 at 42.77-42.90 s. Section control at VA 0xF0002000 returned DC 0x00000001 at 45.60-45.70 s. Dark 66.57-90.00 s, 40.00 s after E0 at 26.57 s, inside 90 s capture. Android returned.",
+      "code": "watchdog-after-section-fallback-timer-read",
+      "detail": "Run 66: gPhysBase 0x80300000, gVirtBase 0x80000000, live L2 alias BF 0x809AC000. Table section 0xE0000000 to PA 0x80C00000 gave B1 0x80CAC001 and B2 0; after the page write D6 read 0x02002016 through that section. TTBCR 0x00000002, TTBR0/TTBR1 0x80C88018, live base 0x80C88000; page L1 index 0xC00, section L1 index 0xF00, page L2 index 0xF5, offset 0x3D4; DB working section slot 0x02000406 matched CA. Page descriptor 0x02002016, C6 0x809AC3D4, DCCMVAC then DSB/TLBIALL/ISB; BD pending, FA DFSR 0x00000007, FB DFAR 0xC00F5000, BE 0, CD 1. Section control DC 0x00000001. Fallback D4 1 mapped sections; D1 timer byte 0, D0 timer word 0x00128358; E9 pending then dark 70.03-90.00 s, 40.00 s after E0 at 30.07 s. Android returned as transport_id 32.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]

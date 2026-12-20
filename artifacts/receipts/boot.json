@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T06:59:19Z",
+  "at": "2026-12-20T07:27:12Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "watchdog-after-live-table-descriptor-abort-probe",
-  "detail": "Run 65: TTBCR 0x00000002, TTBR0 0x80C88018, TTBR1 0x80C88018, selected live base 0x80C88000. Live L1 word B3 0x80CAC001, live L2 base B4 0x80CAC000, old live L2 word B5 0. Replacement flag C1 0. Wrote page descriptor C7 0x02002016 and read it back BB 0x02002016 from the live L2 table. Ran DSB, TLBIALL, ISB, then BD pending at 41.30-41.37 s; page read still aborted FA DFSR 0x00000007 at 41.80-41.90 s, FB DFAR 0xC00F5000 at 42.33-42.37 s, BE 0 at 42.77-42.90 s. Section control at VA 0xF0002000 returned DC 0x00000001 at 45.60-45.70 s. Dark 66.57-90.00 s, 40.00 s after E0 at 26.57 s, inside 90 s capture. Android returned.",
+  "code": "watchdog-after-section-fallback-timer-read",
+  "detail": "Run 66: gPhysBase 0x80300000, gVirtBase 0x80000000, live L2 alias BF 0x809AC000. Table section 0xE0000000 to PA 0x80C00000 gave B1 0x80CAC001 and B2 0; after the page write D6 read 0x02002016 through that section. TTBCR 0x00000002, TTBR0/TTBR1 0x80C88018, live base 0x80C88000; page L1 index 0xC00, section L1 index 0xF00, page L2 index 0xF5, offset 0x3D4; DB working section slot 0x02000406 matched CA. Page descriptor 0x02002016, C6 0x809AC3D4, DCCMVAC then DSB/TLBIALL/ISB; BD pending, FA DFSR 0x00000007, FB DFAR 0xC00F5000, BE 0, CD 1. Section control DC 0x00000001. Fallback D4 1 mapped sections; D1 timer byte 0, D0 timer word 0x00128358; E9 pending then dark 70.03-90.00 s, 40.00 s after E0 at 30.07 s. Android returned as transport_id 32.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:7cfdade1de4fcc1634fcc5eaf5238487ca25a53096e1b14f045ed8b9ae206d68",
-  "image_sha256": "bdedce2a5638d80cfd5ec50db89f4956103b84408d869a37e465da4084c8b67b",
+  "image_blake3": "blake3:ab8c5d319f8b049824f2f4fee820895af3c073617df863700667710353f28983",
+  "image_sha256": "5cce6d600459c486734f1ed3ccd0e61c50837392a5cf878a954149bed472edd1",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:5266e0733a5581479afd97c63c82f6afcba777d2a1ca5261fbabbabcffff0d20",
-  "kernel_sha256": "88b7144c0fd3b10858aee7ea3b24d5a996c920f66567b1eeb1c456ee6645347e",
+  "kernel_blake3": "blake3:cad360ca26305286a2111a5b0b305eb81135874e86968c56706236c3d1d9d862",
+  "kernel_sha256": "615d4ee95b469a687692890a60e0c63850726db9fe0ef0827e239b6c09c36d32",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9965568,
@@ -56,7 +56,7 @@
       "timeout_seconds": 20,
       "value": "0x000a0000"
     },
-    "observed": "E0 at 26.57 s, dark 66.57-90.00 s, 40.00 s later; dark inside 90 s capture; Android returned"
+    "observed": "E0 at 30.07 s, dark 70.03-90.00 s, 40.00 s later; dark inside 90 s capture; Android returned"
   },
   "attempts": [
     {
@@ -353,14 +353,14 @@
   "usb_observation": {
     "before": "mako adb device, sys.boot_completed=1",
     "fastboot": "01acf2a84f107762 fastboot",
-    "after_boot": "USB absent at t=1 s; adb mako at t=36 s; boot_completed=1 at t=69 s"
+    "after_boot": "preflight adb transport_id 31; fastboot boot OKAY; Android returned adb transport_id 32"
   },
   "final_state": {
     "adb": "01acf2a84f107762 device product:occam model:Nexus_4 device:mako",
     "android_release": "9",
     "sys_boot_completed": "1",
     "fastboot": "not checked in this record; device route was adb",
-    "checked_at_door_script": "2026-12-18T07:12:35Z",
+    "checked_at_door_script": "2026-12-20T07:27:12Z",
     "phone_receipt": "artifacts/receipts/phone-android.json"
   },
   "image_layout_fixed": {
@@ -455,17 +455,17 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 40699,
-    "source_blake3": "blake3:90b33521f63c25ba6f45f1436bd0313ae6b564889bcd1b554bf5d84a2200529c",
-    "markers": "Run 65 order: TTBCR B0, TTBR0 A5, TTBR1 A6, live base A7; live L1 B3, live L2 base B4, old L2 B5; replacement flag C1; write C7, readback BB; DSB/TLBIALL/ISB, pending BD; read FA/FB/BE; section C2/CA/CB, EA, DC. Break-before-make only when old nonzero; old was 0 so C1=0.",
+    "source_bytes": 44981,
+    "source_blake3": "blake3:d374a5bc5c5ce7d1daa77fceb6915a9d4cc0edd614cbb2d885f9f697a0903dd4",
+    "markers": "Run 66 order: B9 gPhysBase, BA gVirtBase, B0/A8 TTBCR, A5/A9 TTBR0, A6/AA TTBR1, A7 live base, B3 live L1, B4 live L2 base, BF alias; table section C0/C3/C5, B1/B2; working section C2/CA/CB, AB/AC/AD/AE, DB; C1, C7, BB, D6, C6, DCCMVAC, BD, FA/FB/BE, CD; EA/DC; fallback D4, C8/C9, D3/A3/A4/A0/A1/A2, B6/B8/B7; EF/D1/EE/D0/E9; D5/D7/D8 not reached.",
     "build_host": "192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "88b7144c0fd3b10858aee7ea3b24d5a996c920f66567b1eeb1c456ee6645347e",
-    "kernel_blake3": "blake3:5266e0733a5581479afd97c63c82f6afcba777d2a1ca5261fbabbabcffff0d20",
-    "boot_image_sha256": "bdedce2a5638d80cfd5ec50db89f4956103b84408d869a37e465da4084c8b67b",
-    "boot_image_blake3": "blake3:7cfdade1de4fcc1634fcc5eaf5238487ca25a53096e1b14f045ed8b9ae206d68",
+    "kernel_sha256": "615d4ee95b469a687692890a60e0c63850726db9fe0ef0827e239b6c09c36d32",
+    "kernel_blake3": "blake3:cad360ca26305286a2111a5b0b305eb81135874e86968c56706236c3d1d9d862",
+    "boot_image_sha256": "5cce6d600459c486734f1ed3ccd0e61c50837392a5cf878a954149bed472edd1",
+    "boot_image_blake3": "blake3:ab8c5d319f8b049824f2f4fee820895af3c073617df863700667710353f28983",
     "boot_image_bytes": 9967616,
-    "prior_attempt": "run64",
+    "prior_attempt": "run65",
     "run35": {
       "capture": "artifacts/obs/run35.mp4",
       "capture_bytes": 42546253,
@@ -3495,6 +3495,185 @@
       "not_checked": "Live L2 readback came through the same linear alias; no independent section read of L2 slot; gPhysBase/gVirtBase not painted; no DCCMVAC cache clean; cause of FSR 7 not confirmed.",
       "frame_sampling": "Text-only frame scan every frame through door ssh on 192.168.0.38; decoder data/run65/decode65.py; no temp file, no local image read, no frames or sheets.",
       "next": "Run 66 should print gPhysBase, gVirtBase and mako_phys_to_virt(live_l2_phys); map a 1 MB section to the L2 physical region and read slot 0xAC3D4 through it; clean the table line to PoC with DCCMVAC then DSB, TLBIALL, ISB before reading VA 0xC00F5000; keep the section control and the 40 s watchdog and 90 s capture."
+    },
+    "run66": {
+      "capture": "artifacts/obs/run66.mp4",
+      "capture_bytes": 51110857,
+      "capture_duration_s": 90,
+      "capture_sha256": "dfa49104f15ccdd9fff9e2d7780450553301d428eafc3aa41bb96b5ae8c59868",
+      "capture_blake3": "blake3:d60aad3ecab09e2b1241dafec3bc34003592d9aa743a206edb735b778757671e",
+      "preboot": "artifacts/obs/run66-preboot.json",
+      "preboot_blake3": "blake3:7567fa0dbd2f66a0c23ffac1523ac1abc37752b27a6c03512fcb084b3c9baad1",
+      "grids": [
+        {
+          "tag": "B9",
+          "value": "0x80300000",
+          "meaning": "gPhysBase at 39.10-39.43 s"
+        },
+        {
+          "tag": "BA",
+          "value": "0x80000000",
+          "meaning": "gVirtBase at 39.70-40.00 s"
+        },
+        {
+          "tag": "B0",
+          "value": "0x00000002",
+          "meaning": "TTBCR at 40.43-40.50 s; A8 repeat at 49.20-49.30 s"
+        },
+        {
+          "tag": "A5",
+          "value": "0x80C88018",
+          "meaning": "TTBR0 at 41.00-41.07 s; A9 repeat at 49.77-49.83 s"
+        },
+        {
+          "tag": "A6",
+          "value": "0x80C88018",
+          "meaning": "TTBR1 at 41.13-41.60 s; AA repeat at 49.90-50.37 s"
+        },
+        {
+          "tag": "A7",
+          "value": "0x80C88000",
+          "meaning": "live L1 base at 42.10-42.13 s"
+        },
+        {
+          "tag": "B3",
+          "value": "0x80CAC001",
+          "meaning": "live L1 word at 42.60-42.70 s"
+        },
+        {
+          "tag": "B4",
+          "value": "0x80CAC000",
+          "meaning": "live L2 base at 43.20-43.23 s"
+        },
+        {
+          "tag": "BF",
+          "value": "0x809AC000",
+          "meaning": "live L2 linear alias at 43.53-43.77 s"
+        },
+        {
+          "tag": "C5",
+          "value": "0x80C00402",
+          "meaning": "table section descriptor at 47.00-47.10 s"
+        },
+        {
+          "tag": "B1",
+          "value": "0x80CAC001",
+          "meaning": "live L1 through table section at 47.60-47.63 s"
+        },
+        {
+          "tag": "B2",
+          "value": "0x00000000",
+          "meaning": "old L2 slot through table section at 48.13-48.20 s"
+        },
+        {
+          "tag": "CA",
+          "value": "0x02000406",
+          "meaning": "working section descriptor at 44.80-44.90 s"
+        },
+        {
+          "tag": "AB",
+          "value": "0x00000C00",
+          "meaning": "page L1 index at 50.87-50.93 s"
+        },
+        {
+          "tag": "AC",
+          "value": "0x00000F00",
+          "meaning": "working section L1 index at 51.27-51.47 s"
+        },
+        {
+          "tag": "AD",
+          "value": "0x000000F5",
+          "meaning": "page L2 index at 51.93-52.03 s"
+        },
+        {
+          "tag": "AE",
+          "value": "0x000003D4",
+          "meaning": "page L2 offset at 52.50-52.53 s"
+        },
+        {
+          "tag": "DB",
+          "value": "0x02000406",
+          "meaning": "working section slot through table section at 53.03-53.13 s"
+        },
+        {
+          "tag": "C7",
+          "value": "0x02002016",
+          "meaning": "written page descriptor at 54.10-54.20 s"
+        },
+        {
+          "tag": "BB",
+          "value": "0x02002016",
+          "meaning": "linear alias readback at 54.27-54.77 s"
+        },
+        {
+          "tag": "D6",
+          "value": "0x02002016",
+          "meaning": "independent section readback at 54.83-55.33 s"
+        },
+        {
+          "tag": "C6",
+          "value": "0x809AC3D4",
+          "meaning": "slot linear address cleaned by DCCMVAC at 55.80-55.87 s"
+        },
+        {
+          "tag": "FA",
+          "value": "0x00000007",
+          "meaning": "DFSR after DCCMVAC and DSB/TLBIALL/ISB at 56.83-56.90 s"
+        },
+        {
+          "tag": "FB",
+          "value": "0xC00F5000",
+          "meaning": "DFAR at 57.37-57.40 s"
+        },
+        {
+          "tag": "CD",
+          "value": "0x00000001",
+          "meaning": "page_aborted flag at 58.43-58.50 s"
+        },
+        {
+          "tag": "D4",
+          "value": "0x00000001",
+          "meaning": "section_devices fallback flag at 59.67-60.13 s"
+        },
+        {
+          "tag": "A4",
+          "value": "0xF000A000",
+          "meaning": "timer section VA at 62.83-62.90 s"
+        },
+        {
+          "tag": "A0",
+          "value": "0x16300402",
+          "meaning": "UART section descriptor at 63.33-63.43 s"
+        },
+        {
+          "tag": "A1",
+          "value": "0x02000406",
+          "meaning": "GIC CPU section descriptor at 63.90-63.97 s"
+        },
+        {
+          "tag": "A2",
+          "value": "0x00900402",
+          "meaning": "GCC section descriptor at 64.47-64.50 s"
+        },
+        {
+          "tag": "D1",
+          "value": "0x00000000",
+          "meaning": "timer byte offset 0xB through section at 68.27-68.33 s"
+        },
+        {
+          "tag": "D0",
+          "value": "0x00128358",
+          "meaning": "timer word offset 0x08 through section at 69.37-69.47 s"
+        }
+      ],
+      "marker_sequence": "E0 at 30.07-30.17 s; F0 0x01000001, F1 0x00001595, F2 0x0022BBD5, F3 0x000078E3, F4 0x0072A4C3, F5 1, F6 1, F7 0x01000101; C4 0, FD 0. B9 gPhysBase 0x80300000; BA gVirtBase 0x80000000; B0/A8 TTBCR 0x00000002; A5/A9 TTBR0 0x80C88018; A6/AA TTBR1 0x80C88018; A7 live base 0x80C88000; B3 live L1 0x80CAC001; B4 live L2 base 0x80CAC000; BF alias 0x809AC000. Section C0 VA 0xE0000000, C3 0, C5 0x80C00402, B1 0x80CAC001, B2 0; section C2 0, CA 0x02000406, CB 0xF0000000, AB 0xC00, AC 0xF00, AD 0xF5, AE 0x3D4, DB 0x02000406. C7 0x02002016, BB 0x02002016, D6 0x02002016, C6 0x809AC3D4, DCCMVAC then DSB/TLBIALL/ISB, BD 0xFFFFFFFF, FA 0x00000007, FB 0xC00F5000, BE 0, CD 1, DC 0x00000001. Fallback D4 1, C8 4, C9 0xF000A000, D3/A3 0x02000406, A4 0xF000A000, A0 0x16300402, A1 0x02000406, A2 0x00900402, B6 0xF0000000, B8/B7 0x02000406. D1 0 at 68.27-68.33 s, D0 0x00128358 at 69.37-69.47 s, E9 pending 69.93-69.97 s, dark 70.03-90.00 s.",
+      "where_hang": "E9 pending at 69.93-69.97 s; DARK 70.03-90.00 s, 40.00 s after E0 at 30.07 s.",
+      "last_marker": "E9",
+      "fault": "Page route still aborted after independent section readback and DCCMVAC: DFSR 7, DFAR 0xC00F5000. Section fallback mapped devices, read timer byte 0 and timer word 0x00128358, then hit the 40 s watchdog before D5.",
+      "not_checked": "D5, D7, D8, GCC and timebase init markers did not appear before the watchdog; whether timer offset 0x000 read succeeded is unknown. No marker evidence for MDP4/DSI0 section descriptors.",
+      "frame_sampling": "Text-only frame scan every frame through door ssh on 192.168.0.38; decoder data/run66/decode66.py; no temp file.",
+      "next": "Run 67 should keep the 1 MB section device mappings and the 40 s watchdog and 90 s capture, and shorten the marker path after the section fallback so boot reaches D5, D7, D8, GCC and timebase init before the watchdog. Keep the page route as recorded debt with the named open cause.",
+      "prose_and_lifestream": "tools/prose_write.py calls family_prose_gate.rewrite for note and README paragraph; lifestream and collab refused --as juno as roster-row-absent, exit 1, recorded in data/run66/lifestream66.json; not retried."
     }
   }
 }
