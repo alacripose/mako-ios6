@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T10:33:09.303Z",
+  "at": "2026-12-20T11:05:53.070Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "post-8e-path-unproven",
-  "detail": "Run 72: 8C after interrupt_init returned (pe_armsupport.c:58) 76.50-76.90 s, 8D after pe_arm_init_interrupts returned (pe_init.c:187) 76.97-77.40 s, 8E after PE_init_platform returned (arm_init.c:194) 77.50-89.97 s and last marker; 90 after cache_initialize returned (arm_init.c:214) absent; GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F then 9C 76.07-76.47 s; GCC fault read removed and D8=0xB10C0000; page debt DFSR 7 DFAR 0xC00F5000.",
+  "code": "post-a5-pre-cache-kprintf-unproven",
+  "detail": "Run 73: A3 early sanity at 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 after MAKO_MARK(13) arm_init.c:197 78.33-78.70 s; A5 after PE_parse_boot_argn(-no-cache) arm_init.c:213 78.73-89.97 s (338 frames) last marker; A6 kprintf arm_init.c:220, A7 cache.s:183, A8 cache.s:213, 90 arm_init.c:224 absent. Source cache.s:183 EnterARM(cache_initialize) has no cache ops table and mako board has no platform cache hook. Stop between A5 and A6 before cache_initialize. GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F/9C; D8=0xB10C0000 with no faulting GCC read; page debt FA FSR 7 FB FAR 0xC00F5000.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:44a48fd78163211f78bbb122b5b5804bd76c62bdbcb66388b4b9e438f98d0fee",
-  "image_sha256": "335faf3b52ff9f1d9996e7d91590cef47afeb5c39eeb42f72703905d20aebc5b",
+  "image_blake3": "blake3:b4ffb0f92e4177b81bc1b7002563dc8838d292c09a680aacce986692233a5dd3",
+  "image_sha256": "8189f234c72da64abd689cb7c553e1f42c8fa0acb238f180d6610e5288931b8b",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:42f3e72d1d2cac9399ee38973c959a780cd1fc6e9a58456a28faac38a3b9c588",
-  "kernel_sha256": "b92e21096b42190ff122566ed4b7a909a14bc85679eca8d573875941f18a688d",
+  "kernel_blake3": "blake3:508ccc0158f59586a7e487637522035b699978724b0a1f10756187ddbd97a99e",
+  "kernel_sha256": "5f9a46a55dd41966e8e0fac0fac57a61fd0731d6dda9706dad801070d32bee4b",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9965568,
@@ -56,7 +56,7 @@
       "timeout_seconds": 20,
       "value": "0x000a0000"
     },
-    "observed": "0x00FFFFFF watchdog did not fire inside 90 s capture; marker 8E held 77.50-89.97 s (375 frames).",
+    "observed": "0x00FFFFFF watchdog did not fire inside 90 s capture; marker A5 held 78.73-89.97 s (338 frames).",
     "previous_run66": {
       "timeout_seconds": 40,
       "value": "0x00140000"
@@ -346,13 +346,13 @@
       "recovered": true
     }
   ],
-  "screen_observation": "Run 72 capture: GCC bypass D8 0xB10C0000 with no fault read; GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F, 9C; 8C, 8D, 8E held 77.50-89.97 s; 90 absent.",
+  "screen_observation": "Run 73 capture: A3 sanity; GCC bypass D8 0xB10C0000 with no fault read; GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F, 9C; 8C, 8D, 8E, A4, A5 held 78.73-89.97 s; A6, A7, A8, 90 absent.",
   "usb_observation": {
-    "before": "phone back in Android after Buffy restart, adb 01acf2a84f107762 Nexus_4 mako transport_id 36",
+    "before": "phone in Android after Ala restart, adb 01acf2a84f107762 Nexus_4 mako transport_id 38",
     "fastboot": "01acf2a84f107762 fastboot",
-    "after_boot": "after capture adb devices and fastboot devices showed no device; phone return after 512 s watchdog not observed yet"
+    "after_boot": "after capture at 2026-12-20T10:59:47.892Z adb and fastboot showed no device; phone return after 512 s watchdog not observed yet"
   },
-  "final_state": "blocked after marker 8E at 77.50-89.97 s; 8C, 8D, 8E reached; 90 after cache_initialize not reached; E4/E5/E6/E7 then 97/98/99 returned; 9F/9C; 9E/9D absent.",
+  "final_state": "blocked after marker A5 at 78.73-89.97 s; A3, 8C, 8D, 8E, A4, A5 reached; A6 kprintf, A7 cache entry, A8 L2, 90 return absent; E4/E5/E6/E7 then 97/98/99 returned; 9F/9C; 9E/9D absent.",
   "image_layout_fixed": {
     "path": "build/mako-boot-test.img",
     "bytes": 9951232,
@@ -3120,12 +3120,12 @@
       "frame_sampling": "Text-only frame scan every frame through door ssh on 192.168.0.38 confirmed F1-F7, E0, C4, C2, CA, CB, EA, DC at 38.87-38.93 s, B9 at 39.37-39.43 s, BA at 39.87-39.93 s, BD at 40.40-40.43 s, F9 from 40.77 s, dark at 67.63 s; decoder threshold corrected to 55/65; no temp file, no local image read, no frames or sheets.",
       "next": "Run 63 should read PA 0x02002000 offset 0 through the proven 1 MB section at VA 0xF0002000 with EA/DC markers, after printing the section descriptor and before any page-based GIC CPU read, to separate page mapping from a GIC CPU block hang."
     },
-    "where_hang": "Marker 9C held 78.07-89.97 s (358 frames); no 9E/9D; path beyond 9C not marked.",
-    "last_marker": "9C",
+    "where_hang": "A5 after PE_parse_boot_argn returns arm_init.c:213 78.73-89.97 s (338 frames); A6 after kprintf arm_init.c:220 absent; A7 cache.s:183 absent; A8 cache.s:213 absent; 90 arm_init.c:224 absent.",
+    "last_marker": "A5",
     "fault": "Page route debt remains; GCC reads bypassed so no GCC Data Abort.",
     "not_checked": "Why GCC reads raised FSR 5 with slot 0x00900402; exact run69 stop; caller path from XNU with controller_ready 0; continuation beyond 9C to SpringBoard.",
     "frame_sampling": "Text-only frame scan every frame through door ssh on 192.168.0.38; decoder data/run65/decode65.py; no temp file, no local image read, no frames or sheets.",
-    "next": "Run 66 should print gPhysBase, gVirtBase and mako_phys_to_virt(live_l2_phys); map a 1 MB section to the L2 physical region and read slot 0xAC3D4 through it; clean the table line to PoC with DCCMVAC then DSB, TLBIALL, ISB before reading VA 0xC00F5000; keep the section control and the 40 s watchdog and 90 s capture.",
+    "next": "Split the kprintf path after A5: add markers before and inside kprintf cache message if available, or move the cache message after cache_initialize entry to test cache_initialize directly.",
     "prose_and_lifestream": "tools/prose_write.py calls family_prose_gate.rewrite for note and README paragraph; lifestream and collab refused --as juno as roster-row-absent, exit 1, recorded in data/run65/lifestream65.json; not retried.",
     "run63": {
       "capture": "artifacts/obs/run63.mp4",
@@ -4123,6 +4123,25 @@
       "gic_order": "E4 RPR 0xF0; E5 HPPIR 0x11; E6 0xFFFFFFFF; E7 1; then 97,98,99; 9F; 9C; 8C; 8D; 8E",
       "page_debt": "FA DFSR 7 54.60-54.70 s; FB DFAR 0xC00F5000 55.17-55.20 s",
       "next": "Add a marker immediately before cache_initialize() at arm_init.c:212 and inside cache_initialize entry to split the stop between line 195-212 and cache_initialize."
+    },
+    "run73": {
+      "capture": "artifacts/obs/run73.mp4",
+      "capture_bytes": 48107830,
+      "capture_duration_s": 90,
+      "capture_sha256": "0b626fce8282abaf6cc32129e1c59a1c4b8230d87c5ddb936e2fd62f751f4de7",
+      "capture_blake3": "blake3:63f718a3c3c70520b21decef396737ce06c729a6e7095f65e8a7ef45a748cf36",
+      "preboot": "artifacts/obs/run73-preboot.json",
+      "preboot_blake3": "blake3:922533af056dc24270025ca0a2be70214d81e3a98c523139a3fdc87558f6e57b",
+      "decode": "data/run73/decode73-output.txt",
+      "decode_blake3": "blake3:817f6ffce12b86b12755c91a24af20c6a3714eb50c17ad511dd742f5a4d2627a",
+      "last_marker": "A5",
+      "where_hang": "A3 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 78.33-78.70 s; A5 78.73-89.97 s (338 frames) last; A6, A7, A8, 90 absent.",
+      "markers": "A3 arm_init.c:87; A4 arm_init.c:197; A5 arm_init.c:213; A6 arm_init.c:220 absent; A7 cache.s:183 absent; A8 cache.s:213 absent; 90 arm_init.c:224 absent.",
+      "cache_hook": "absent; cache.s:183 EnterARM(cache_initialize) assembly; no cache ops table or platform cache hook in pe_apq8064_mako.c",
+      "gcc_read": "removed; D8 0xB10C0000; no GCC fault read",
+      "gic_order": "E4 RPR 0xF0; E5 HPPIR 0x11; E6 0xFFFFFFFF; E7 1; then 97,98,99; 9F; 9C; 8C; 8D; 8E; A4; A5",
+      "page_debt": "FA DFSR 7 54.60-54.70 s; FB DFAR 0xC00F5000 55.17-55.20 s",
+      "next": "Add a branch marker or move the kprintf after cache_initialize entry to separate kprintf from cache_initialize."
     }
   }
 }

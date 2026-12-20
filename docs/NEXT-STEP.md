@@ -5,13 +5,12 @@ Written by `python tools/port.py plan` from `port-status.json`.
 | stage | state | code | what proves it |
 |---|---|---|---|
 | device | passed |  | 01acf2a84f107762 · Android 9 · msm8960 |
-| bootloader | refused | bootloader-not-in-fastboot | no fastboot device; boot the phone to the bootloader |
+| bootloader | passed |  | mako · mako 8GB · bootloader MAKOZ30f · unlocked |
 | shim | passed |  | 4096 bytes |
-| kernel | passed |  | 9665472 bytes |
+| kernel | passed |  | 9665504 bytes |
 | userspace | passed | userspace-staged | iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest |
-| boot | blocked | post-8e-path-unproven | Run 72: 8C after interrupt_init returned (pe_armsupport.c:58) 76.50-76.90 s, 8D after pe_arm_init_interrupts returned (pe_init.c:187) 76.97-77.40 s, 8E after PE_init_platform returned (arm_init.c:194) 77.50-89.97 s and last marker; 90 after cache_initialize returned (arm_init.c:214) absent; GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F then 9C 76.07-76.47 s; GCC fault read removed and D8=0xB10C0000; page debt DFSR 7 DFAR 0xC00F5000. |
+| boot | blocked | post-a5-pre-cache-kprintf-unproven | Run 73: A3 early sanity at 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 after MAKO_MARK(13) arm_init.c:197 78.33-78.70 s; A5 after PE_parse_boot_argn(-no-cache) arm_init.c:213 78.73-89.97 s (338 frames) last marker; A6 kprintf arm_init.c:220, A7 cache.s:183, A8 cache.s:213, 90 arm_init.c:224 absent. Source cache.s:183 EnterARM(cache_initialize) has no cache ops table and mako board has no platform cache hook. Stop between A5 and A6 before cache_initialize. GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F/9C; D8=0xB10C0000 with no faulting GCC read; page debt FA FSR 7 FB FAR 0xC00F5000. |
 
 ## What has to be supplied
 
-- **bootloader** — no fastboot device; boot the phone to the bootloader
-- **boot** — Run 72: 8C after interrupt_init returned (pe_armsupport.c:58) 76.50-76.90 s, 8D after pe_arm_init_interrupts returned (pe_init.c:187) 76.97-77.40 s, 8E after PE_init_platform returned (arm_init.c:194) 77.50-89.97 s and last marker; 90 after cache_initialize returned (arm_init.c:214) absent; GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F then 9C 76.07-76.47 s; GCC fault read removed and D8=0xB10C0000; page debt DFSR 7 DFAR 0xC00F5000.
+- **boot** — Run 73: A3 early sanity at 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 after MAKO_MARK(13) arm_init.c:197 78.33-78.70 s; A5 after PE_parse_boot_argn(-no-cache) arm_init.c:213 78.73-89.97 s (338 frames) last marker; A6 kprintf arm_init.c:220, A7 cache.s:183, A8 cache.s:213, 90 arm_init.c:224 absent. Source cache.s:183 EnterARM(cache_initialize) has no cache ops table and mako board has no platform cache hook. Stop between A5 and A6 before cache_initialize. GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F/9C; D8=0xB10C0000 with no faulting GCC read; page debt FA FSR 7 FB FAR 0xC00F5000.

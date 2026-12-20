@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T10:36:07+00:00",
+  "at": "2026-12-20T11:05:54+00:00",
   "device": "mako",
   "stages": [
     {
@@ -15,12 +15,11 @@
     {
       "stage": "bootloader",
       "title": "the bootloader is unlocked and reachable",
-      "state": "refused",
-      "code": "bootloader-not-in-fastboot",
-      "detail": "no fastboot device; boot the phone to the bootloader",
+      "state": "passed",
       "evidence": [
         "artifacts/receipts/fastboot-status.json"
-      ]
+      ],
+      "detail": "mako \u00b7 mako 8GB \u00b7 bootloader MAKOZ30f \u00b7 unlocked"
     },
     {
       "stage": "shim",
@@ -38,7 +37,7 @@
       "evidence": [
         "build/kernelcache.mako"
       ],
-      "detail": "9665472 bytes"
+      "detail": "9665504 bytes"
     },
     {
       "stage": "userspace",
@@ -55,12 +54,12 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "post-8e-path-unproven",
-      "detail": "Run 72: 8C after interrupt_init returned (pe_armsupport.c:58) 76.50-76.90 s, 8D after pe_arm_init_interrupts returned (pe_init.c:187) 76.97-77.40 s, 8E after PE_init_platform returned (arm_init.c:194) 77.50-89.97 s and last marker; 90 after cache_initialize returned (arm_init.c:214) absent; GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F then 9C 76.07-76.47 s; GCC fault read removed and D8=0xB10C0000; page debt DFSR 7 DFAR 0xC00F5000.",
+      "code": "post-a5-pre-cache-kprintf-unproven",
+      "detail": "Run 73: A3 early sanity at 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 after MAKO_MARK(13) arm_init.c:197 78.33-78.70 s; A5 after PE_parse_boot_argn(-no-cache) arm_init.c:213 78.73-89.97 s (338 frames) last marker; A6 kprintf arm_init.c:220, A7 cache.s:183, A8 cache.s:213, 90 arm_init.c:224 absent. Source cache.s:183 EnterARM(cache_initialize) has no cache ops table and mako board has no platform cache hook. Stop between A5 and A6 before cache_initialize. GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F/9C; D8=0xB10C0000 with no faulting GCC read; page debt FA FSR 7 FB FAR 0xC00F5000.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
     }
   ],
-  "next": "bootloader"
+  "next": "boot"
 }
