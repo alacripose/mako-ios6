@@ -1,0 +1,36 @@
+{
+  "schema": "mako.boot-image-run82/1",
+  "at": "2026-12-20T23:13:52.226Z",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "source": {
+    "path": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
+    "bytes": 55920,
+    "digest": "blake3:e5d49b303bb2939b7a139bc4db365239d0f8af356e4945f240e51031e7183043",
+    "sha256": "867c01c6f4a9b1ae70662133cb997fcefcba4717d70eb5014288e545c4fa0dfe",
+    "remote_sha256": "867c01c6f4a9b1ae70662133cb997fcefcba4717d70eb5014288e545c4fa0dfe"
+  },
+  "build": {
+    "command": "debian-run /usr/bin/make -C /home/alacrity/mako-toolchain/src/xnu-hd2/xnu -j8 TARGET_CONFIGS=debug arm apq8064_mako XCRUN=... LD=...",
+    "exit": 0,
+    "millis": 46961
+  },
+  "build_log": {
+    "path": "data/run82/build-run82.log",
+    "bytes": 63027,
+    "sha256": "60ad39296d40dca7163973e9f02aece98521daea3277847d14a53a61bf102705",
+    "blake3": "dd525f4f4d1007e9000ff92ae1bb20c76e10d138f83c9583d8e0bc6f9b2f5759"
+  },
+  "kernel": {
+    "path": "/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys",
+    "bytes": 9666400,
+    "sha256": "7356195ed7494ac0a71fd02474bea42ef4aec6b5fd18c5bb7ddf141b092a94bb"
+  },
+  "image": {
+    "remote_path": "/home/alacrity/mako-toolchain/mako-ios6/build/mako-boot-test.img",
+    "local_path": "build/mako-boot-test.img",
+    "bytes": 9967616,
+    "sha256": "537365894f318f934735b240a8f1a173b4a377071ff2f5c5a0c3ebcafb3ed3fc",
+    "remote_sha256": "537365894f318f934735b240a8f1a173b4a377071ff2f5c5a0c3ebcafb3ed3fc",
+    "blake3": "42b841d5a1fed35862bae6e5e3bf238729e242cf3350e78da6059ea486f89713"
+  }
+}

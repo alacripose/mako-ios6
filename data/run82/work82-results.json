@@ -1,0 +1,156 @@
+{
+  "prose-note": {
+    "args_translated": [],
+    "exit": 0,
+    "held": true,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\prose_write.py|blake3:b9314588aaf86f2fd7cc3755241cffbb3913aad7c26c99d7b08f7fa8a299a307|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\prose_write.py|blake3:b9314588aaf86f2fd7cc3755241cffbb3913aad7c26c99d7b08f7fa8a299a307|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"49a3b674ba00b420dfeb02d6f132f859d3bd91946f49638ecba995b1784ba28b\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"9a947b36cd4ea77b2b9ecd5643ce53a5ea87bb1ba69ac7ea02d5afdab448cd688e4e108f9206bb1b94a0b0a44cd17eba9925a16d9e48c90a5673bb0673f45e03\",\n    \"2aa91361e88cb74e5fb25ef5ea69e6c3c9d7906fdecef646e536818e96c90213a7a51861e22febe568cc12da59fae5462cd37c04331f7476b1fb4c5406d3a00b\"\n  ]\n}",
+      "signers": 2,
+      "verified": "49a3b674ba00b420dfeb02d6f132f859d3bd91946f49638ecba995b1784ba28b signed by 2 distinct keys"
+    },
+    "refusal": null,
+    "script": "F:\\Documents\\mako-ios6\\tools\\prose_write.py",
+    "script_digest": "blake3:b9314588aaf86f2fd7cc3755241cffbb3913aad7c26c99d7b08f7fa8a299a307",
+    "seconds": 0.296,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "{\"held\": true, \"path\": \"data/probes/2026-12-20-mako-run82-l1-dfsr-clock-probe.md\", \"changed\": true, \"before_bytes\": 12256, \"after_bytes\": 12210}\n",
+    "stdout_digest": "blake3:315ad0b5633316b2bbf1885f83507be91430d64e46b42e16bfd5fecf79ab1031",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  },
+  "prose-readme": {
+    "args_translated": [],
+    "exit": 0,
+    "held": true,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\prose_write.py|blake3:b9314588aaf86f2fd7cc3755241cffbb3913aad7c26c99d7b08f7fa8a299a307|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\prose_write.py|blake3:b9314588aaf86f2fd7cc3755241cffbb3913aad7c26c99d7b08f7fa8a299a307|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"49a3b674ba00b420dfeb02d6f132f859d3bd91946f49638ecba995b1784ba28b\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"9a947b36cd4ea77b2b9ecd5643ce53a5ea87bb1ba69ac7ea02d5afdab448cd688e4e108f9206bb1b94a0b0a44cd17eba9925a16d9e48c90a5673bb0673f45e03\",\n    \"2aa91361e88cb74e5fb25ef5ea69e6c3c9d7906fdecef646e536818e96c90213a7a51861e22febe568cc12da59fae5462cd37c04331f7476b1fb4c5406d3a00b\"\n  ]\n}",
+      "signers": 2,
+      "verified": "49a3b674ba00b420dfeb02d6f132f859d3bd91946f49638ecba995b1784ba28b signed by 2 distinct keys"
+    },
+    "refusal": null,
+    "script": "F:\\Documents\\mako-ios6\\tools\\prose_write.py",
+    "script_digest": "blake3:b9314588aaf86f2fd7cc3755241cffbb3913aad7c26c99d7b08f7fa8a299a307",
+    "seconds": 0.283,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "{\"held\": true, \"path\": \"README.md\", \"changed\": true, \"before_bytes\": 30711, \"after_bytes\": 30711}\n",
+    "stdout_digest": "blake3:7d339f00f3fd5bae645dc6e51f30356eef6215afd4358f4fa718d456b548843a",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  },
+  "port-status": {
+    "args_translated": [],
+    "exit": 3,
+    "held": false,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\port.py|blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\port.py|blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"15373f95fd9fb5695c859d1c2bdff5be90d20a1da5f4c436c4cf811a93dda714\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"d6a0c325e301ae0368be041ec20676764ef25b399711f7e71b61fa9d06e734629e043b2f3946371a4d12ef3859b864b3cac0ab73c9d7fe24597e8fd14ed82a0c\",\n    \"5242c1da2ed03d25d20d66aabbd12f148d2b23ab7e5a6877b2873b1ea7402c342d32360311cac7af5199aadc9fa61d37a759980759359f1045ad80039672b703\"\n  ]\n}",
+      "signers": 2,
+      "verified": "15373f95fd9fb5695c859d1c2bdff5be90d20a1da5f4c436c4cf811a93dda714 signed by 2 distinct keys"
+    },
+    "refusal": "script-failed",
+    "script": "F:\\Documents\\mako-ios6\\tools\\port.py",
+    "script_digest": "blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2",
+    "seconds": 0.294,
+    "state": "failed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "{\n  \"schema\": \"mako.port-status/1\",\n  \"at\": \"2026-12-20T23:26:46+00:00\",\n  \"device\": \"mako\",\n  \"stages\": [\n    {\n      \"stage\": \"device\",\n      \"title\": \"the phone answers adb as mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"artifacts/receipts/device-status.json\"\n      ],\n      \"detail\": \"01acf2a84f107762 \\u00b7 Android 9 \\u00b7 msm8960\"\n    },\n    {\n      \"stage\": \"bootloader\",\n      \"title\": \"the bootloader is unlocked and reachable\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"artifacts/receipts/fastboot-status.json\"\n      ],\n      \"detail\": \"mako \\u00b7 mako 8GB \\u00b7 bootloader MAKOZ30f \\u00b7 unlocked\"\n    },\n    {\n      \"stage\": \"shim\",\n      \"title\": \"an ARMv7 loader starts XNU on mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"build/shim-mako.img\"\n      ],\n      \"detail\": \"4096 bytes\"\n    },\n    {\n      \"stage\": \"kernel\",\n      \"title\": \"XNU 2107 (iOS 6) builds for mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"build/kernelcache.mako\"\n      ],\n      \"detail\": \"9666008 bytes\"\n    },\n    {\n      \"stage\": \"userspace\",\n      \"title\": \"an iOS 6 system image is staged and read\",\n      \"state\": \"passed\",\n      \"code\": \"userspace-staged\",\n      \"detail\": \"iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest\",\n      \"evidence\": [\n        \"images/iPhone4,1_6.1.3_10B329_Restore.ipsw\",\n        \"artifacts/receipts/ipsw-status.json\"\n      ]\n    },\n    {\n      \"stage\": \"boot\",\n      \"title\": \"the chain reaches SpringBoard\",\n      \"state\": \"blocked\",\n      \"code\": \"post-a5-pre-cache-kprintf-unproven\",\n      \"detail\": \"Run 73: A3 early sanity at 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 after MAKO_MARK(13) arm_init.c:197 78.33-78.70 s; A5 after PE_parse_boot_argn(-no-cache) arm_init.c:213 78.73-89.97 s (338 frames) last marker; A6 kprintf arm_init.c:220, A7 cache.s:183, A8 cache.s:213, 90 arm_init.c:224 absent. Source cache.s:183 EnterARM(cache_initialize) has no cache ops table and mako board has no platform cache hook. Stop between A5 and A6 before cache_initialize. GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F/9C; D8=0xB10C0000 with no faulting GCC read; page debt FA FSR 7 FB FAR 0xC00F5000.\",\n      \"evidence\": [\n        \"artifacts/receipts/boot.json\"\n      ]\n    }\n  ],\n  \"next\": \"boot\"\n}\n",
+    "stdout_digest": "blake3:ce614a483b26855145856fbbd21d8f1fcd63dd59b47e0550de46101dd41751c4",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  },
+  "port-plan": {
+    "args_translated": [],
+    "exit": 0,
+    "held": true,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\port.py|blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\port.py|blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"15373f95fd9fb5695c859d1c2bdff5be90d20a1da5f4c436c4cf811a93dda714\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"d6a0c325e301ae0368be041ec20676764ef25b399711f7e71b61fa9d06e734629e043b2f3946371a4d12ef3859b864b3cac0ab73c9d7fe24597e8fd14ed82a0c\",\n    \"5242c1da2ed03d25d20d66aabbd12f148d2b23ab7e5a6877b2873b1ea7402c342d32360311cac7af5199aadc9fa61d37a759980759359f1045ad80039672b703\"\n  ]\n}",
+      "signers": 2,
+      "verified": "15373f95fd9fb5695c859d1c2bdff5be90d20a1da5f4c436c4cf811a93dda714 signed by 2 distinct keys"
+    },
+    "refusal": null,
+    "script": "F:\\Documents\\mako-ios6\\tools\\port.py",
+    "script_digest": "blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2",
+    "seconds": 0.296,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "# The next step\n\nWritten by `python tools/port.py plan` from `port-status.json`.\n\n| stage | state | code | what proves it |\n|---|---|---|---|\n| device | passed |  | 01acf2a84f107762 · Android 9 · msm8960 |\n| bootloader | passed |  | mako · mako 8GB · bootloader MAKOZ30f · unlocked |\n| shim | passed |  | 4096 bytes |\n| kernel | passed |  | 9666008 bytes |\n| userspace | passed | userspace-staged | iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest |\n| boot | blocked | post-a5-pre-cache-kprintf-unproven | Run 73: A3 early sanity at 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 after MAKO_MARK(13) arm_init.c:197 78.33-78.70 s; A5 after PE_parse_boot_argn(-no-cache) arm_init.c:213 78.73-89.97 s (338 frames) last marker; A6 kprintf arm_init.c:220, A7 cache.s:183, A8 cache.s:213, 90 arm_init.c:224 absent. Source cache.s:183 EnterARM(cache_initialize) has no cache ops table and mako board has no platform cache hook. Stop between A5 and A6 before cache_initialize. GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F/9C; D8=0xB10C0000 with no faulting GCC read; page debt FA FSR 7 FB FAR 0xC00F5000. |\n\n## What has to be supplied\n\n- **boot** — Run 73: A3 early sanity at 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 after MAKO_MARK(13) arm_init.c:197 78.33-78.70 s; A5 after PE_parse_boot_argn(-no-cache) arm_init.c:213 78.73-89.97 s (338 frames) last marker; A6 kprintf arm_init.c:220, A7 cache.s:183, A8 cache.s:213, 90 arm_init.c:224 absent. Source cache.s:183 EnterARM(cache_initialize) has no cache ops table and mako board has no platform cache hook. Stop between A5 and A6 before cache_initialize. GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F/9C; D8=0xB10C0000 with no faulting GCC read; page debt FA FSR 7 FB FAR 0xC00F5000.\n\n",
+    "stdout_digest": "blake3:1dbeeea0bc8beb2182f68309a399dca7a98ab1bfb4e0d92ae7ea474dbcfdfd0a",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  },
+  "landing": {
+    "args_translated": [],
+    "exit": 0,
+    "held": true,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\landing.py|blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\landing.py|blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"916c1950ed80af4623b296e8c7a769eb0e6e000733e79b19125dcd09265f6b78\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"fef3c616a3b1089692b71dff7c11af74e21efe87ff868637826875ff08416e26a018466882ffa86898b30e607e620d7e01b348649f0af582843159082b831500\",\n    \"93b237e9bdc1fa4f4f63f34134ddf4509f733c4ea88542e91f47d1da525712509485fc03569f7d392361db99b8a149ce23906fd8be65d05e3197d6aac094250d\"\n  ]\n}",
+      "signers": 2,
+      "verified": "916c1950ed80af4623b296e8c7a769eb0e6e000733e79b19125dcd09265f6b78 signed by 2 distinct keys"
+    },
+    "refusal": null,
+    "script": "F:\\Documents\\mako-ios6\\tools\\landing.py",
+    "script_digest": "blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133",
+    "seconds": 0.169,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "wrote site/index.html\n",
+    "stdout_digest": "blake3:060853d7baf81cddead700807a8d83162697a86f8c8e234b3ffdac6134e876c6",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  },
+  "landing-check": {
+    "args_translated": [],
+    "exit": 0,
+    "held": true,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\landing.py|blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\landing.py|blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"916c1950ed80af4623b296e8c7a769eb0e6e000733e79b19125dcd09265f6b78\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"fef3c616a3b1089692b71dff7c11af74e21efe87ff868637826875ff08416e26a018466882ffa86898b30e607e620d7e01b348649f0af582843159082b831500\",\n    \"93b237e9bdc1fa4f4f63f34134ddf4509f733c4ea88542e91f47d1da525712509485fc03569f7d392361db99b8a149ce23906fd8be65d05e3197d6aac094250d\"\n  ]\n}",
+      "signers": 2,
+      "verified": "916c1950ed80af4623b296e8c7a769eb0e6e000733e79b19125dcd09265f6b78 signed by 2 distinct keys"
+    },
+    "refusal": null,
+    "script": "F:\\Documents\\mako-ios6\\tools\\landing.py",
+    "script_digest": "blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133",
+    "seconds": 0.172,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "landing current\n",
+    "stdout_digest": "blake3:1d87ed8ea63e928a876afcf4918aa535afdb3bcea01ad5a228e86591ae1ff5a8",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  },
+  "gate": {
+    "args_translated": [],
+    "exit": 0,
+    "held": true,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\gate.py|blake3:6d6aaae8f504fa7cbc7d18019529f0f313100016aa0e8179be77eecce77e7b46|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\gate.py|blake3:6d6aaae8f504fa7cbc7d18019529f0f313100016aa0e8179be77eecce77e7b46|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"3e4741db61a18ff393dc38578b6ee7929ca7a9c59ce59f5df2959271bc0d287e\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"cb11d49eb35614ad27c8740e456a2fb7e5e2e5b3c79dfe465aeddaf98d063c17c782de1370d7e1d72c36c194175f99edf8a1fb3ee676aa955440a7b50c4d8503\",\n    \"de4767543263f075ca3eb8887f51981ebe7d414afac0641aa5872d14adbb50be15113990f3e588880b6174048b29e9b580497544cfc438189bc73ff8738ce401\"\n  ]\n}",
+      "signers": 2,
+      "verified": "3e4741db61a18ff393dc38578b6ee7929ca7a9c59ce59f5df2959271bc0d287e signed by 2 distinct keys"
+    },
+    "refusal": null,
+    "script": "F:\\Documents\\mako-ios6\\tools\\gate.py",
+    "script_digest": "blake3:6d6aaae8f504fa7cbc7d18019529f0f313100016aa0e8179be77eecce77e7b46",
+    "seconds": 1.47,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "[ok] a-device-receipt-names-the-phone-or-a-refusal: the device receipt says what adb answered\n[ok] a-fastboot-receipt-carries-the-bootloader-answer: unlocked is read from the bootloader, not assumed\n[ok] every-stage-names-its-proof-or-its-refusal: no stage is a mood: each one carries evidence or a code\n[ok] a-passed-stage-has-an-artifact: a pass without a file is a claim\n[ok] the-package-is-signed: an identity and a signature exist beside the payload\n[ok] the-package-subscribes-to-the-settings-package: the payload carries the base's identity and a mutation record\n[ok] every-signed-file-is-the-file-on-disk: a package signs the bytes it serves\n[ok] the-package-signature-verifies: the publisher's key verifies the record\n[ok] the-prose-checker-runs: the family checker reads this project\n[ok] no-refused-construction-is-drawn: brand headers, lane bars and family-surface footers\n[ok] no-heredoc-in-a-tool: the family refuses heredocs in runnable files\n[ok] the-landing-page-matches-the-receipts: site/index.html is generated from evidence\n\n12 checks, 0 refusals\n",
+    "stdout_digest": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  }
+}

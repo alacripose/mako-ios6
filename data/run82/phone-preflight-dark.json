@@ -1,0 +1,18 @@
+{
+  "schema": "mako.phone-preflight/1",
+  "at": "2026-12-20T23:17:17.903Z",
+  "route": "door run adb.exe/fastboot.exe with T-MAKO-0003",
+  "adb": {
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "List of devices attached\r\n\r\n"
+  },
+  "fastboot": {
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": ""
+  },
+  "result": "phone-dark"
+}
