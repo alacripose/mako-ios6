@@ -28,6 +28,8 @@ Run 66 (2026-12-20) printed gPhysBase 0x80300000 and gVirtBase 0x80000000, read 
 
 Run 67 (2026-12-20) raised the shim watchdog to 0x00FFFFFF, about 512 s, so a slow read can no longer erase a marker. MDP4 and DSI0 sections installed with marker evidence F8 0x05100402 and F9 0x04700402, and the fallback marker path was shortened. Timer byte D1 0, timer count D0 0x0010A5AE, E9 last held 0x0010A5AE, and timer word at offset 0x000 returned 0. GIC word at offset 0x000 returned 1. ED pending stayed on screen from 67.43 to 89.97 s with no D8 and no dark, so the GCC read at offset 0x000 hung. The page route stays recorded debt. Full note: data/probes/2026-12-20-mako-long-watchdog-mdp4-dsi0-and-gcc-read-probe.md.
 
+Run 68 (2026-12-20) mapped GCC a second time at VA 0xF0500000 with shared device descriptor 0x00900406 and printed both GCC descriptors A2 0x00900402 and CE 0x00900406 before four fault-caught reads. GCC offsets 0x000 and 0x2FC0 at both attributes all raised Data Abort FSR 5 (0xBAD00005), and D8 marked the region blocked with 0xB10C0000 at 77.33 s. Timer offset 0x08 returned 0x00128B1E and GIC returned 1. Timebase entry DA and ready DD were not reached. the boot stopped after D8 before timebase entry. The page route stays recorded debt. Full note: data/probes/2026-12-20-mako-gcc-two-offset-two-attribute-probe.md.
+
 ## Kernel board and sub-items
 
 The mako board lives in `sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c` and `.h`, is listed in

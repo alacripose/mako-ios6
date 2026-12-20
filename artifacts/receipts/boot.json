@@ -1,21 +1,21 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T07:45:11Z",
+  "at": "2026-12-20T08:13:19Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "hang-after-gcc-section-read-pending",
-  "detail": "Run 67: shim watchdog raised to 0x00FFFFFF (about 512 s). Page route unchanged and still debt: DFSR 7, DFAR 0xC00F5000. Fallback sections installed with F8 MDP4 0x05100402 and F9 DSI0 0x04700402. Timer byte D1 0, timer count D0 0x0010A5AE, E9 last held 0x0010A5AE, D5 timer word offset 0x000 0. GIC D7 offset 0x000 1. ED pending 0xFFFFFFFF from 67.43-89.97 s; D8 never appeared and screen stayed lit; GCC offset 0x000 read hangs. D8, timebase DA and timebase DD not reached.",
+  "code": "gcc-section-translation-refused",
+  "detail": "Run 68: long watchdog 0x00FFFFFF kept. Page route unchanged and still debt: DFSR 7, DFAR 0xC00F5000. GCC mapped at 0xF0100000 with 0x00900402 (A2) and at 0xF0500000 with 0x00900406 (CE); both descriptors printed before four abort-caught reads. GCC offsets 0x000 and 0x2FC0 at both attributes all raised Data Abort FSR 5 (0xBAD00005). D8 marked blocked 0xB10C0000 at 77.33-89.97 s. Timer offset 0x08 D0 0x00128B1E; GIC D7 1. Timebase DA and DD not reached; boot stopped after D8 before timebase entry.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:f6e7f061d53e066a2101f5fa0fe37daf5c67cc61d9a5b8f0773a92e9754ac0eb",
-  "image_sha256": "e9a0f85e5e77a8814c43f91bb58f6969d318b74d490757730b5a64e4ad09c5e5",
+  "image_blake3": "blake3:cb8043b1a4944e627f6062a4542a4b7b42eaa42f832a7f163c22b543dfff278b",
+  "image_sha256": "49d2901063c9d14bfdbebb44fca89ea9ede2412519552ca86ffb3b77347a83ec",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:9c892c19d941fbe20e9d4c907d97bc4a5e88d9f77d1cbd7e721f48fa3748fd93",
-  "kernel_sha256": "1b50d4738e57015dc7ec1a6bbe53c18446f484fd5f0bfc43702849539063cc84",
+  "kernel_blake3": "blake3:e9c1c4e7f038e4e9fd56e109e7ed1e75ae6ddf5076f5c63e0bcc3c72c1c3c122",
+  "kernel_sha256": "a0a525dcc6e5020f6678ab0ce0fc78e803a21d854854598c4fe66f61f5d8f7cb",
   "header": {
     "magic": "ANDROID!",
-    "kernel_size": 9965568,
+    "kernel_size": 9665376,
     "kernel_addr": "0x80300000",
     "ramdisk_size": 0,
     "ramdisk_addr": "0x81800000",
@@ -56,7 +56,7 @@
       "timeout_seconds": 20,
       "value": "0x000a0000"
     },
-    "observed": "E0 at 29.30 s; no dark after E0; ED pending 67.43-89.97 s; 0x00FFFFFF watchdog did not fire inside 90 s capture",
+    "observed": "E0 at 27.00-27.13 s; no dark after E0; D8 0xB10C0000 held 77.33-89.97 s; 0x00FFFFFF watchdog did not fire inside 90 s capture",
     "previous_run66": {
       "timeout_seconds": 40,
       "value": "0x00140000"
@@ -355,11 +355,11 @@
     "attempt4_description": "The screen left fastboot and showed the Google logo and bootloader unlocked icon, then the phone rebooted to Lineage; Ala reported no XNU text, no Apple logo and no panel-lit change."
   },
   "usb_observation": {
-    "before": "mako adb device, sys.boot_completed=1",
+    "before": "mako adb device transport_id 33, sys.boot_completed=1",
     "fastboot": "01acf2a84f107762 fastboot",
-    "after_boot": "preflight adb transport_id 32; fastboot boot OKAY; probe waited 120 s and saw no adb; at 2026-12-20T07:49:58Z adb devices showed 01acf2a84f107762 transport_id 33, sys.boot_completed 1"
+    "after_boot": "preflight adb transport_id 33; fastboot boot OKAY; probe waited 120 s and saw no adb; at 2026-12-20T08:14:02Z adb devices showed 01acf2a84f107762 transport_id 34, sys.boot_completed 1"
   },
-  "final_state": "blocked at GCC offset 0x000 read; phone returned to Android after 512 s watchdog",
+  "final_state": "blocked at GCC section translation refusal; D8 blocked B10C0000; boot stopped after D8 before DA; phone returned to Android after 512 s watchdog",
   "image_layout_fixed": {
     "path": "build/mako-boot-test.img",
     "bytes": 9951232,
@@ -452,17 +452,17 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 44603,
-    "source_blake3": "blake3:06d1787d69c7b991112c718390817e406f15a0d7673b09e7520da97a964d31e2",
-    "markers": "Run 67: watchdog 0x00FFFFFF; MDP4 F8 / DSI0 F9 section markers; fallback path shortened (C8,A3,A4,B6,B8,B7,BB,BC removed); E9 carries last held timer count before offset 0x000; DA timebase entry, DD timebase ready; page route unchanged.",
+    "source_bytes": 46215,
+    "source_blake3": "blake3:c056ae1ce6a0c9213b0100d3762428befc4f8ccb16bf459129eab1e91b96231c",
+    "markers": "Run 68: GCC2 section 0xF0500000 0x00900406 (CE); four abort-caught GCC reads at offsets 0x000 and 0x2FC0 (D9, DE, DF, EB); D8 blocked sentinel 0xB10C0000 when all four refuse; timebase init from timer offset 0x08 (VA 0xF000A008) with DA and DD; page route unchanged debt.",
     "build_host": "192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "1b50d4738e57015dc7ec1a6bbe53c18446f484fd5f0bfc43702849539063cc84",
-    "kernel_blake3": "blake3:9c892c19d941fbe20e9d4c907d97bc4a5e88d9f77d1cbd7e721f48fa3748fd93",
-    "boot_image_sha256": "e9a0f85e5e77a8814c43f91bb58f6969d318b74d490757730b5a64e4ad09c5e5",
-    "boot_image_blake3": "blake3:f6e7f061d53e066a2101f5fa0fe37daf5c67cc61d9a5b8f0773a92e9754ac0eb",
+    "kernel_sha256": "a0a525dcc6e5020f6678ab0ce0fc78e803a21d854854598c4fe66f61f5d8f7cb",
+    "kernel_blake3": "blake3:e9c1c4e7f038e4e9fd56e109e7ed1e75ae6ddf5076f5c63e0bcc3c72c1c3c122",
+    "boot_image_sha256": "49d2901063c9d14bfdbebb44fca89ea9ede2412519552ca86ffb3b77347a83ec",
+    "boot_image_blake3": "blake3:cb8043b1a4944e627f6062a4542a4b7b42eaa42f832a7f163c22b543dfff278b",
     "boot_image_bytes": 9967616,
-    "prior_attempt": "run66",
+    "prior_attempt": "run67",
     "run35": {
       "capture": "artifacts/obs/run35.mp4",
       "capture_bytes": 42546253,
@@ -3782,6 +3782,80 @@
         "refusals": 0,
         "stdout_blake3": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
         "stdout_file": "data/run67/gate67-stdout.txt",
+        "receipt": "artifacts/receipts/gate-run.json"
+      }
+    },
+    "source_sha256": "f76f185de7c6680b29858babe706d27db765ebb42fe73f95271f00bf55e38d43",
+    "run68": {
+      "capture": "artifacts/obs/run68.mp4",
+      "capture_bytes": 41192761,
+      "capture_duration_s": 90,
+      "capture_sha256": "3ec93e1bf2f8fe0de6ecf4b9d2e888fea7e9acc19ad4496e3d4216b76f479d3c",
+      "capture_blake3": "blake3:75c6dc20f47af16de7b64328861a3989843d48d7e3aefcd6f3395a61acf6f1a1",
+      "preboot": "artifacts/obs/run68-preboot.json",
+      "preboot_blake3": "blake3:bc16043250104389293e410c51cdf93d6da91559aead51b358c5b1d731bbc75d",
+      "grids": [
+        {
+          "tag": "A2",
+          "value": "0x00900402",
+          "meaning": "GCC strongly ordered section descriptor at 62.73-62.77 and 69.67-69.77 s"
+        },
+        {
+          "tag": "CE",
+          "value": "0x00900406",
+          "meaning": "GCC shared device section descriptor at 63.23-63.30 and 69.83-70.37 s"
+        },
+        {
+          "tag": "D9",
+          "value": "0xBAD00005",
+          "meaning": "GCC offset 0x000 through 0x00900402 caught Data Abort FSR 5 at 71.90-71.97 s; FAR 0xF0100000"
+        },
+        {
+          "tag": "DE",
+          "value": "0xBAD00005",
+          "meaning": "GCC offset 0x000 through 0x00900406 caught Data Abort FSR 5 at 73.50-73.57 s; FAR 0xF0500000"
+        },
+        {
+          "tag": "DF",
+          "value": "0xBAD00005",
+          "meaning": "GCC offset 0x2FC0 through 0x00900402 caught Data Abort FSR 5 at 75.10-75.17 s; FAR 0xF0102FC0"
+        },
+        {
+          "tag": "EB",
+          "value": "0xBAD00005",
+          "meaning": "GCC offset 0x2FC0 through 0x00900406 caught Data Abort FSR 5 at 76.70-76.77 s; FAR 0xF0502FC0"
+        },
+        {
+          "tag": "D8",
+          "value": "0xB10C0000",
+          "meaning": "GCC blocked sentinel at 77.33-89.97 s; DA and DD absent"
+        },
+        {
+          "tag": "D0",
+          "value": "0x00128B1E",
+          "meaning": "timer count offset 0x08 at 66.37-66.43 s"
+        },
+        {
+          "tag": "D7",
+          "value": "0x00000001",
+          "meaning": "GIC word offset 0x000 at 68.43-68.50 s"
+        }
+      ],
+      "marker_sequence": "E0 27.00-27.13 s; C4 0, FD 0. Page route B9 0x80300000, BA 0x80000000, B3 0x80CAC001, B4 0x80CAC000, BF 0x809AC000, BD pending, FA 7 at 56.43-56.53, FB 0xC00F5000 at 57.00-57.10, BE 0, CD 1, DC 1 at 59.50-59.63, D4 1 at 59.67-60.20. Fallback C9 0xF000A000 at 60.67-60.73, D3 0x02000406 at 61.17-61.23, A0 0x16300402 at 61.70-61.77, A1 0x02000406 at 62.20-62.27, A2 0x00900402 at 62.73-62.77, CE 0x00900406 at 63.23-63.30, F8 0x05100402 at 63.77-63.80, F9 0x04700402 at 64.07-64.33. D1 0 at 65.30-65.37; D0 0x00128B1E at 66.37-66.43; E9 0x00128B1E at 66.47-66.93; D5 0 at 67.43-67.47; D7 1 at 68.43-68.50. ED pending at 69.03-69.13; A2 0x00900402 at 69.67-69.77; CE 0x00900406 at 69.83-70.37; D9 0xBAD00005 at 71.90-71.97 with FA 5 FB 0xF0100000; DE 0xBAD00005 at 73.50-73.57 with FB 0xF0500000; DF 0xBAD00005 at 75.10-75.17 with FB 0xF0102FC0; EB 0xBAD00005 at 76.70-76.77 with FB 0xF0502FC0; D8 0xB10C0000 at 77.33-89.97. DA and DD absent; single-frame DD 1 at 60.23 is a paint transition, not a timebase marker.",
+      "where_hang": "After D8 blocked sentinel at 77.33 s the screen held 0xB10C0000 through 89.97 s; no DA and no DD; no DARK after E0; 512 s watchdog not fired in 90 s capture.",
+      "last_marker": "D8",
+      "fault": "GCC offsets 0x000 and 0x2FC0 through 0x00900402 and 0x00900406 all raised caught Data Abort FSR 5; D8 blocked 0xB10C0000; boot stopped after D8 before timebase entry DA; DD not reached.",
+      "not_checked": "Why GCC reads fault at section translation despite valid L1 descriptors; whether the region is firmware-blocked or dead; why boot stops after D8 before DA; DA and DD not reached.",
+      "frame_sampling": "Text-only frame scan every frame through door ssh on capture host; decoder data/run68/decode68.py; full decode data/run68/decode68-output.txt; no temp file.",
+      "next": "Run 69 instrument post-D8 before timebase entry: markers after mako_gcc_probe return, before/after GIC CPU writes, at timebase_init call; keep long watchdog, section mappings, D8 blocked marker, page route debt; do not retry GCC reads.",
+      "prose_and_lifestream": "tools/prose_write.py changed the note in place and rewrote the README run 68 paragraph. Lifestream and collab refused --as juno as roster-row-absent, exit 1, recorded in data/run68/lifestream68.json; not retried.",
+      "phone_check": "At 2026-12-20T08:14:02Z, after the about 512 s watchdog window, adb devices showed 01acf2a84f107762 transport_id 34 and getprop sys.boot_completed returned 1.",
+      "gate": {
+        "exit": 0,
+        "checks": 12,
+        "refusals": 0,
+        "stdout_blake3": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
+        "stdout_file": "data/run68/gate68-stdout.txt",
         "receipt": "artifacts/receipts/gate-run.json"
       }
     }

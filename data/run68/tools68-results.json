@@ -1,0 +1,90 @@
+{
+  "port_status": {
+    "args_translated": [],
+    "exit": 3,
+    "held": false,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\port.py|blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\port.py|blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"15373f95fd9fb5695c859d1c2bdff5be90d20a1da5f4c436c4cf811a93dda714\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"d6a0c325e301ae0368be041ec20676764ef25b399711f7e71b61fa9d06e734629e043b2f3946371a4d12ef3859b864b3cac0ab73c9d7fe24597e8fd14ed82a0c\",\n    \"5242c1da2ed03d25d20d66aabbd12f148d2b23ab7e5a6877b2873b1ea7402c342d32360311cac7af5199aadc9fa61d37a759980759359f1045ad80039672b703\"\n  ]\n}",
+      "signers": 2,
+      "verified": "15373f95fd9fb5695c859d1c2bdff5be90d20a1da5f4c436c4cf811a93dda714 signed by 2 distinct keys"
+    },
+    "refusal": "script-failed",
+    "script": "F:\\Documents\\mako-ios6\\tools\\port.py",
+    "script_digest": "blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2",
+    "seconds": 0.801,
+    "state": "failed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "{\n  \"schema\": \"mako.port-status/1\",\n  \"at\": \"2026-12-20T08:14:33+00:00\",\n  \"device\": \"mako\",\n  \"stages\": [\n    {\n      \"stage\": \"device\",\n      \"title\": \"the phone answers adb as mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"artifacts/receipts/device-status.json\"\n      ],\n      \"detail\": \"01acf2a84f107762 \\u00b7 Android 9 \\u00b7 msm8960\"\n    },\n    {\n      \"stage\": \"bootloader\",\n      \"title\": \"the bootloader is unlocked and reachable\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"artifacts/receipts/fastboot-status.json\"\n      ],\n      \"detail\": \"mako \\u00b7 mako 8GB \\u00b7 bootloader MAKOZ30f \\u00b7 unlocked\"\n    },\n    {\n      \"stage\": \"shim\",\n      \"title\": \"an ARMv7 loader starts XNU on mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"build/shim-mako.img\"\n      ],\n      \"detail\": \"4096 bytes\"\n    },\n    {\n      \"stage\": \"kernel\",\n      \"title\": \"XNU 2107 (iOS 6) builds for mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"build/kernelcache.mako\"\n      ],\n      \"detail\": \"9665376 bytes\"\n    },\n    {\n      \"stage\": \"userspace\",\n      \"title\": \"an iOS 6 system image is staged and read\",\n      \"state\": \"passed\",\n      \"code\": \"userspace-staged\",\n      \"detail\": \"iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest\",\n      \"evidence\": [\n        \"images/iPhone4,1_6.1.3_10B329_Restore.ipsw\",\n        \"artifacts/receipts/ipsw-status.json\"\n      ]\n    },\n    {\n      \"stage\": \"boot\",\n      \"title\": \"the chain reaches SpringBoard\",\n      \"state\": \"blocked\",\n      \"code\": \"gcc-section-translation-refused\",\n      \"detail\": \"Run 68: long watchdog 0x00FFFFFF kept. Page route unchanged and still debt: DFSR 7, DFAR 0xC00F5000. GCC mapped at 0xF0100000 with 0x00900402 (A2) and at 0xF0500000 with 0x00900406 (CE); both descriptors printed before four abort-caught reads. GCC offsets 0x000 and 0x2FC0 at both attributes all raised Data Abort FSR 5 (0xBAD00005). D8 marked blocked 0xB10C0000 at 77.33-89.97 s. Timer offset 0x08 D0 0x00128B1E; GIC D7 1. Timebase DA and DD not reached; boot stopped after D8 before timebase entry.\",\n      \"evidence\": [\n        \"artifacts/receipts/boot.json\"\n      ]\n    }\n  ],\n  \"next\": \"boot\"\n}\n",
+    "stdout_digest": "blake3:4fb8c28edb71fe19ed235dd16dc1f830498c233c386eb8541127224e7fa714cd",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  },
+  "port_plan": {
+    "args_translated": [],
+    "exit": 0,
+    "held": true,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\port.py|blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\port.py|blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"15373f95fd9fb5695c859d1c2bdff5be90d20a1da5f4c436c4cf811a93dda714\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"d6a0c325e301ae0368be041ec20676764ef25b399711f7e71b61fa9d06e734629e043b2f3946371a4d12ef3859b864b3cac0ab73c9d7fe24597e8fd14ed82a0c\",\n    \"5242c1da2ed03d25d20d66aabbd12f148d2b23ab7e5a6877b2873b1ea7402c342d32360311cac7af5199aadc9fa61d37a759980759359f1045ad80039672b703\"\n  ]\n}",
+      "signers": 2,
+      "verified": "15373f95fd9fb5695c859d1c2bdff5be90d20a1da5f4c436c4cf811a93dda714 signed by 2 distinct keys"
+    },
+    "refusal": null,
+    "script": "F:\\Documents\\mako-ios6\\tools\\port.py",
+    "script_digest": "blake3:ff8e2893bc44b6fae2575797ba8892774257e3102a4cf2ac0dbd85a48ef244f2",
+    "seconds": 0.483,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "# The next step\n\nWritten by `python tools/port.py plan` from `port-status.json`.\n\n| stage | state | code | what proves it |\n|---|---|---|---|\n| device | passed |  | 01acf2a84f107762 · Android 9 · msm8960 |\n| bootloader | passed |  | mako · mako 8GB · bootloader MAKOZ30f · unlocked |\n| shim | passed |  | 4096 bytes |\n| kernel | passed |  | 9665376 bytes |\n| userspace | passed | userspace-staged | iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest |\n| boot | blocked | gcc-section-translation-refused | Run 68: long watchdog 0x00FFFFFF kept. Page route unchanged and still debt: DFSR 7, DFAR 0xC00F5000. GCC mapped at 0xF0100000 with 0x00900402 (A2) and at 0xF0500000 with 0x00900406 (CE); both descriptors printed before four abort-caught reads. GCC offsets 0x000 and 0x2FC0 at both attributes all raised Data Abort FSR 5 (0xBAD00005). D8 marked blocked 0xB10C0000 at 77.33-89.97 s. Timer offset 0x08 D0 0x00128B1E; GIC D7 1. Timebase DA and DD not reached; boot stopped after D8 before timebase entry. |\n\n## What has to be supplied\n\n- **boot** — Run 68: long watchdog 0x00FFFFFF kept. Page route unchanged and still debt: DFSR 7, DFAR 0xC00F5000. GCC mapped at 0xF0100000 with 0x00900402 (A2) and at 0xF0500000 with 0x00900406 (CE); both descriptors printed before four abort-caught reads. GCC offsets 0x000 and 0x2FC0 at both attributes all raised Data Abort FSR 5 (0xBAD00005). D8 marked blocked 0xB10C0000 at 77.33-89.97 s. Timer offset 0x08 D0 0x00128B1E; GIC D7 1. Timebase DA and DD not reached; boot stopped after D8 before timebase entry.\n\n",
+    "stdout_digest": "blake3:491b29406cb637f6065f44e5610a64f85bbd41a22aaf56ef3c62f1220a02a485",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  },
+  "landing": {
+    "args_translated": [],
+    "exit": 0,
+    "held": true,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\landing.py|blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\landing.py|blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"916c1950ed80af4623b296e8c7a769eb0e6e000733e79b19125dcd09265f6b78\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"fef3c616a3b1089692b71dff7c11af74e21efe87ff868637826875ff08416e26a018466882ffa86898b30e607e620d7e01b348649f0af582843159082b831500\",\n    \"93b237e9bdc1fa4f4f63f34134ddf4509f733c4ea88542e91f47d1da525712509485fc03569f7d392361db99b8a149ce23906fd8be65d05e3197d6aac094250d\"\n  ]\n}",
+      "signers": 2,
+      "verified": "916c1950ed80af4623b296e8c7a769eb0e6e000733e79b19125dcd09265f6b78 signed by 2 distinct keys"
+    },
+    "refusal": null,
+    "script": "F:\\Documents\\mako-ios6\\tools\\landing.py",
+    "script_digest": "blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133",
+    "seconds": 0.353,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "wrote site/index.html\n",
+    "stdout_digest": "blake3:060853d7baf81cddead700807a8d83162697a86f8c8e234b3ffdac6134e876c6",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  },
+  "landing_check": {
+    "args_translated": [],
+    "exit": 0,
+    "held": true,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\mako-ios6\\tools\\landing.py|blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\mako-ios6\\\\tools\\\\landing.py|blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6\",\n  \"digest\": \"916c1950ed80af4623b296e8c7a769eb0e6e000733e79b19125dcd09265f6b78\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"fef3c616a3b1089692b71dff7c11af74e21efe87ff868637826875ff08416e26a018466882ffa86898b30e607e620d7e01b348649f0af582843159082b831500\",\n    \"93b237e9bdc1fa4f4f63f34134ddf4509f733c4ea88542e91f47d1da525712509485fc03569f7d392361db99b8a149ce23906fd8be65d05e3197d6aac094250d\"\n  ]\n}",
+      "signers": 2,
+      "verified": "916c1950ed80af4623b296e8c7a769eb0e6e000733e79b19125dcd09265f6b78 signed by 2 distinct keys"
+    },
+    "refusal": null,
+    "script": "F:\\Documents\\mako-ios6\\tools\\landing.py",
+    "script_digest": "blake3:50574bb0b98ef9e2cd9ef6ed32cd8ee0ba2af71c0309f75e42d74f50bf017133",
+    "seconds": 0.348,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "landing current\n",
+    "stdout_digest": "blake3:1d87ed8ea63e928a876afcf4918aa535afdb3bcea01ad5a228e86591ae1ff5a8",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+  }
+}
