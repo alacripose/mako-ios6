@@ -1,0 +1,12 @@
+{
+  "lifestream": {
+    "exit": 1,
+    "refusal": "roster-row-absent",
+    "detail": "roster identity juno was refused"
+  },
+  "collab": {
+    "exit": 1,
+    "stdout": "{\n  \"detail\": \"roster identity \\\"juno\\\" was refused\",\n  \"held\": false,\n  \"refusal\": \"roster-row-absent\",\n  \"route\": \"collab\"\n}\n",
+    "stderr": ""
+  }
+}
