@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T04:23:14+00:00",
+  "at": "2026-12-20T04:31:51+00:00",
   "device": "mako",
   "stages": [
     {
@@ -37,7 +37,7 @@
       "evidence": [
         "build/kernelcache.mako"
       ],
-      "detail": "9658920 bytes"
+      "detail": "9659152 bytes"
     },
     {
       "stage": "userspace",
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "mapped-b1-timer8-read-hang-same-pte-attrs",
-      "detail": "Run 57 kept the run 56 maps and PTEs with pending labels and read in order UART offset 0 (D6), B=1 timer offset 0x08 word (D0), B=1 timer offset 0x0B byte (D1), plain timer offset 0x08 word (D4), plain timer offset 0x0B byte (D2), timer offset 0 (D5), GIC distributor offset 0 (D7), existing kernel GIC CPU page offset 0 (DA), GCC offset 0 (D8) last. E8 0xFFFFFFFF at 45.50 s, D6 0x00000000 at 46.00-46.10 s. EE 0xFFFFFFFF held 46.50-51.20 s, dark 51.20 s, D0 never appeared: B=1 timer offset 0x08 word read hung. Byte EF/D1, plain timer EA/D4, byte F8/D2, timer 0 E9/D5, GIC EC/D7, existing kernel GIC CPU page F9/DA and GCC ED/D8 not reached. Kernel already maps UART, GIC distributor and GIC CPU through ml_io_map; UART is not the only mapped device page. Android returned.",
+      "code": "early-mapped-timer8-read-hang-before-device-init",
+      "detail": "Run 58 kept the run 57 maps and PTEs. New mako_early_probe ran in mako_interrupt_init before mako_gic_dist_init: UART control read first (C4 and E8/D6), then plain timer map C8/C9/D3, then early mapped timer offset 0x08 word read (FC/DB) before any GIC, GCC, alias or B=1 map. E8 0xFFFFFFFF at 36.13 s, D6 0x00000000 at 36.60-36.70 s. FC 0xFFFFFFFF from 38.53 s held to dark at 47.13 s; DB never appeared, so the early mapped timer offset 0x08 read hung. Later reads not reached: B=1 timer byte 0x0B (EF/D1), existing kernel GIC CPU page 0 (F9/DA), B=1 timer word 0x08 (EE/D0), alias timer word 0x08 (EB/D9), plain timer word 0x08 (EA/D4), plain timer byte 0x0B (F8/D2), timer offset 0 (E9/D5), GIC distributor (EC/D7), GCC (ED/D8). Reading: cause is not later kernel device setup; records do not separate translation from first mapped timer access and do not prove prefetch or speculation. Android returned.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
