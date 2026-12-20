@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-20T22:39:13.846Z",
+  "records": [
+    {
+      "route": "lifestream",
+      "at": "2026-12-20T22:39:13.699Z",
+      "args": [
+        "lifestream",
+        "--say",
+        "run 81 mako real run: phone preflight answered, pmap cache clean and per-VA TLB flush change built, one fastboot boot and 90 s capture decoded, GCC clock reads FSR 0x0000000A with FAR at 0xF0102C60 0xF0102C64 0xF0102CA0, raw serial markers 71 72 73 reached at F0240018, temp path collision and breach recorded, phone return unknown after 300 s",
+        "--as",
+        "juno",
+        "--ticket",
+        "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"detail\": \"roster identity \\\"juno\\\" was refused\",\n  \"held\": false,\n  \"refusal\": \"roster-row-absent\",\n  \"route\": \"lifestream\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "route": "collab",
+      "at": "2026-12-20T22:39:13.786Z",
+      "args": [
+        "collab",
+        "--post",
+        "run 81 mako real run: phone preflight answered, pmap cache clean and per-VA TLB flush change built, one fastboot boot and 90 s capture decoded, GCC clock reads FSR 0x0000000A with FAR at 0xF0102C60 0xF0102C64 0xF0102CA0, raw serial markers 71 72 73 reached at F0240018, temp path collision and breach recorded, phone return unknown after 300 s",
+        "--as",
+        "juno",
+        "--ticket",
+        "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"detail\": \"roster identity \\\"juno\\\" was refused\",\n  \"held\": false,\n  \"refusal\": \"roster-row-absent\",\n  \"route\": \"collab\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}

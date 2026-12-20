@@ -1,8 +1,9 @@
 {
   "schema": "mako.phone-preflight/1",
-  "at": "2026-12-20T21:48:41.803Z",
+  "at": "2026-12-20T21:58:27.202Z",
+  "note": "phone returned after Ala restarted it",
   "adb": {
-    "at": "2026-12-20T21:48:41.804Z",
+    "at": "2026-12-20T21:58:27.214Z",
     "program": "adb.exe",
     "args": [
       "devices",
@@ -11,11 +12,11 @@
     "held": true,
     "refusal": null,
     "exit": 0,
-    "stdout": "List of devices attached\r\n\r\n",
+    "stdout": "List of devices attached\r\n01acf2a84f107762       device product:occam model:Nexus_4 device:mako transport_id:42\r\n\r\n",
     "stderr": ""
   },
   "fastboot": {
-    "at": "2026-12-20T21:48:41.897Z",
+    "at": "2026-12-20T21:58:29.507Z",
     "program": "fastboot.exe",
     "args": [
       "devices"
@@ -27,17 +28,17 @@
     "stderr": ""
   },
   "boot_completed": {
-    "at": "2026-12-20T21:48:41.989Z",
+    "at": "2026-12-20T21:58:30.401Z",
     "program": "adb.exe",
     "args": [
       "shell",
       "getprop",
       "sys.boot_completed"
     ],
-    "held": false,
-    "refusal": "run-failed",
-    "exit": 1,
-    "stdout": "",
-    "stderr": "adb.exe: no devices/emulators found\r\n"
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "1\r\n",
+    "stderr": ""
   }
 }

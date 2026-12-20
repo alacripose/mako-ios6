@@ -1,0 +1,32 @@
+{
+  "schema": "mako.android-return/1",
+  "boot_at": "2026-12-20T22:04:10.206Z",
+  "checked_at": "2026-12-20T22:08:51.235Z",
+  "returned": "unknown",
+  "detail": "run_probe was killed at the 295 s command limit before its 300 s return receipt; standalone checks follow",
+  "adb": {
+    "at": "2026-12-20T22:08:51.237Z",
+    "program": "adb.exe",
+    "args": [
+      "devices",
+      "-l"
+    ],
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "List of devices attached\r\n\r\n",
+    "stderr": ""
+  },
+  "fastboot": {
+    "at": "2026-12-20T22:08:51.553Z",
+    "program": "fastboot.exe",
+    "args": [
+      "devices"
+    ],
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}
