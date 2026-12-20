@@ -1,8 +1,8 @@
 {
   "schema": "mako.boot-image/1",
   "kernel": "/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys",
-  "kernel_bytes": 9659544,
-  "kernel_sha256": "74c941abb2ee772b257ec87c5bc91bc51cd398d84704453e27317de96b5e66bc",
+  "kernel_bytes": 9659460,
+  "kernel_sha256": "211fd2b55e18e856ea6487da87696f1e8b35f10c59df1bc4a77a3c14d7af2cd5",
   "segments": [
     {
       "name": "__TEXT",
@@ -58,7 +58,7 @@
       "vmaddr": 2154643456,
       "vmsize": 2797568,
       "fileoff": 6864896,
-      "filesize": 2794648
+      "filesize": 2794564
     }
   ],
   "base": "0x80001000",
@@ -77,7 +77,7 @@
   "top_of_kernel_data_phys": "0x80c80000",
   "mem_size": "0x08000000",
   "trampoline_bytes": 1492,
-  "trampoline_sha256": "b85ed37f4200e5ac5598e8cb540b2c478d4ce7a0f692a7493f4014d0a10a5d1f",
+  "trampoline_sha256": "b4471ffce2b8a7241078ce050f7106c9528a16d65228649a4f70316ea8c1b6c6",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -93,6 +93,6 @@
   "image": {
     "path": "/home/alacrity/mako-toolchain/mako-ios6/build/mako-boot-test.img",
     "bytes": 9963520,
-    "sha256": "330d577eac2d995ec34647d1e15544cc07f3dd0d6926a4fb573d13dbda80c3c8"
+    "sha256": "a0153ab2bdf3d7d97eb62db75e2fce0c330490c1dbaeaa0122c7f6dc0a835801"
   }
 }

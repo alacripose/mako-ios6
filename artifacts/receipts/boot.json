@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T05:15:12Z",
+  "at": "2026-12-20T05:44:17Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "watchdog-before-section-map-dacr-client-l1-table",
-  "detail": "Run 61 read UART control first (C4 0x00000000, E8 0xFFFFFFFF, D6 0x00000000), then SCTLR 0x00C55879 and TRE bit 28 0, PRRR 0 and NMRR 0, then DACR B4 0x00000001 and B5 0x00000001 (domain 0 Client). Run 59 single 4 KB timer map remained: C8 attr 4, C9 VA 0xC00F5000, D3/A3 PTE 0x0200A016, A4 VA 0xC00F5000; UART A0 0x16340012, GIC A1 0x02000012, GCC A2 0x00900012. B6 gic2_va 0xC00F6000; B8 L1 entry for gic2_va covering physical 0x02000000 = 0x80CA8001 at 51.63-51.70 s; B7 L1 entry for timer_va covering physical 0x0200A000 = 0x80CA8001 at 51.77-52.27 s. Both are table descriptors to L2 table PA 0x80CA8000, not Normal cacheable sections. The BB section-entry scan started at 52.33 s, painting from 0x80CA8001 toward zero. Watchdog dark came at 52.70 s, about 19.9 s after shim E0 at 32.77 s. BB final value and BC did not appear. Not reached: GIC CPU B9/BA/BD, section map C2/CA/CB, section timer offset 0x08 read EA/DC, existing GIC CPU F9/DA, B=1 byte EF/D1, mapped word EE/D0, timer 0 E9/D5, GIC EC/D7, GCC ED/D8. Reading: both L1 entries are table descriptors, so the section-entry cause is not supported for those pages. DACR domain 0 is Client. Read widths and alignments are 32-bit at 4-byte aligned offsets and one 8-bit byte read, with no 4 KB boundary crossing. Android returned.",
+  "code": "watchdog-after-gic-cpu-page-read",
+  "detail": "Run 62: lean UART control C4 0 at 36.30-36.37 s; section map C2 old L1 0, CA descriptor 0x02000406 at 37.30-37.40 s, CB VA 0xF0000000; section offset 0x08 read EA pending then DC 0x0004765C at 38.87-38.93 s; GIC CPU B9 VA 0xC00F4000, BA L1 0x80CA8001, BD PTE 0x02002012 Strongly-ordered; F9 pending at 40.77-40.83 s and held until dark at 67.63 s; DA absent. Dark 67.63 s was 40.00 s after shim E0 at 27.63 s: APQ8064 APCS watchdog armed by shim at 0x0208a000 with timeout changed from 0x000a0000 (20 s) to 0x00140000 (40 s), no pet. GIC CPU page read hung. Not reached: EF/D1, EE/D0, E9/D5, EC/D7, ED/D8.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:d73a22fb03f3abce0b06cbd8dc7479bca59ebfabc8852f85664fbd3a36a83d12",
-  "image_sha256": "330d577eac2d995ec34647d1e15544cc07f3dd0d6926a4fb573d13dbda80c3c8",
+  "image_blake3": "blake3:f89eb7a84e9c4354041a07de7788600bfa465c1e04524010b307ce81c38e66f3",
+  "image_sha256": "a0153ab2bdf3d7d97eb62db75e2fce0c330490c1dbaeaa0122c7f6dc0a835801",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:262a37aa336f00f27ac1524278f43b4776acbe336b6ffcefb0a47bcb2adccb7d",
-  "kernel_sha256": "74c941abb2ee772b257ec87c5bc91bc51cd398d84704453e27317de96b5e66bc",
+  "kernel_blake3": "blake3:48f0c7fb01fe8d6f1a2e758a90295ae82630a6d76d58821bd3b55544401a2791",
+  "kernel_sha256": "211fd2b55e18e856ea6487da87696f1e8b35f10c59df1bc4a77a3c14d7af2cd5",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -47,9 +47,16 @@
       "bark": "0x4c",
       "bite": "0x5c"
     },
-    "timeout_seconds": 20,
+    "timeout_seconds": 40,
     "tick_hz": 32768,
-    "value": "0x000a0000"
+    "value": "0x00140000",
+    "name": "APQ8064 APCS watchdog",
+    "armed_by": "shim/mako_boot.S",
+    "previous_run61": {
+      "timeout_seconds": 20,
+      "value": "0x000a0000"
+    },
+    "observed": "E0 at 27.63 s, dark at 67.63 s, 40.00 s later; no pet"
   },
   "attempts": [
     {
@@ -448,17 +455,17 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 37881,
-    "source_blake3": "blake3:2d36d9fb572c20c94978ac6c56370a800d3646c0a147ba085f96cf176c5968e2",
-    "markers": "GIC path markers M17-M21 and M23-M39 unique; M36 before the timer control read at 0x0200A000 offset 0x000, M37 after it and grid 0xB5; M38 before the distributor read at 0x02000000 offset 0x000, M39 after it and grid 0xB6; GCC and CPU interface reads are not in this boot; pe_armsupport.c keeps M15, M16 and M22",
+    "source_bytes": 36966,
+    "source_blake3": "blake3:a5667f3d0e00b1750614b2e41204187d29914960e8f27bb2b9f6a6564fab2ef7",
+    "markers": "Run 62 lean order: early probe C4 only, then section map C2/CA/CB, section timer offset 0x08 read EA/DC, GIC CPU VA/L1/PTE B9/BA/BD and F9/DA; later diagnostics moved behind mako_section_probe.",
     "build_host": "192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "74c941abb2ee772b257ec87c5bc91bc51cd398d84704453e27317de96b5e66bc",
-    "kernel_blake3": "blake3:262a37aa336f00f27ac1524278f43b4776acbe336b6ffcefb0a47bcb2adccb7d",
-    "boot_image_sha256": "330d577eac2d995ec34647d1e15544cc07f3dd0d6926a4fb573d13dbda80c3c8",
-    "boot_image_blake3": "blake3:d73a22fb03f3abce0b06cbd8dc7479bca59ebfabc8852f85664fbd3a36a83d12",
+    "kernel_sha256": "211fd2b55e18e856ea6487da87696f1e8b35f10c59df1bc4a77a3c14d7af2cd5",
+    "kernel_blake3": "blake3:48f0c7fb01fe8d6f1a2e758a90295ae82630a6d76d58821bd3b55544401a2791",
+    "boot_image_sha256": "a0153ab2bdf3d7d97eb62db75e2fce0c330490c1dbaeaa0122c7f6dc0a835801",
+    "boot_image_blake3": "blake3:f89eb7a84e9c4354041a07de7788600bfa465c1e04524010b307ce81c38e66f3",
     "boot_image_bytes": 9963520,
-    "prior_attempt": "run60",
+    "prior_attempt": "run61",
     "run35": {
       "capture": "artifacts/obs/run35.mp4",
       "capture_bytes": 42546253,
@@ -972,7 +979,7 @@
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
     },
-    "boot_image_receipt_blake3": "blake3:c4aa59d14737dc7826e615dec752cc3e5067f89a76ffbf15504d90d11cf6be1b",
+    "boot_image_receipt_blake3": "blake3:bef44b9e0bb4a219373cb275134b8ea416ae1ef099f27b88a169fe3464f37a10",
     "run45": {
       "capture": "artifacts/obs/run45.mp4",
       "capture_bytes": 41880126,
@@ -2812,6 +2819,323 @@
       "not_checked": "BB final value and BC, GIC CPU VA/L1/PTE B9/BA/BD, section map C2/CA/CB, section timer offset 0x08 read EA/DC, existing GIC CPU F9/DA, B=1 byte EF/D1, mapped word EE/D0, timer 0 E9/D5, GIC EC/D7, GCC ED/D8 not reached.",
       "frame_sampling": "Text-only frame scan every frame confirmed F1-F7, C4, E8, D6, C0, C1, C5, C6, B4 0x00000001 from 45.33 s, B5 0x00000001 from 45.47 s, B6 0xC00F6000, B8 0x80CA8001 at 51.63-51.70 s, B7 0x80CA8001 at 51.77-52.27 s, and BB paint from 52.33 s; dark at 52.70 s; no local image read, no frames or sheets.",
       "next": "Run 62 should move the 1 MB section map and offset 0x08 read immediately after early probe and before redundant L1 scan markers, so it completes before the 20 s watchdog (shim E0 to dark about 19.9 s)."
-    }
+    },
+    "markers_grids": [
+      {
+        "tag": "F1",
+        "value": "0x0000158E",
+        "meaning": "shim clock 1"
+      },
+      {
+        "tag": "F2",
+        "value": "0x0022B2D8",
+        "meaning": "shim clock 2"
+      },
+      {
+        "tag": "F3",
+        "value": "0x000078D2",
+        "meaning": "shim clock 3"
+      },
+      {
+        "tag": "F4",
+        "value": "0x007292FD",
+        "meaning": "shim clock 4"
+      },
+      {
+        "tag": "F5",
+        "value": "0x00000001",
+        "meaning": "shim state 5"
+      },
+      {
+        "tag": "F6",
+        "value": "0x00000001",
+        "meaning": "shim state 6"
+      },
+      {
+        "tag": "F7",
+        "value": "0x01000101",
+        "meaning": "shim state 7"
+      },
+      {
+        "tag": "E0",
+        "value": "0x00000000",
+        "meaning": "shim baseline at 27.63-27.77 s"
+      },
+      {
+        "tag": "C4",
+        "value": "0x00000000",
+        "meaning": "UART control raw read at 36.30-36.37 s"
+      },
+      {
+        "tag": "C2",
+        "value": "0x00000000",
+        "meaning": "1 MB section old L1 entry at 36.47-36.87 s"
+      },
+      {
+        "tag": "CA",
+        "value": "0x02000406",
+        "meaning": "1 MB section descriptor at 37.30-37.40 s: PA 0x02000000, TEX=0 C=0 B=1, domain 0, S=0"
+      },
+      {
+        "tag": "CB",
+        "value": "0xF0000000",
+        "meaning": "1 MB section VA at 37.83-37.87 s"
+      },
+      {
+        "tag": "EA",
+        "value": "0xFFFFFFFF",
+        "meaning": "pending section timer offset 0x08 read at 38.33-38.40 s"
+      },
+      {
+        "tag": "DC",
+        "value": "0x0004765C",
+        "meaning": "section timer offset 0x08 result at VA 0xF000A008 from 38.87-38.93 s"
+      },
+      {
+        "tag": "B9",
+        "value": "0xC00F4000",
+        "meaning": "GIC CPU VA from ml_io_map at 39.37-39.43 s"
+      },
+      {
+        "tag": "BA",
+        "value": "0x80CA8001",
+        "meaning": "GIC CPU L1 entry at 39.87-39.93 s: table descriptor to L2 PA 0x80CA8000"
+      },
+      {
+        "tag": "BD",
+        "value": "0x02002012",
+        "meaning": "GIC CPU PTE at 40.40-40.43 s: valid 0x2, AP 0x10, TEX=0 C=0 B=0, Strongly-ordered"
+      },
+      {
+        "tag": "F9",
+        "value": "0xFFFFFFFF",
+        "meaning": "pending GIC CPU page read at 40.77-40.83 s; held until dark at 67.63 s"
+      },
+      {
+        "tag": "DA",
+        "value": null,
+        "meaning": "GIC CPU page read result not reached"
+      },
+      {
+        "tag": "EF",
+        "value": null,
+        "meaning": "pending B=1 timer byte not reached"
+      },
+      {
+        "tag": "D1",
+        "value": null,
+        "meaning": "B=1 timer byte result not reached"
+      },
+      {
+        "tag": "EE",
+        "value": null,
+        "meaning": "pending mapped timer word not reached"
+      },
+      {
+        "tag": "D0",
+        "value": null,
+        "meaning": "mapped timer word result not reached"
+      },
+      {
+        "tag": "E9",
+        "value": null,
+        "meaning": "pending timer offset 0 not reached"
+      },
+      {
+        "tag": "D5",
+        "value": null,
+        "meaning": "timer offset 0 result not reached"
+      },
+      {
+        "tag": "EC",
+        "value": null,
+        "meaning": "pending GIC distributor not reached"
+      },
+      {
+        "tag": "D7",
+        "value": null,
+        "meaning": "GIC distributor result not reached"
+      },
+      {
+        "tag": "ED",
+        "value": null,
+        "meaning": "pending GCC not reached"
+      },
+      {
+        "tag": "D8",
+        "value": null,
+        "meaning": "GCC result not reached"
+      }
+    ],
+    "run62": {
+      "capture": "artifacts/obs/run62.mp4",
+      "capture_bytes": 32075402,
+      "capture_duration_s": 75,
+      "capture_sha256": "565d26a00de31c2c54ae1c4b300c82d80dc1a607ef91fde18ecaeb43650e1da0",
+      "capture_blake3": "blake3:1f02867225440ef5be4a327125a617ca6d70c3634859ee2cccd34508c954e069",
+      "preboot": "artifacts/obs/run62-preboot.json",
+      "preboot_blake3": "blake3:bc6072bd0f355722f37d4ac7cfd281d4a7e43378cc65d3f0bdcac72dfbe00d4e",
+      "marker_sequence": "Shim F1 0x0000158E, F2 0x0022B2D8, F3 0x000078D2, F4 0x007292FD, F5 1, F6 1, F7 0x01000101, E0 0 at 27.63 s. C4 0 at 36.30-36.37 s. Section map C2 old L1 0, CA 0x02000406 at 37.30-37.40 s, CB VA 0xF0000000 at 37.83-37.87 s. Section timer offset 0x08 read EA pending at 38.33-38.40 s, DC 0x0004765C at 38.87-38.93 s: completed. GIC CPU page B9 VA 0xC00F4000 at 39.37-39.43 s, BA L1 0x80CA8001 at 39.87-39.93 s, BD PTE 0x02002012 at 40.40-40.43 s (Strongly-ordered). F9 pending at 40.77-40.83 s held until dark at 67.63 s; DA absent. Dark 67.63 s is 40.00 s after E0, APQ8064 watchdog fired. DA and later EF/D1, EE/D0, E9/D5, EC/D7, ED/D8 not reached.",
+      "grids": [
+        {
+          "tag": "F1",
+          "value": "0x0000158E",
+          "meaning": "shim clock 1"
+        },
+        {
+          "tag": "F2",
+          "value": "0x0022B2D8",
+          "meaning": "shim clock 2"
+        },
+        {
+          "tag": "F3",
+          "value": "0x000078D2",
+          "meaning": "shim clock 3"
+        },
+        {
+          "tag": "F4",
+          "value": "0x007292FD",
+          "meaning": "shim clock 4"
+        },
+        {
+          "tag": "F5",
+          "value": "0x00000001",
+          "meaning": "shim state 5"
+        },
+        {
+          "tag": "F6",
+          "value": "0x00000001",
+          "meaning": "shim state 6"
+        },
+        {
+          "tag": "F7",
+          "value": "0x01000101",
+          "meaning": "shim state 7"
+        },
+        {
+          "tag": "E0",
+          "value": "0x00000000",
+          "meaning": "shim baseline at 27.63-27.77 s"
+        },
+        {
+          "tag": "C4",
+          "value": "0x00000000",
+          "meaning": "UART control raw read at 36.30-36.37 s"
+        },
+        {
+          "tag": "C2",
+          "value": "0x00000000",
+          "meaning": "1 MB section old L1 entry at 36.47-36.87 s"
+        },
+        {
+          "tag": "CA",
+          "value": "0x02000406",
+          "meaning": "1 MB section descriptor at 37.30-37.40 s: PA 0x02000000, TEX=0 C=0 B=1, domain 0, S=0"
+        },
+        {
+          "tag": "CB",
+          "value": "0xF0000000",
+          "meaning": "1 MB section VA at 37.83-37.87 s"
+        },
+        {
+          "tag": "EA",
+          "value": "0xFFFFFFFF",
+          "meaning": "pending section timer offset 0x08 read at 38.33-38.40 s"
+        },
+        {
+          "tag": "DC",
+          "value": "0x0004765C",
+          "meaning": "section timer offset 0x08 result at VA 0xF000A008 from 38.87-38.93 s"
+        },
+        {
+          "tag": "B9",
+          "value": "0xC00F4000",
+          "meaning": "GIC CPU VA from ml_io_map at 39.37-39.43 s"
+        },
+        {
+          "tag": "BA",
+          "value": "0x80CA8001",
+          "meaning": "GIC CPU L1 entry at 39.87-39.93 s: table descriptor to L2 PA 0x80CA8000"
+        },
+        {
+          "tag": "BD",
+          "value": "0x02002012",
+          "meaning": "GIC CPU PTE at 40.40-40.43 s: valid 0x2, AP 0x10, TEX=0 C=0 B=0, Strongly-ordered"
+        },
+        {
+          "tag": "F9",
+          "value": "0xFFFFFFFF",
+          "meaning": "pending GIC CPU page read at 40.77-40.83 s; held until dark at 67.63 s"
+        },
+        {
+          "tag": "DA",
+          "value": null,
+          "meaning": "GIC CPU page read result not reached"
+        },
+        {
+          "tag": "EF",
+          "value": null,
+          "meaning": "pending B=1 timer byte not reached"
+        },
+        {
+          "tag": "D1",
+          "value": null,
+          "meaning": "B=1 timer byte result not reached"
+        },
+        {
+          "tag": "EE",
+          "value": null,
+          "meaning": "pending mapped timer word not reached"
+        },
+        {
+          "tag": "D0",
+          "value": null,
+          "meaning": "mapped timer word result not reached"
+        },
+        {
+          "tag": "E9",
+          "value": null,
+          "meaning": "pending timer offset 0 not reached"
+        },
+        {
+          "tag": "D5",
+          "value": null,
+          "meaning": "timer offset 0 result not reached"
+        },
+        {
+          "tag": "EC",
+          "value": null,
+          "meaning": "pending GIC distributor not reached"
+        },
+        {
+          "tag": "D7",
+          "value": null,
+          "meaning": "GIC distributor result not reached"
+        },
+        {
+          "tag": "ED",
+          "value": null,
+          "meaning": "pending GCC not reached"
+        },
+        {
+          "tag": "D8",
+          "value": null,
+          "meaning": "GCC result not reached"
+        }
+      ],
+      "where_hang": "F9 GIC CPU page read pending at 40.77-40.83 s; watchdog dark at 67.63 s, 40.00 s after shim E0 at 27.63 s; DA did not appear.",
+      "last_marker": "F9",
+      "fault": "GIC CPU page read at PA 0x02002000 hung despite L1 0x80CA8001 and Strongly-ordered PTE 0x02002012; section read at PA 0x0200A008 succeeded with 0x0004765C; watchdog 40 s confirmed",
+      "not_checked": "DA, B=1 byte EF/D1, mapped word EE/D0, timer 0 E9/D5, GIC EC/D7, GCC ED/D8 not reached.",
+      "frame_sampling": "Text-only frame scan every frame through door ssh on 192.168.0.38 confirmed F1-F7, E0, C4, C2, CA, CB, EA, DC at 38.87-38.93 s, B9 at 39.37-39.43 s, BA at 39.87-39.93 s, BD at 40.40-40.43 s, F9 from 40.77 s, dark at 67.63 s; decoder threshold corrected to 55/65; no temp file, no local image read, no frames or sheets.",
+      "next": "Run 63 should read PA 0x02002000 offset 0 through the proven 1 MB section at VA 0xF0002000 with EA/DC markers, after printing the section descriptor and before any page-based GIC CPU read, to separate page mapping from a GIC CPU block hang."
+    },
+    "where_hang": "F9 GIC CPU page read pending at 40.77-40.83 s; watchdog dark at 67.63 s, 40.00 s after shim E0 at 27.63 s; DA did not appear.",
+    "last_marker": "F9",
+    "fault": "GIC CPU page read at PA 0x02002000 hung despite L1 0x80CA8001 and Strongly-ordered PTE 0x02002012; section read at PA 0x0200A008 succeeded with 0x0004765C; watchdog 40 s confirmed",
+    "not_checked": "DA, B=1 byte EF/D1, mapped word EE/D0, timer 0 E9/D5, GIC EC/D7, GCC ED/D8 not reached.",
+    "frame_sampling": "Text-only frame scan every frame through door ssh on 192.168.0.38 confirmed F1-F7, E0, C4, C2, CA, CB, EA, DC at 38.87-38.93 s, B9 at 39.37-39.43 s, BA at 39.87-39.93 s, BD at 40.40-40.43 s, F9 from 40.77 s, dark at 67.63 s; decoder threshold corrected to 55/65; no temp file, no local image read, no frames or sheets.",
+    "next": "Run 63 should read PA 0x02002000 offset 0 through the proven 1 MB section at VA 0xF0002000 with EA/DC markers, after printing the section descriptor and before any page-based GIC CPU read, to separate page mapping from a GIC CPU block hang.",
+    "prose_and_lifestream": "tools/prose_write.py calls family_prose_gate.rewrite for note and README paragraph; lifestream and collab refused --as juno as roster-row-absent, exit 1, recorded in data/run62/lifestream62.json; not retried."
   }
 }

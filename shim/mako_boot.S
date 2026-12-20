@@ -20,7 +20,7 @@ _start:
     mov     r1, #1
     str     r1, [r0, #0x38]
     movw    r1, #0x0000
-    movt    r1, #0x000a
+    movt    r1, #0x0014
     str     r1, [r0, #0x4c]
     str     r1, [r0, #0x5c]
     mov     r1, #1
