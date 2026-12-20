@@ -30,6 +30,8 @@ Run 67 (2026-12-20) raised the shim watchdog to 0x00FFFFFF, about 512 s, so a sl
 
 Run 68 (2026-12-20) mapped GCC a second time at VA 0xF0500000 with shared device descriptor 0x00900406 and printed both GCC descriptors A2 0x00900402 and CE 0x00900406 before four fault-caught reads. GCC offsets 0x000 and 0x2FC0 at both attributes all raised Data Abort FSR 5 (0xBAD00005), and D8 marked the region blocked with 0xB10C0000 at 77.33 s. Timer offset 0x08 returned 0x00128B1E and GIC returned 1. Timebase entry DA and ready DD were not reached. the boot stopped after D8 before timebase entry. The page route stays recorded debt. Full note: data/probes/2026-12-20-mako-gcc-two-offset-two-attribute-probe.md.
 
+Run 69 (2026-12-20) read the live L1 through the 0xE0000000 table section. At 47-48 s the alias was 0xE0088000, index 0xF00 read 0x02000406 and index 0xF01 read 0, but this was before the GCC fallback map, so the GCC slot after mapping is still unknown. TTBCR 2, TTBR0 and TTBR1 0x80C88018 show VA 0xF0100000 must walk through TTBR1 at base 0x80C88000. Marker 94 followed mako_gcc_probe, marker 96 followed mako_gic_dist_init and held to 89.97 s. 97-99 and timebase entry 9A, DA and DD were not reached. The four GCC reads ran again and still returned FSR 5, against the request to skip them. Full note: data/probes/2026-12-20-mako-live-l1-post-d8-gic-move-probe.md.
+
 ## Kernel board and sub-items
 
 The mako board lives in `sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c` and `.h`, is listed in

@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T08:13:19Z",
+  "at": "2026-12-20T08:35:33Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "gcc-section-translation-refused",
-  "detail": "Run 68: long watchdog 0x00FFFFFF kept. Page route unchanged and still debt: DFSR 7, DFAR 0xC00F5000. GCC mapped at 0xF0100000 with 0x00900402 (A2) and at 0xF0500000 with 0x00900406 (CE); both descriptors printed before four abort-caught reads. GCC offsets 0x000 and 0x2FC0 at both attributes all raised Data Abort FSR 5 (0xBAD00005). D8 marked blocked 0xB10C0000 at 77.33-89.97 s. Timer offset 0x08 D0 0x00128B1E; GIC D7 1. Timebase DA and DD not reached; boot stopped after D8 before timebase entry.",
+  "code": "post-d8-stop-before-timebase-entry",
+  "detail": "Run 69: long watchdog 0x00FFFFFF kept; page route debt DFSR 7 DFAR 0xC00F5000; table section VA 0xE0000000 -> PA 0x80C00000; live L1 alias 0xE0088000; index 0xF00 = 0x02000406 and index 0xF01 = 0 at 47-48 s before fallback GCC mapping; TTBCR 2, TTBR0/TTBR1 0x80C88018; four repeat GCC reads all 0xBAD00005; D8 0xB10C0000; marker 94 after probe; marker 96 after gic_dist_init held 79.27-89.97 s; 97-99, 9A, DA and DD not reached.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:cb8043b1a4944e627f6062a4542a4b7b42eaa42f832a7f163c22b543dfff278b",
-  "image_sha256": "49d2901063c9d14bfdbebb44fca89ea9ede2412519552ca86ffb3b77347a83ec",
+  "image_blake3": "blake3:e862839b2a7dc05ff1d92cfafe9e909bcf68a2cc2ded17134f18778aef507cec",
+  "image_sha256": "90f9f6a8aa0e8e01858912b9c52fb1e231fad4984dba1a2d7fcb1cb57bbc5f40",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:e9c1c4e7f038e4e9fd56e109e7ed1e75ae6ddf5076f5c63e0bcc3c72c1c3c122",
-  "kernel_sha256": "a0a525dcc6e5020f6678ab0ce0fc78e803a21d854854598c4fe66f61f5d8f7cb",
+  "kernel_blake3": "blake3:a53b98deafd53b82c88d7009cb54fdd3d5d1e4f424e5c9bb7fee7ce4d346d25e",
+  "kernel_sha256": "8c0f103e154b54456b7a48f736929f79351097669540b63eba79ff17af0f24cb",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9665376,
@@ -56,7 +56,7 @@
       "timeout_seconds": 20,
       "value": "0x000a0000"
     },
-    "observed": "E0 at 27.00-27.13 s; no dark after E0; D8 0xB10C0000 held 77.33-89.97 s; 0x00FFFFFF watchdog did not fire inside 90 s capture",
+    "observed": "E0 at 29.67-29.80 s; no dark after E0; marker 96 held 79.27-89.97 s; 0x00FFFFFF watchdog did not fire inside 90 s capture",
     "previous_run66": {
       "timeout_seconds": 40,
       "value": "0x00140000"
@@ -346,20 +346,13 @@
       "recovered": true
     }
   ],
-  "screen_observation": {
-    "observer": "Ala, sitting beside the phone",
-    "observation_source": "Ala, not a machine capture",
-    "attempt3_quote": "it went to fastboot then rebooted",
-    "attempt3_limit": "Ala says she was in the middle of a match when it happened and had to take her attention away at that exact moment, so kernel boot is not deconfirmed; that earlier view is not a continuous screen record.",
-    "attempt4_quote": "Showed the google logo and bootloader unlocked icon past fastboot, then rebooted to lineage",
-    "attempt4_description": "The screen left fastboot and showed the Google logo and bootloader unlocked icon, then the phone rebooted to Lineage; Ala reported no XNU text, no Apple logo and no panel-lit change."
-  },
+  "screen_observation": "Run 69 capture: marker 96 held 79.27-89.97 s; no 9A, DA or DD.",
   "usb_observation": {
-    "before": "mako adb device transport_id 33, sys.boot_completed=1",
+    "before": "mako adb device transport_id 34, sys.boot_completed=1 at 08:23:58Z",
     "fastboot": "01acf2a84f107762 fastboot",
-    "after_boot": "preflight adb transport_id 33; fastboot boot OKAY; probe waited 120 s and saw no adb; at 2026-12-20T08:14:02Z adb devices showed 01acf2a84f107762 transport_id 34, sys.boot_completed 1"
+    "after_boot": "adb returned after watchdog at 08:35:33Z, transport_id 35, sys.boot_completed=1"
   },
-  "final_state": "blocked at GCC section translation refusal; D8 blocked B10C0000; boot stopped after D8 before DA; phone returned to Android after 512 s watchdog",
+  "final_state": "blocked after marker 96 and before timebase_init entry 9A, DA and DD not reached; live L1 GCC slot read before fallback map; four GCC reads repeated",
   "image_layout_fixed": {
     "path": "build/mako-boot-test.img",
     "bytes": 9951232,
@@ -452,17 +445,17 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 46215,
-    "source_blake3": "blake3:c056ae1ce6a0c9213b0100d3762428befc4f8ccb16bf459129eab1e91b96231c",
-    "markers": "Run 68: GCC2 section 0xF0500000 0x00900406 (CE); four abort-caught GCC reads at offsets 0x000 and 0x2FC0 (D9, DE, DF, EB); D8 blocked sentinel 0xB10C0000 when all four refuse; timebase init from timer offset 0x08 (VA 0xF000A008) with DA and DD; page route unchanged debt.",
+    "source_bytes": 47183,
+    "source_blake3": "blake3:597081ff4ff3fc2bf886db6a8d101b4b7d1b3d7ad2d2cda42fdfcc0927fe9880",
+    "markers": "Run 69: live L1 alias 0x93; index 0xF00 0x91; index 0xF01 0x92; 0x94 after mako_gcc_probe; 0x95 before/0x96 after mako_gic_dist_init; 0x97/0x98/0x99 around GIC CPU writes; 0x9A timebase_init entry; gic_cpu_init moved after DD; D8 blocked kept; page route debt kept.",
     "build_host": "192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "a0a525dcc6e5020f6678ab0ce0fc78e803a21d854854598c4fe66f61f5d8f7cb",
-    "kernel_blake3": "blake3:e9c1c4e7f038e4e9fd56e109e7ed1e75ae6ddf5076f5c63e0bcc3c72c1c3c122",
-    "boot_image_sha256": "49d2901063c9d14bfdbebb44fca89ea9ede2412519552ca86ffb3b77347a83ec",
-    "boot_image_blake3": "blake3:cb8043b1a4944e627f6062a4542a4b7b42eaa42f832a7f163c22b543dfff278b",
+    "kernel_sha256": "8c0f103e154b54456b7a48f736929f79351097669540b63eba79ff17af0f24cb",
+    "kernel_blake3": "blake3:a53b98deafd53b82c88d7009cb54fdd3d5d1e4f424e5c9bb7fee7ce4d346d25e",
+    "boot_image_sha256": "90f9f6a8aa0e8e01858912b9c52fb1e231fad4984dba1a2d7fcb1cb57bbc5f40",
+    "boot_image_blake3": "blake3:e862839b2a7dc05ff1d92cfafe9e909bcf68a2cc2ded17134f18778aef507cec",
     "boot_image_bytes": 9967616,
-    "prior_attempt": "run67",
+    "prior_attempt": "run68",
     "run35": {
       "capture": "artifacts/obs/run35.mp4",
       "capture_bytes": 42546253,
@@ -976,7 +969,7 @@
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
     },
-    "boot_image_receipt_blake3": "blake3:33ee8425e81105e9cbee2ef14c3ab90310e94d0d7aa31d258b22f7c94043b23e",
+    "boot_image_receipt_blake3": "blake3:89da12b409e6939bfdded889f55dc275f96d1d0b60b4ec2afe24fe72dec7b81d",
     "run45": {
       "capture": "artifacts/obs/run45.mp4",
       "capture_bytes": 41880126,
@@ -3785,7 +3778,7 @@
         "receipt": "artifacts/receipts/gate-run.json"
       }
     },
-    "source_sha256": "f76f185de7c6680b29858babe706d27db765ebb42fe73f95271f00bf55e38d43",
+    "source_sha256": "3eb51a8d45f88dd675da424dc92bad491eeab7cead125e5d8dab51a0454f539f",
     "run68": {
       "capture": "artifacts/obs/run68.mp4",
       "capture_bytes": 41192761,
@@ -3856,6 +3849,123 @@
         "refusals": 0,
         "stdout_blake3": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
         "stdout_file": "data/run68/gate68-stdout.txt",
+        "receipt": "artifacts/receipts/gate-run.json"
+      }
+    },
+    "run69": {
+      "capture": "artifacts/obs/run69.mp4",
+      "capture_bytes": 41495572,
+      "capture_duration_s": 90,
+      "capture_sha256": "b30a5f180d33d61fad800fe283b338dfc6925d4ddfd418914e694562bf4c92dc",
+      "capture_blake3": "blake3:5c7c2219f64c15ddc6aa228087f82aeafc6df8dbc818bd50ecc268d0861b0c84",
+      "preboot": "artifacts/obs/run69-preboot.json",
+      "preboot_blake3": "blake3:dc216e72862d38ece5dd01faa7602d550e7362f99b2e11ee089c0aa9050149de",
+      "grids": [
+        {
+          "tag": "B0",
+          "value": "0x00000002",
+          "meaning": "TTBCR at 40.03-40.13 s"
+        },
+        {
+          "tag": "A5",
+          "value": "0x80C88018",
+          "meaning": "TTBR0 at 40.60-40.67 s"
+        },
+        {
+          "tag": "A6",
+          "value": "0x80C88018",
+          "meaning": "TTBR1 at 40.73-41.23 s"
+        },
+        {
+          "tag": "A7",
+          "value": "0x80C88000",
+          "meaning": "live_base at 41.70-41.73 s"
+        },
+        {
+          "tag": "93",
+          "value": "0xE0088000",
+          "meaning": "live L1 alias through 0xE0000000 table section at 47.53-47.60 s"
+        },
+        {
+          "tag": "91",
+          "value": "0x02000406",
+          "meaning": "live L1 index 0xF00 * 4 at 48.00-48.10 s"
+        },
+        {
+          "tag": "92",
+          "value": "0x00000000",
+          "meaning": "live L1 index 0xF01 * 4 at 48.57-48.63 s, before fallback GCC map"
+        },
+        {
+          "tag": "A2",
+          "value": "0x00900402",
+          "meaning": "pmap_l1_entry_for_va GCC descriptor at 71.03-71.10 s"
+        },
+        {
+          "tag": "CE",
+          "value": "0x00900406",
+          "meaning": "pmap_l1_entry_for_va GCC shared descriptor at 71.63-71.70 s"
+        },
+        {
+          "tag": "D9",
+          "value": "0xBAD00005",
+          "meaning": "repeat GCC read FSR 5 at 73.23-73.30 s"
+        },
+        {
+          "tag": "DE",
+          "value": "0xBAD00005",
+          "meaning": "repeat GCC read FSR 5 at 74.83-74.90 s"
+        },
+        {
+          "tag": "DF",
+          "value": "0xBAD00005",
+          "meaning": "repeat GCC read FSR 5 at 76.43-76.50 s"
+        },
+        {
+          "tag": "EB",
+          "value": "0xBAD00005",
+          "meaning": "repeat GCC read FSR 5 at 78.03-78.10 s"
+        },
+        {
+          "tag": "D8",
+          "value": "0xB10C0000",
+          "meaning": "blocked sentinel at 78.67-78.73 s"
+        },
+        {
+          "tag": "94",
+          "value": "0x00000001",
+          "meaning": "after mako_gcc_probe returns at 79.17-79.23 s"
+        },
+        {
+          "tag": "96",
+          "value": "0x00000001",
+          "meaning": "after mako_gic_dist_init held 79.27-89.97 s; last marker"
+        },
+        {
+          "tag": "D0",
+          "value": "0x0011DA6E",
+          "meaning": "timer count offset 0x08 at 67.70-67.77 s"
+        },
+        {
+          "tag": "D7",
+          "value": "0x00000001",
+          "meaning": "GIC word offset 0x000 at 69.77-69.83 s"
+        }
+      ],
+      "where_hang": "Marker 96 held 79.27-89.97 s (322 frames); no 97,98,99,9A,DA,DD; 512 s watchdog did not fire in 90 s capture.",
+      "last_marker": "96",
+      "fault": "All four repeat GCC reads raised FSR 5 (0xBAD00005); they should not have been run per run 69 request.",
+      "correction": "Live L1 index 0xF01 read at 47-48 s before fallback GCC map at 63-71 s; 92=0 does not settle post-map slot.",
+      "not_checked": "Post-map live L1 GCC slot; why GCC reads fault; block vs dead; why stop after 96 before 9A; whether GIC CPU writes succeed; DA/DD not reached.",
+      "frame_sampling": "Text-only frame scan every frame through door ssh on capture host; decoder data/run69/decode69.py; full decode data/run69/decode69-output.txt; no temp file.",
+      "next": "Run 70 bypass GCC reads, keep D8; read live L1 after fallback map; add markers between 96 and 9A; if ml_set_interrupts_enabled is stop restore after timer; if caller does not reach timebase_init call it after 96; keep watchdog, mappings, page route debt and GIC CPU markers after DD.",
+      "phone_check": "At 08:35:33Z after watchdog window adb showed 01acf2a84f107762 transport_id 35 and sys.boot_completed 1.",
+      "gate": {
+        "exit": 0,
+        "checks": 12,
+        "refusals": 0,
+        "stdout_blake3": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
+        "stdout_file": "data/run69/gate69-stdout.txt",
         "receipt": "artifacts/receipts/gate-run.json"
       }
     }

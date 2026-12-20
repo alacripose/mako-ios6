@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T08:14:34+00:00",
+  "at": "2026-12-20T08:36:21+00:00",
   "device": "mako",
   "stages": [
     {
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "gcc-section-translation-refused",
-      "detail": "Run 68: long watchdog 0x00FFFFFF kept. Page route unchanged and still debt: DFSR 7, DFAR 0xC00F5000. GCC mapped at 0xF0100000 with 0x00900402 (A2) and at 0xF0500000 with 0x00900406 (CE); both descriptors printed before four abort-caught reads. GCC offsets 0x000 and 0x2FC0 at both attributes all raised Data Abort FSR 5 (0xBAD00005). D8 marked blocked 0xB10C0000 at 77.33-89.97 s. Timer offset 0x08 D0 0x00128B1E; GIC D7 1. Timebase DA and DD not reached; boot stopped after D8 before timebase entry.",
+      "code": "post-d8-stop-before-timebase-entry",
+      "detail": "Run 69: long watchdog 0x00FFFFFF kept; page route debt DFSR 7 DFAR 0xC00F5000; table section VA 0xE0000000 -> PA 0x80C00000; live L1 alias 0xE0088000; index 0xF00 = 0x02000406 and index 0xF01 = 0 at 47-48 s before fallback GCC mapping; TTBCR 2, TTBR0/TTBR1 0x80C88018; four repeat GCC reads all 0xBAD00005; D8 0xB10C0000; marker 94 after probe; marker 96 after gic_dist_init held 79.27-89.97 s; 97-99, 9A, DA and DD not reached.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]

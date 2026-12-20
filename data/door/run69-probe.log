@@ -1,0 +1,12 @@
+adb-preflight held=true ok=true transport_id=34
+capture-start held=true file=/home/ala/mako-run69.mp4 seconds=90
+adb-reboot-bootloader held=true
+fastboot-wait held=true serial=01acf2a84f107762 fastboot
+before-fastboot-boot growing=true a_size=12582960 b_size=13369392
+preboot-evidence-final held=true path=artifacts/obs/run69-preboot.json bytes=682 blake3=dc216e72862d38ece5dd01faa7602d550e7362f99b2e11ee089c0aa9050149de
+fastboot-boot held=true
+android-return backOk=false after 120 s; captureFinished=true
+ffprobe duration=90.000000 size=41495572
+pull bytes=41495572 blake3=5c7c2219f64c15ddc6aa228087f82aeafc6df8dbc818bd50ecc268d0861b0c84
+final ok=false bootOk=true backOk=false captureFinished=true pulled=41495572
+probe_exit=1
