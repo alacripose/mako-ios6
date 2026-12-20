@@ -1,0 +1,29 @@
+{
+  "schema": "mako.prepared-not-booted/1",
+  "at": "2026-12-20T11:26:36.251Z",
+  "run": 74,
+  "state": "prepared-not-booted",
+  "code": "phone-absent-before-boot",
+  "booted": false,
+  "capture": false,
+  "detail": "Run 74 kernel and boot image built on Debian 192.168.0.15 and written back. Phone was absent from adb and fastboot at 11:10:16.964Z and rechecks 11:23:46.752Z, 11:23:56.944Z and 11:24:12.136Z. fastboot boot was not run. No capture, no frames and no marker readback.",
+  "kernel": "build/kernelcache.mako",
+  "kernel_bytes": 9665892,
+  "kernel_sha256": "91add39b4ef63c1b5170c424582cd642bb81ea51562f16e728462642c16f6847",
+  "kernel_blake3": "blake3:784bd072649bc14ead05236cbe5dabc432f4812071a85f6c8f03808996cf9f04",
+  "image": "build/mako-boot-test.img",
+  "image_bytes": 9967616,
+  "image_sha256": "7b000d24ac3ad9f7e18d850c96811f712f0150202a057682b0e8f067e8c9a808",
+  "image_blake3": "blake3:c0bf3ee31540529d0054304bbf2fbc2fee4b628e52eae86dd667207d71a2764b",
+  "boot_image_receipt": "artifacts/receipts/boot-image-run74.json",
+  "cmdline": "console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug",
+  "cmdline_contains_no_cache": false,
+  "bootloader_receipt_untouched": "artifacts/receipts/fastboot-status.json",
+  "bootloader_receipt_blake3": "blake3:89fe3bacad79e8cfc6588d7873603485ac5779d6d533eeb794c3eb1fd3353a51",
+  "phone_preflight": "data/run74/phone-preflight.json",
+  "lifestream_refusal": {
+    "at": "2026-12-20T11:25:27.850Z",
+    "refusal": "roster-row-absent",
+    "record": "data/run74/lifestream74.json"
+  }
+}

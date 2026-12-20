@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-20T11:25:27.850Z",
+  "lifestream": {
+    "exit": 1,
+    "stdout": "{\n  \"detail\": \"roster identity \\\"juno\\\" was refused\",\n  \"held\": false,\n  \"refusal\": \"roster-row-absent\",\n  \"route\": \"lifestream\"\n}\n",
+    "stderr": ""
+  },
+  "collab": {
+    "exit": 1,
+    "stdout": "{\n  \"detail\": \"roster identity \\\"juno\\\" was refused\",\n  \"held\": false,\n  \"refusal\": \"roster-row-absent\",\n  \"route\": \"collab\"\n}\n",
+    "stderr": ""
+  }
+}
