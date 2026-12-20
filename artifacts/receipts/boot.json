@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T04:40:21Z",
+  "at": "2026-12-20T04:58:57Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "single-timer-map-b1-byte0b-hang-prrr-zero",
-  "detail": "Run 59 kept UART control read first (C4 and E8/D6), then read PRRR (C5 0x00000000) and NMRR (C6 0x00000000) before any timer map. The timer page was mapped once only with TEX=0 C=0 B=1: C8 attr 4, C9 VA 0xC00F5000, D3/A3 PTE 0x0200A016, A4 VA 0xC00F5000. No plain or alias timer map existed. E8 0xFFFFFFFF at 35.90-36.00 s, D6 0x00000000 at 36.57-36.60 s. EF 0xFFFFFFFF held 42.40-46.83 s, dark 46.83 s, D1 never appeared: B=1 timer offset 0x0B byte read hung on the single map. Not reached: existing kernel GIC CPU page F9/DA, mapped timer offset 0x08 word EE/D0, timer offset 0 E9/D5, GIC distributor EC/D7, GCC ED/D8. Reading: aliasing is not required for the hang; PRRR and NMRR are zero so the descriptor TEX/C/B bits do not select distinct memory types on this boot. Android returned.",
+  "code": "existing-gic-cpu-page-hang-tre-clear",
+  "detail": "Run 60 read UART control first (C4 0x00000000, E8 0xFFFFFFFF, D6 0x00000000), then SCTLR 0x00C55879 and TRE bit 28 0x00000000, then PRRR 0x00000000 and NMRR 0x00000000. Run 59 single 4 KB timer map remained: C8 attr 4, C9 VA 0xC00F5000, D3/A3 PTE 0x0200A016, A4 VA 0xC00F5000; UART A0 0x16340012, GIC A1 0x02000012, GCC A2 0x00900012. F9 pending existing kernel GIC CPU page offset 0 read held 42.13-45.93 s, dark 45.93 s, DA never appeared: existing kernel GIC CPU page read through mako_gic_cpu_base hung. Not reached: 1 MB section map C2/CA/CB, section timer read EA/DC, B=1 byte EF/D1, mapped timer word EE/D0, timer 0 E9/D5, GIC EC/D7, GCC ED/D8. Reading: SCTLR TRE bit 28 is clear, so PRRR is not used and page bits are read directly; PRRR zero does not collapse maps. Hang is not limited to the timer page. Android returned.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:e439a561e1773ce2f5101d037921fc6336ded1211acb9b3378862bde3a7c95b8",
-  "image_sha256": "44e0276296d290d5fbadc105e0e73fafbf653fbec05bd21b596525a95888b1bc",
+  "image_blake3": "blake3:f438937a6e431206d4ae5142da149e38e18a63673e202bb21994ac9e20fb18ed",
+  "image_sha256": "f4ee73236e75a3280f5431f8d5f5d03aab1816e78eb6ce45df84affa1e8b8c2b",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:8b62573a57af128d5d9196f636ef52785ffb259269ed0728879cd8a6a7c5a7d5",
-  "kernel_sha256": "9fa32492de338ad5103c8ea35462e96d0278ce216cb8ba26190ae4f3e1390904",
+  "kernel_blake3": "blake3:fb8ce0eccfa1988f7c05c1148449ab8f2bcb7e8f25c0ae782950107ab93fa177",
+  "kernel_sha256": "85ff88d530ffc7b71fca425df81b452bf04e73e28bbe96ebe41863adb7c7848a",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -448,29 +448,17 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 34614,
-    "source_blake3": "blake3:5f543db113f876d9de1e553d121e8b9a8fb392e8fc16e3fc175eb9c26a0489a6",
+    "source_bytes": 36640,
+    "source_blake3": "blake3:64d50cfd34eedc1d2629f3d550ff6489b24fc23653fd0ba3f2b5db656b8d31de",
     "markers": "GIC path markers M17-M21 and M23-M39 unique; M36 before the timer control read at 0x0200A000 offset 0x000, M37 after it and grid 0xB5; M38 before the distributor read at 0x02000000 offset 0x000, M39 after it and grid 0xB6; GCC and CPU interface reads are not in this boot; pe_armsupport.c keeps M15, M16 and M22",
-    "build_host": "Debian 192.168.0.15",
+    "build_host": "192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "edc12869bc3e936c77af8dc918f1f4a2c9c47605baf758e11a7184b87a1397cc",
-    "kernel_blake3": "blake3:230f741308c769f60d5931e8cb90639e186a9c1f9415b1ffa27a80049d744d56",
-    "boot_image_sha256": "bbcbaa3d5f24bfda62a40914b3733610e4f8943fd57ec2e1c358c18b16868dee",
-    "boot_image_blake3": "blake3:25e5eb424956f7ad6ffb5bedcf1ec1235c68d225622ed6dcce4a65856b90632d",
+    "kernel_sha256": "85ff88d530ffc7b71fca425df81b452bf04e73e28bbe96ebe41863adb7c7848a",
+    "kernel_blake3": "blake3:fb8ce0eccfa1988f7c05c1148449ab8f2bcb7e8f25c0ae782950107ab93fa177",
+    "boot_image_sha256": "f4ee73236e75a3280f5431f8d5f5d03aab1816e78eb6ce45df84affa1e8b8c2b",
+    "boot_image_blake3": "blake3:f438937a6e431206d4ae5142da149e38e18a63673e202bb21994ac9e20fb18ed",
     "boot_image_bytes": 9963520,
-    "prior_attempt": {
-      "run": 43,
-      "shim": "shim/mako_boot.S",
-      "shim_sha256": "2a5b1e5bcf8905a17a97a69caf601d1941dcc9987c4f3d8aa0e6ec13df69d4a2",
-      "shim_blake3": "blake3:7cc47fa492dee223b5388a0028d4679b8fca2e8a9ff33a516d4d8b365f8e956f",
-      "kernel_sha256": "53cdeca29d510a97f93274c52462281c2c57280b1b77ca252e98e4c237124f7e",
-      "kernel_blake3": "blake3:9d031a1941d7ca7a5c472f0c1622ddd0fd473ce3c32f63b33bcc63d275a4a8df",
-      "boot_image_sha256": "ebae639e6da83b4326b98a404c8c1c80def93f84ec76689704f5e4a4e00ada2e",
-      "boot_image_blake3": "blake3:2cde19afbc9c0bd5e2772f66cb2339bdcef507b5cbaa8725513e10d8e048ff00",
-      "source_blake3": "blake3:023569b585afca5223e940addd3d10d993e821a0f6e63619980f392b6b57d704",
-      "capture": "artifacts/obs/run43.mp4",
-      "capture_blake3": "blake3:bc203a080c0c8a71f2aecd8546aa419374fd5e84fa41c8ec920f8d97be7cf5b1"
-    },
+    "prior_attempt": "run59",
     "run35": {
       "capture": "artifacts/obs/run35.mp4",
       "capture_bytes": 42546253,
@@ -984,7 +972,7 @@
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
     },
-    "boot_image_receipt_blake3": "b214e7ff4d799ca2342302a1192dbccd409d39aeb05c331ecb2557078546e1bb",
+    "boot_image_receipt_blake3": "5460e0c0d1cd956e2fc369285676a02759ea8744add76c8818e56edbb14c2204",
     "run45": {
       "capture": "artifacts/obs/run45.mp4",
       "capture_bytes": 41880126,
@@ -2381,6 +2369,185 @@
       "not_checked": "Existing kernel GIC CPU page, mapped timer word 0x08, timer 0, GIC distributor and GCC not reached. Exact memory type selected by PRRR zero not proven here.",
       "frame_sampling": "Text-only frame scan every frame 34.8-43.2 s over ssh confirmed C4, E8, D6 0x00000000 at 36.57-36.60 s, C5 0, C6 0, C8 4, C9 0xC00F5000, D3/A3 0x0200A016, A4 0xC00F5000, EF from 42.40 s.",
       "next": "Run 60 should test the existing kernel GIC CPU page read and the B=1 word read only after moving the byte read out of the way, or set PRRR/NMRR to a chosen remap and test one timer map."
+    },
+    "run60": {
+      "capture": "artifacts/obs/run60.mp4",
+      "capture_bytes": 38134895,
+      "capture_duration_s": 75,
+      "capture_sha256": "bcaabc196dd5f451f2dcde566e2eba03560f88e35af4ae63123df8f64b0bbf3c",
+      "capture_blake3": "blake3:26250e2dfb19871fe6f0700abd40fd70715dfebbbc6e6a3e815a2d6b6c45f092",
+      "preboot": "artifacts/obs/run60-preboot.json",
+      "preboot_blake3": "blake3:506fa8ce8969eee53464056050f2cbd5d0ec350f396c5fa1f394c179f03b5c6b",
+      "marker_sequence": "Shim F1 0x0000158F, F2 0x0022B2E7, F3 0x000078D2, F4 0x0072924A, F5 1, F6 1, F7 0x01000101. C4 0, E8 0xFFFFFFFF, D6 0x00000000, C0 SCTLR 0x00C55879, C1 TRE bit 0x00000000, C5 PRRR 0, C6 NMRR 0, single timer map C8 4, C9 0xC00F5000, D3/A3 0x0200A016, A4 0xC00F5000, A0 0x16340012, A1 0x02000012, A2 0x00900012, F9 0xFFFFFFFF held 42.13-45.93 s, dark 45.93 s, no DA. Section map and later reads not reached.",
+      "grids": [
+        {
+          "tag": "C4",
+          "value": "0x00000000",
+          "meaning": "UART control raw read at 34.40-34.47 s"
+        },
+        {
+          "tag": "E8",
+          "value": "0xFFFFFFFF",
+          "meaning": "pending UART offset 0 at 34.87-34.93 s"
+        },
+        {
+          "tag": "D6",
+          "value": "0x00000000",
+          "meaning": "UART offset 0 result at 35.37-35.43 s"
+        },
+        {
+          "tag": "C0",
+          "value": "0x00C55879",
+          "meaning": "SCTLR read with mrc p15, 0, r0, c1, 0, 0 at 35.83-35.90 s"
+        },
+        {
+          "tag": "C1",
+          "value": "0x00000000",
+          "meaning": "SCTLR bit 28 TRE mask - TRE clear at 36.33-36.37 s"
+        },
+        {
+          "tag": "C5",
+          "value": "0x00000000",
+          "meaning": "PRRR read with mrc p15, 0, r0, c10, c2, 0"
+        },
+        {
+          "tag": "C6",
+          "value": "0x00000000",
+          "meaning": "NMRR read with mrc p15, 0, r0, c10, c2, 1"
+        },
+        {
+          "tag": "C8",
+          "value": "0x00000004",
+          "meaning": "single timer map attr TEX=0 C=0 B=1"
+        },
+        {
+          "tag": "C9",
+          "value": "0xC00F5000",
+          "meaning": "single timer VA"
+        },
+        {
+          "tag": "D3",
+          "value": "0x0200A016",
+          "meaning": "single timer PTE"
+        },
+        {
+          "tag": "A3",
+          "value": "0x0200A016",
+          "meaning": "single timer PTE"
+        },
+        {
+          "tag": "A4",
+          "value": "0xC00F5000",
+          "meaning": "single timer VA"
+        },
+        {
+          "tag": "A0",
+          "value": "0x16340012",
+          "meaning": "UART PTE"
+        },
+        {
+          "tag": "A1",
+          "value": "0x02000012",
+          "meaning": "GIC distributor PTE"
+        },
+        {
+          "tag": "A2",
+          "value": "0x00900012",
+          "meaning": "GCC PTE"
+        },
+        {
+          "tag": "F9",
+          "value": "0xFFFFFFFF",
+          "meaning": "pending existing kernel GIC CPU page offset 0 read; held 42.13-45.93 s, so hung"
+        },
+        {
+          "tag": "DA",
+          "value": null,
+          "meaning": "existing GIC CPU page result absent"
+        },
+        {
+          "tag": "C2",
+          "value": null,
+          "meaning": "1 MB section old L1 entry not reached"
+        },
+        {
+          "tag": "CA",
+          "value": null,
+          "meaning": "1 MB section descriptor not reached"
+        },
+        {
+          "tag": "CB",
+          "value": null,
+          "meaning": "1 MB section VA not reached"
+        },
+        {
+          "tag": "EA",
+          "value": null,
+          "meaning": "pending section timer offset 0x08 read not reached"
+        },
+        {
+          "tag": "DC",
+          "value": null,
+          "meaning": "section timer offset 0x08 result not reached"
+        },
+        {
+          "tag": "EF",
+          "value": null,
+          "meaning": "pending B=1 timer offset 0x0B byte read not reached"
+        },
+        {
+          "tag": "D1",
+          "value": null,
+          "meaning": "B=1 timer offset 0x0B byte result not reached"
+        },
+        {
+          "tag": "EE",
+          "value": null,
+          "meaning": "pending mapped timer offset 0x08 word not reached"
+        },
+        {
+          "tag": "D0",
+          "value": null,
+          "meaning": "mapped timer offset 0x08 result not reached"
+        },
+        {
+          "tag": "E9",
+          "value": null,
+          "meaning": "pending timer 0 not reached"
+        },
+        {
+          "tag": "D5",
+          "value": null,
+          "meaning": "timer 0 result not reached"
+        },
+        {
+          "tag": "EC",
+          "value": null,
+          "meaning": "pending GIC not reached"
+        },
+        {
+          "tag": "D7",
+          "value": null,
+          "meaning": "GIC result not reached"
+        },
+        {
+          "tag": "ED",
+          "value": null,
+          "meaning": "pending GCC not reached"
+        },
+        {
+          "tag": "D8",
+          "value": null,
+          "meaning": "GCC result not reached"
+        }
+      ],
+      "where_hang": "Pending label F9 for existing kernel GIC CPU page offset 0 read held 42.13-45.93 s; DA never appeared.",
+      "last_marker": "F9",
+      "fault": "existing kernel GIC CPU page offset 0 read through mako_gic_cpu_base hangs while UART answers; SCTLR TRE clear and PRRR/NMRR zero",
+      "prose_and_lifestream": "prose-fundamentals tools holds only gate and rules, no writer script; rules applied and gate run. Lifestream refused --as juno as roster-row-absent; recorded as door answer and not retried.",
+      "not_checked": "1 MB section map, section timer offset 0x08 read, B=1 timer byte, mapped timer word, timer 0, GIC distributor and GCC not reached.",
+      "frame_sampling": "Text-only frame scan every frame 34.2-43.0 s over ssh confirmed C4, E8, D6 0x00000000, C0 0x00C55879 at 35.83-35.90 s, C1 0, C5 0, C6 0, F9 0xFFFFFFFF from 42.13 s; dark at 45.93 s.",
+      "next": "Run 61 should test one 1 MB section timer map before the existing GIC CPU page read, so the section path is reached; TRE clear already rules out PRRR remap collapse."
     }
   }
 }
