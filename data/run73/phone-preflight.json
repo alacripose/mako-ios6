@@ -1,0 +1,22 @@
+{
+  "schema": "mako.run73.phone-preflight/1",
+  "run": 73,
+  "ticket": "T-MAKO-0001",
+  "checked_at": "2026-12-20T10:44:33.272Z",
+  "adb": {
+    "held": true,
+    "refusal": null,
+    "stdout": "List of devices attached\r\n\r\n",
+    "stderr": "",
+    "device_present": false
+  },
+  "fastboot": {
+    "held": true,
+    "refusal": null,
+    "stdout": "",
+    "stderr": "",
+    "device_present": false
+  },
+  "decision": "stop-before-edit",
+  "detail": "Phone absent from Windows adb and fastboot. No source edit, build, boot or capture in run 73."
+}
