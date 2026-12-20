@@ -60,6 +60,56 @@ _start:
     mov     r0, #0xC0
     bl      paint_grid
 
+    /* Run 49 clock/power reads with the MMU off. Reload r4 before every read
+     * because paint_grid clobbers r4-r11. Hold each grid for the camera. */
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0x08]
+    mov     r0, #0xE0
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0x0c]
+    mov     r0, #0xE1
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0x88]
+    mov     r0, #0xE2
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0208
+    ldr     r1, [r4, #0x34]
+    mov     r0, #0xE3
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0208
+    ldr     r1, [r4, #0x2c]
+    mov     r0, #0xE4
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0208
+    ldr     r1, [r4, #0x28]
+    mov     r0, #0xE5
+    bl      paint_grid
+    bl      hold_long
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0x08]
+    mov     r0, #0xE6
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0208
+    ldr     r1, [r4, #0x28]
+    mov     r0, #0xE7
+    bl      paint_grid
+    bl      hold_grid
     movw    r4, #0x0000
     movt    r4, #0x0090
     ldr     r1, [r4, #0]
@@ -203,6 +253,22 @@ byte_loop:
     sub     r1, r1, #1
     b       byte_loop
 fill_done:
+    bx      lr
+
+/* hold_grid: about 0.1-0.2 s; hold_long: about 0.4-0.8 s. */
+hold_grid:
+    movw    r7, #0x0000
+    movt    r7, #0x0400
+hold_grid_loop:
+    subs    r7, r7, #1
+    bne     hold_grid_loop
+    bx      lr
+hold_long:
+    movw    r7, #0x0000
+    movt    r7, #0x1000
+hold_long_loop:
+    subs    r7, r7, #1
+    bne     hold_long_loop
     bx      lr
 
 /* paint_grid(r0=tag, r1=value): 5 rows by 8 columns of 96x256 pixel cells.

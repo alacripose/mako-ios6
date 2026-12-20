@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T00:15:28Z",
+  "at": "2026-12-20T00:32:07Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "shareable-timer-read-still-hangs",
-  "detail": "The door verified the run 47 capture before boot. The mapped UART control read gave 0x00000000 (C4). Device type 0x00000400 (C8), fresh VA 0xC00F5000 (C9), live L2 PTE 0x0200A412 (D3: valid, AP=PRW, S=1). Second UART control read 0x00000000 (D1). Then M36 held 38.20-51.10 s and grid D2 did not appear: the mapped timer read at the S=1 mapping hung. Dark at 51.13 s was the watchdog reset about 20 s after the shim start. The device tree record does not explain it: timer@200a000 has no disabled status, uses fixed 32768 Hz sleep_clk, and has no gate or power domain.",
+  "code": "timer-disabled-mapped-timer-read-hang",
+  "detail": "Run 48 and run 49 measured the timer clock path and the plain S=0 AP=PRW map. Run 48 had a shim r4 clobber bug; run 49 fixed it. Run 49 MMU-off grids: GPT_COUNT 0x00000000 (E0), GPT_ENABLE 0x00000000 (E1), SPSS_TIMER_STATUS 0x01000000 (E2), DGT_CLK_CTL 0x00000003 (E3), DGT_ENABLE 0x00000000 (E4), DGT_COUNT 0x00000000 (E5); after hold GPT_COUNT 0x00000000 (E6), DGT_COUNT 0x00000000 (E7). Kernel: UART 0x00000000 (C4), type 0x00000000 (C8), VA 0xC00F5000 (C9), live PTE 0x0200A012 (D3: valid, AP=PRW, S=0), second UART 0x00000000 (D1). M36 held 34.87-46.07 s, no D2, dark 46.07 s. Both timer enables are 0; DGT clock divider is already 3. Android returned.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:e84e9937c08a0a29434ba053a770214af7ca25f1b6801b6081750ce908778aa8",
-  "image_sha256": "f0d47c6bff0db5ee0214e812ccd18d3476b66a6b7a8610a85badd0314f5e5a77",
+  "image_blake3": "blake3:9f6f24bb70fc3171c32020236c8dffa7d86867c700362423b623405fd0563428",
+  "image_sha256": "3593cc17cd13285bff1125249a872c4d46bdd73066fb465de40acf7ebbde0e6f",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:9471f25a482d2ae37e95d423647f6e006441be3db49fff78ca5464eb96bdfb80",
-  "kernel_sha256": "893dfd4ca88210d6b3847c5cda0a6c18a6ce083d1d14cf34c659ba48266bcfd3",
+  "kernel_blake3": "blake3:b4a5cf67efe9c2c0b7cf3e84b3ae74ced6b08937bd8a74c253e5f6ca010d8af8",
+  "kernel_sha256": "bc6a9d1cf8223b863a62d699db3262d2f238771e3b31516d9b38133663b39f0a",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -448,15 +448,15 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 33048,
-    "source_blake3": "blake3:3a502bb69ccba8e1f8c81e8501dc968c1a59047351e6729d2dea4b6a597aa4ea",
+    "source_bytes": 33051,
+    "source_blake3": "blake3:91e8fc8ee4500da7765e1d9d9be4e8f600684d87b2fef8b87f0b31fc75c6d92a",
     "markers": "GIC path markers M17-M21 and M23-M39 unique; M36 before the timer control read at 0x0200A000 offset 0x000, M37 after it and grid 0xB5; M38 before the distributor read at 0x02000000 offset 0x000, M39 after it and grid 0xB6; GCC and CPU interface reads are not in this boot; pe_armsupport.c keeps M15, M16 and M22",
     "build_host": "Debian 192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "893dfd4ca88210d6b3847c5cda0a6c18a6ce083d1d14cf34c659ba48266bcfd3",
-    "kernel_blake3": "9471f25a482d2ae37e95d423647f6e006441be3db49fff78ca5464eb96bdfb80",
-    "boot_image_sha256": "f0d47c6bff0db5ee0214e812ccd18d3476b66a6b7a8610a85badd0314f5e5a77",
-    "boot_image_blake3": "e84e9937c08a0a29434ba053a770214af7ca25f1b6801b6081750ce908778aa8",
+    "kernel_sha256": "bc6a9d1cf8223b863a62d699db3262d2f238771e3b31516d9b38133663b39f0a",
+    "kernel_blake3": "b4a5cf67efe9c2c0b7cf3e84b3ae74ced6b08937bd8a74c253e5f6ca010d8af8",
+    "boot_image_sha256": "3593cc17cd13285bff1125249a872c4d46bdd73066fb465de40acf7ebbde0e6f",
+    "boot_image_blake3": "9f6f24bb70fc3171c32020236c8dffa7d86867c700362423b623405fd0563428",
     "boot_image_bytes": 9963520,
     "prior_attempt": {
       "run": 43,
@@ -984,7 +984,7 @@
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
     },
-    "boot_image_receipt_blake3": "c1214ab47a723c1c743307d003b213a2a7b23c76c20173ad3f2a3ea1bcb48724",
+    "boot_image_receipt_blake3": "0bc92fd22193a490b21545fd605694de40899d328053bc97f41dd51c8a4374d6",
     "run45": {
       "capture": "artifacts/obs/run45.mp4",
       "capture_bytes": 41880126,
@@ -1159,6 +1159,114 @@
       "correction": "pmap_map_device_attr mask changed from 0x1FC (cleared AP bits 5:4) to 0x5CC (TEX 8:6, C 3, B 2, S 10, AP kept).",
       "evidence_route": "Text-only pixel sampling through door debian-run ssh on capture host 192.168.0.38 with the 180 degree rotation applied; no local image read, no frames or sheets.",
       "next": "Check the timer block clock and power path and the default S=0 AP=PRW map with a PTE readback; S=1 alone is ruled out."
+    },
+    "run48": {
+      "capture": "artifacts/obs/run48.mp4",
+      "capture_bytes": 41539204,
+      "capture_duration_s": 75,
+      "capture_sha256": "41ec270f04a9d3eaccde19ec113003c5da2f2e2a3f656a13f5019324f9a107f5",
+      "capture_blake3": "blake3:963080c569d3da166aaf5b0d53d7ba1e00bac4f1d2d84630618a87b7342e3751",
+      "preboot": "artifacts/obs/run48-preboot.json",
+      "preboot_blake3": "blake3:6e4030e81bccaa6e523a4b2160691a0015600d193223a1498e8ca8e8164deb31",
+      "shim_sha256": "1bfc5b3440a2fe956363e363ccb253cd80a8a4ecf944e2f377771f84a29d2d4a",
+      "shim_blake3": "blake3:0c806c370940ae08d85ba488febb4392116ce1a4a1d196e351e344e3b07dffef",
+      "image_sha256": "969684c981f65184ad17ab951a95cb644387d56779c6ad612efb1b86e4ac782d",
+      "image_blake3": "blake3:0b89a3fa1fef54c914acff01362208cf67d2da3663f6f7620297b7a6beb38087",
+      "marker_sequence": "Shim valid E0 GPT_COUNT 0x00000000 (26.60-26.83 s), E3 DGT_CLK_CTL 0x00000003 (27.57-27.80 s), E6 GPT_COUNT 0x00000000 (28.47-28.70 s), E7 DGT_COUNT 0x00000000 (28.73-29.00 s). E1/E2/E4/E5 invalid because paint_grid clobbered r4. Kernel C4 UART 0x00000000, C8 type 0x00000000, C9 VA 0xC00F5000, D3 PTE 0x0200A012, D1 UART 0x00000000, M36 36.80-45.90 s, dark 45.90 s, no D2.",
+      "status": "partial: shim r4 clobber bug invalidated E1/E2/E4/E5; corrected in run 49"
+    },
+    "run49": {
+      "capture": "artifacts/obs/run49.mp4",
+      "capture_bytes": 40526066,
+      "capture_duration_s": 75,
+      "capture_sha256": "2aab5bf6bc7e0f7fdcf3e667eb09e7d521c8060ed157961aa962cb1e37774959",
+      "capture_blake3": "blake3:80afd902b0082ca3689848e27bd0b2632a3361a6b5df5457cbcc98e0dc50c9bc",
+      "preboot": "artifacts/obs/run49-preboot.json",
+      "preboot_blake3": "blake3:1a2be5d6911cc987a2a16232218219dd5fe4382ac899b279388e50f9b0a74902",
+      "shim_sha256": "01c6fae752ac55fa9578075f7a2eee16ae4dfd3e6dffda60c686c55fc823dd53",
+      "shim_blake3": "blake3:5177f123a66c0e2981559aa9ae5793cc942b2e8385942aeabc7f7eacee68df03",
+      "marker_sequence": "Shim E0 GPT_COUNT 0x00000000, E1 GPT_ENABLE 0x00000000, E2 SPSS_TIMER_STATUS 0x01000000, E3 DGT_CLK_CTL 0x00000003, E4 DGT_ENABLE 0x00000000, E5 DGT_COUNT 0x00000000, E6 GPT_COUNT 0x00000000, E7 DGT_COUNT 0x00000000. Kernel C4 UART 0x00000000 (32.60-32.70 s), C8 type 0x00000000 (32.80-33.23 s), C9 VA 0xC00F5000 (33.60-33.77 s), D3 PTE 0x0200A012 (34.23-34.33 s), D1 UART 0x00000000 (34.77-34.80 s), M36 34.87-46.07 s, dark 46.07 s, no M37 and no D2.",
+      "grids": [
+        {
+          "tag": "E0",
+          "value": "0x00000000",
+          "meaning": "GPT_COUNT at 0x0200A008, MMU off"
+        },
+        {
+          "tag": "E1",
+          "value": "0x00000000",
+          "meaning": "GPT_ENABLE at 0x0200A00C, MMU off"
+        },
+        {
+          "tag": "E2",
+          "value": "0x01000000",
+          "meaning": "SPSS_TIMER_STATUS at 0x0200A088, MMU off; DGT_EN bit0=0, GPT_EN bit8=0, bit24 set"
+        },
+        {
+          "tag": "E3",
+          "value": "0x00000003",
+          "meaning": "DGT_CLK_CTL at 0x0208A034, divide by 4"
+        },
+        {
+          "tag": "E4",
+          "value": "0x00000000",
+          "meaning": "DGT_ENABLE at 0x0208A02C, MMU off"
+        },
+        {
+          "tag": "E5",
+          "value": "0x00000000",
+          "meaning": "DGT_COUNT at 0x0208A028, MMU off"
+        },
+        {
+          "tag": "E6",
+          "value": "0x00000000",
+          "meaning": "GPT_COUNT after hold_long, MMU off"
+        },
+        {
+          "tag": "E7",
+          "value": "0x00000000",
+          "meaning": "DGT_COUNT after hold_long, MMU off"
+        },
+        {
+          "tag": "C4",
+          "value": "0x00000000",
+          "meaning": "first mapped UART control read"
+        },
+        {
+          "tag": "C8",
+          "value": "0x00000000",
+          "meaning": "device type: TEX=0, C=0, B=0, S=0, AP kept"
+        },
+        {
+          "tag": "C9",
+          "value": "0xC00F5000",
+          "meaning": "fresh timer VA"
+        },
+        {
+          "tag": "D3",
+          "value": "0x0200A012",
+          "meaning": "live L2 PTE readback: valid, AP=PRW, S=0"
+        },
+        {
+          "tag": "D1",
+          "value": "0x00000000",
+          "meaning": "second mapped UART control read just before the timer read"
+        },
+        {
+          "tag": "D2",
+          "value": null,
+          "meaning": "timer read value; did not appear"
+        }
+      ],
+      "pte_low_bits": "0x012",
+      "pte_readback": "0x0200A012",
+      "where_hang": "The mapped timer read at 0xC00F5000 offset 0 still hangs with plain S=0 AP=PRW PTE 0x0200A012; two UART reads returned 0x00000000 and M36 held with no D2.",
+      "last_marker": "M36",
+      "fault": "mapped timer read at fresh VA 0xC00F5000 with plain PTE 0x0200A012 hung while timer block GPT_ENABLE=0 and DGT_ENABLE=0",
+      "timer_block_needs": "GPT_ENABLE bit0 and DGT_ENABLE bit0 set (both are 0); DGT_CLK_CTL is already 3; SPSS_TIMER_STATUS shows DGT_EN and GPT_EN clear; bit24 set with unknown name. Counters stay 0 while disabled. Kernel timebase init never runs because the mapped read hangs first.",
+      "correction": "Run 48 shim paint_grid clobbered r4; run 49 reloads r4 before every read and holds each grid for the camera.",
+      "evidence_route": "Text-only pixel sampling through door debian-run ssh on capture host 192.168.0.38 with the 180 degree rotation applied; decoder piped to python3 stdin; no temp file, no local image read, no frames or sheets.",
+      "next": "With the MMU off, set GPT_ENABLE bit0 and DGT_ENABLE bit0, check SPSS_TIMER_STATUS, read GPT_COUNT and DGT_COUNT twice, then test the mapped timer read after the enable."
     }
   }
 }
