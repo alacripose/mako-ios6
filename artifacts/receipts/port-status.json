@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T03:55:11+00:00",
+  "at": "2026-12-20T04:06:17+00:00",
   "device": "mako",
   "stages": [
     {
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "mapped-timer0-read-hang-same-pte-attrs",
-      "detail": "Run 54 kept the same maps and PTEs and painted a pending label before each read (E8 UART offset 0, E9 timer offset 0, EA plain timer offset 0x08, EB alias timer offset 0x08, EC GIC, ED GCC; value 0xFFFFFFFF). PTEs: UART 0x16340012 (A0), GIC 0x02000012 (A1), GCC 0x00900012 (A2), plain timer 0x0200A012 (D3), alias timer 0x0200A052 (A5) at VA 0xC00FB000 (A6). E8 0xFFFFFFFF at 42.07 s, D6 0x00000000 at 42.57 s. E9 0xFFFFFFFF held 43.07-48.80 s, dark 49.07 s, D5 never appeared: timer offset 0 hung. Plain timer offset 0x08 (EA/D4), alias timer offset 0x08 (EB/D9), GIC (EC/D7) and GCC (ED/D8) were not reached. Shim clocks ran again: F1 0x0000158F, F2 0x0022B335, F3 0x000078D4, F4 0x007293F9, F5 1, F6 1, F7 0x01000101. Android returned.",
+      "code": "mapped-timer8-read-hang-same-pte-attrs",
+      "detail": "Run 55 kept the same maps and PTEs with pending labels and added a third timer map with TEX=0 C=0 B=1 AP kept (attr 0x00000004, PTE 0x0200A016 at VA 0xC00FC000, page 0x0200A000). PTEs: UART 0x16340012 (A0), GIC 0x02000012 (A1), GCC 0x00900012 (A2), plain timer 0x0200A012 (D3), alias timer 0x0200A052 (A5) at VA 0xC00FB000 (A6), B=1 timer 0x0200A016 (A3) at VA 0xC00FC000 (A4). E8 0xFFFFFFFF at 39.57 s, D6 0x00000000 at 40.07 s. EA 0xFFFFFFFF held 40.57-45.80 s, dark 46.30 s, D4 never appeared: plain timer offset 0x08 hung. Alias (EB/D9), B=1 (EE/D0), timer 0 (E9/D5), GIC (EC/D7) and GCC (ED/D8) not reached. Shim clocks ran: F1 0x0000158E, F2 0x0022B2F4, F3 0x000078D2, F4 0x00729301, F5 1, F6 1, F7 0x01000101. Android returned.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
