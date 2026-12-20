@@ -1,0 +1,42 @@
+{
+  "schema": "mako.return-check/1",
+  "at": "2026-12-20T20:43:31.557Z",
+  "adb": {
+    "at": "2026-12-20T20:43:31.559Z",
+    "program": "adb.exe",
+    "args": [
+      "devices",
+      "-l"
+    ],
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "List of devices attached\r\n01acf2a84f107762       device product:occam model:Nexus_4 device:mako transport_id:40\r\n\r\n",
+    "stderr": ""
+  },
+  "boot_completed": {
+    "at": "2026-12-20T20:43:31.650Z",
+    "program": "adb.exe",
+    "args": [
+      "shell",
+      "getprop",
+      "sys.boot_completed"
+    ],
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "\r\n",
+    "stderr": ""
+  },
+  "uptime": {
+    "at": "2026-12-20T20:43:31.786Z",
+    "program": "adb.exe",
+    "args": [
+      "shell",
+      "cat",
+      "/proc/uptime"
+    ],
+    "held": false,
+    "refusal": "run-script-arg-outside-office"
+  }
+}

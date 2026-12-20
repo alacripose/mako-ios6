@@ -1,0 +1,43 @@
+{
+  "schema": "mako.phone-preflight/1",
+  "at": "2026-12-20T20:39:45.678Z",
+  "adb": {
+    "at": "2026-12-20T20:39:45.271Z",
+    "program": "adb.exe",
+    "args": [
+      "devices",
+      "-l"
+    ],
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "List of devices attached\r\n01acf2a84f107762       device product:occam model:Nexus_4 device:mako transport_id:39\r\n\r\n",
+    "stderr": ""
+  },
+  "fastboot": {
+    "at": "2026-12-20T20:39:45.369Z",
+    "program": "fastboot.exe",
+    "args": [
+      "devices"
+    ],
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "boot_completed": {
+    "at": "2026-12-20T20:39:45.462Z",
+    "program": "adb.exe",
+    "args": [
+      "shell",
+      "getprop",
+      "sys.boot_completed"
+    ],
+    "held": true,
+    "refusal": null,
+    "exit": 0,
+    "stdout": "1\r\n",
+    "stderr": ""
+  }
+}

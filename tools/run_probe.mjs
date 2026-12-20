@@ -7,12 +7,12 @@ const DOOR = "F:/Documents/systems_orchestration_manager/orchestration-devkit/ta
 const T2P = "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6";
 const T3 = "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager";
 const SERIAL = "01acf2a84f107762";
-const CAPTURE = "/home/ala/mako-run75.mp4";
-const CAPTURE_LOG = "/home/ala/mako-run75.log";
+const CAPTURE = "/home/ala/mako-run79.mp4";
+const CAPTURE_LOG = "/home/ala/mako-run79.log";
 const CAPTURE_SECONDS = 90;
-const LOCAL_MP4 = "F:/Documents/mako-ios6/artifacts/obs/run75.mp4";
-const LOCAL_PREBOOT = "F:/Documents/mako-ios6/artifacts/obs/run75-preboot.json";
-const LOCAL_RETURN = "F:/Documents/mako-ios6/artifacts/obs/run75-return.json";
+const LOCAL_MP4 = "F:/Documents/mako-ios6/artifacts/obs/run79.mp4";
+const LOCAL_PREBOOT = "F:/Documents/mako-ios6/artifacts/obs/run79-preboot.json";
+const LOCAL_RETURN = "F:/Documents/mako-ios6/artifacts/obs/run79-return.json";
 const SSH_BASE = ["-i", "/root/.ssh/desktop_ed25519", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null", "-o", "ConnectTimeout=5", "-o", "LogLevel=ERROR", "ala@192.168.0.38"];
 
 function door(args, input) {
@@ -117,6 +117,7 @@ async function main() {
 
   let bootOk = true;
   let backOk = false;
+  let bootAt = null;
   const reb = door(["run", "--program", "adb.exe", "--ticket", T3, "--", "reboot", "bootloader"]);
   console.log(JSON.stringify({ step: "adb-reboot-bootloader", held: reb.held, refusal: reb.refusal, stdout: reb.stdout, stderr: reb.stderr }));
   if (!reb.held) bootOk = false;
@@ -142,8 +143,10 @@ async function main() {
         evidence.at = new Date().toISOString();
         ev = doorWrite(LOCAL_PREBOOT, JSON.stringify(evidence, null, 2) + "\n");
         console.log(JSON.stringify({ step: "preboot-evidence-final", held: ev.held, refusal: ev.refusal, path: LOCAL_PREBOOT, bytes: ev.bytes, digest: ev.digest }));
+        bootAt = new Date().toISOString();
+        console.log(JSON.stringify({ step: "fastboot-boot-at", boot_at: bootAt }));
         const boot = door(["run", "--program", "fastboot.exe", "--ticket", T3, "--", "boot", "build/mako-boot-test.img"]);
-        console.log(JSON.stringify({ step: "fastboot-boot", held: boot.held, refusal: boot.refusal, stdout: boot.stdout, stderr: boot.stderr }));
+        console.log(JSON.stringify({ step: "fastboot-boot", boot_at: bootAt, held: boot.held, refusal: boot.refusal, stdout: boot.stdout, stderr: boot.stderr }));
         if (!boot.held) bootOk = false;
       }
     }
@@ -162,10 +165,15 @@ async function main() {
     if (r.held && isAndroidDevice(lastOut)) { back = r; backOk = true; break; }
     await sleep(2000);
   }
-  const returnReceipt = { schema: "mako.android-return/1", started_at: returnStart, returned: backOk, returned_at: backOk ? lastAt : null, last_check_at: lastAt, last_adb_stdout: lastOut, polls, wait_seconds: 300, watchdog_seconds: 100, capture: CAPTURE };
-  const rw = doorWrite(LOCAL_RETURN, JSON.stringify(returnReceipt, null, 2) + "
-");
-  console.log(JSON.stringify({ step: "android-return", held: backOk, at: lastAt, stdout: back ? back.stdout : undefined, detail: backOk ? "Android returned on its own" : "no adb device after 300 s; continuing to collect capture before exit", receipt_path: LOCAL_RETURN, receipt_held: rw.held, receipt_digest: rw.digest }));
+  let bootCompleted = null;
+  if (backOk) {
+    const bc = door(["run", "--program", "adb.exe", "--ticket", T3, "--", "shell", "getprop", "sys.boot_completed"]);
+    bootCompleted = (bc.stdout || "").trim();
+  }
+  const gapSeconds = bootAt && backOk ? Number(((Date.parse(lastAt) - Date.parse(bootAt)) / 1000).toFixed(3)) : null;
+  const returnReceipt = { schema: "mako.android-return/1", boot_at: bootAt, started_at: returnStart, returned: backOk, returned_at: backOk ? lastAt : null, gap_seconds: gapSeconds, boot_completed: bootCompleted, last_check_at: lastAt, last_adb_stdout: lastOut, polls, wait_seconds: 300, watchdog_seconds: 100, capture: CAPTURE };
+  const rw = doorWrite(LOCAL_RETURN, JSON.stringify(returnReceipt, null, 2) + String.fromCharCode(10));
+  console.log(JSON.stringify({ step: "android-return", held: backOk, boot_at: bootAt, at: lastAt, gap_seconds: gapSeconds, boot_completed: bootCompleted, stdout: back ? back.stdout : undefined, detail: backOk ? "first adb device answer after boot" : "no adb device after 300 s; continuing to collect capture before exit", receipt_path: LOCAL_RETURN, receipt_held: rw.held, receipt_digest: rw.digest }));
 
   let done = false;
   for (let i = 0; i < 60; i++) {

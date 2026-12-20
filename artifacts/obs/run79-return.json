@@ -1,0 +1,15 @@
+{
+  "schema": "mako.android-return/1",
+  "boot_at": "2026-12-20T20:41:04.935Z",
+  "started_at": "2026-12-20T20:41:05.637Z",
+  "returned": true,
+  "returned_at": "2026-12-20T20:43:00.951Z",
+  "gap_seconds": 116.016,
+  "boot_completed": "",
+  "last_check_at": "2026-12-20T20:43:00.951Z",
+  "last_adb_stdout": "List of devices attached\r\n01acf2a84f107762       device product:occam model:Nexus_4 device:mako transport_id:40\r\n\r\n",
+  "polls": 56,
+  "wait_seconds": 300,
+  "watchdog_seconds": 100,
+  "capture": "/home/ala/mako-run79.mp4"
+}
