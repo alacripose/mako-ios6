@@ -22,6 +22,8 @@ Run 63 (2026-12-20) mapped PA 0x02000000 as a 1 MB section at VA 0xF0000000 with
 
 Run 64 (2026-12-20) re-read the section control at VA 0xF0002000 as 0x00000001. A fresh 4 KB B=1 shared device page at VA 0xC00F5000 installed L2 descriptor 0x02002016 and aborted with FSR 0x00000007 and FAR 0xC00F5000. A fresh 4 KB B=0 strongly ordered page at VA 0xC00F6000 installed L2 descriptor 0x02002012 and aborted with FSR 0x00000007 and FAR 0xC00F6000. Both fresh pages abort, so the B=1 memory type did not answer and strongly ordered is not shown as the fault. The 40 s watchdog dark at 65.87 s is inside the 90 s capture. Full note: data/probes/2026-12-20-mako-section-control-fresh-page-type-probe.md.
 
+Run 65 (2026-12-20) read the live translation table base registers: TTBCR 0x00000002, TTBR0 0x80C88018 and TTBR1 0x80C88018, so the live L1 table base is 0x80C88000. The live L1 word for VA 0xC00F5000 was 0x80CAC001, giving live L2 table base 0x80CAC000 and old live L2 word 0. It wrote page descriptor 0x02002016 and read it back from the live L2 table as 0x02002016, then ran DSB, TLBIALL and ISB in that order. The page read still aborted with FSR 0x00000007 and FAR 0xC00F5000. The section control at VA 0xF0002000 returned 0x00000001. The 40 s watchdog dark at 66.57 s is inside the 90 s capture. Full note: data/probes/2026-12-20-mako-live-ttbr-live-l1-l2-probe.md.
+
 ## Kernel board and sub-items
 
 The mako board lives in `sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c` and `.h`, is listed in
