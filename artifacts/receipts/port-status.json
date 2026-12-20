@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T07:28:37+00:00",
+  "at": "2026-12-20T07:46:47+00:00",
   "device": "mako",
   "stages": [
     {
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "watchdog-after-section-fallback-timer-read",
-      "detail": "Run 66: gPhysBase 0x80300000, gVirtBase 0x80000000, live L2 alias BF 0x809AC000. Table section 0xE0000000 to PA 0x80C00000 gave B1 0x80CAC001 and B2 0; after the page write D6 read 0x02002016 through that section. TTBCR 0x00000002, TTBR0/TTBR1 0x80C88018, live base 0x80C88000; page L1 index 0xC00, section L1 index 0xF00, page L2 index 0xF5, offset 0x3D4; DB working section slot 0x02000406 matched CA. Page descriptor 0x02002016, C6 0x809AC3D4, DCCMVAC then DSB/TLBIALL/ISB; BD pending, FA DFSR 0x00000007, FB DFAR 0xC00F5000, BE 0, CD 1. Section control DC 0x00000001. Fallback D4 1 mapped sections; D1 timer byte 0, D0 timer word 0x00128358; E9 pending then dark 70.03-90.00 s, 40.00 s after E0 at 30.07 s. Android returned as transport_id 32.",
+      "code": "hang-after-gcc-section-read-pending",
+      "detail": "Run 67: shim watchdog raised to 0x00FFFFFF (about 512 s). Page route unchanged and still debt: DFSR 7, DFAR 0xC00F5000. Fallback sections installed with F8 MDP4 0x05100402 and F9 DSI0 0x04700402. Timer byte D1 0, timer count D0 0x0010A5AE, E9 last held 0x0010A5AE, D5 timer word offset 0x000 0. GIC D7 offset 0x000 1. ED pending 0xFFFFFFFF from 67.43-89.97 s; D8 never appeared and screen stayed lit; GCC offset 0x000 read hangs. D8, timebase DA and timebase DD not reached.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
