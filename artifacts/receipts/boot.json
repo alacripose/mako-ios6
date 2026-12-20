@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-19T23:53:55Z",
+  "at": "2026-12-20T00:15:28Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "core-state-timer-read-hang",
-  "detail": "The door verified the run 46 capture before boot. The mapped UART control read gave 0x00000000 (grid C4). Core registers: SCTLR 0x00C55879 (CB), TTBCR 0x00000002 (CC), DACR 0x00000001 (CD), TTBR0 0x80C84018 (CE), TTBR1 0x80C84018 (CF), ACTLR 0x00000000 (D0). Device type 0x00000004 (C8), fresh VA 0xC00F5000 (C9), second UART control read 0x00000000 (D1). Then M36 held 50.17-59.53 s and grid D2 did not appear: the mapped timer read itself hung, not a core stop before it. Dark at 59.57 s was the watchdog reset.",
+  "code": "shareable-timer-read-still-hangs",
+  "detail": "The door verified the run 47 capture before boot. The mapped UART control read gave 0x00000000 (C4). Device type 0x00000400 (C8), fresh VA 0xC00F5000 (C9), live L2 PTE 0x0200A412 (D3: valid, AP=PRW, S=1). Second UART control read 0x00000000 (D1). Then M36 held 38.20-51.10 s and grid D2 did not appear: the mapped timer read at the S=1 mapping hung. Dark at 51.13 s was the watchdog reset about 20 s after the shim start. The device tree record does not explain it: timer@200a000 has no disabled status, uses fixed 32768 Hz sleep_clk, and has no gate or power domain.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:0cf1fd37101dac12426e8fcbb0f6c96cfe4c972e67a00e34e47c6cd8cf7103b3",
-  "image_sha256": "2aa7d9e91a524d67dcabf5f01416f1343879a081920bbb78b88846adf8f9b19a",
+  "image_blake3": "blake3:e84e9937c08a0a29434ba053a770214af7ca25f1b6801b6081750ce908778aa8",
+  "image_sha256": "f0d47c6bff0db5ee0214e812ccd18d3476b66a6b7a8610a85badd0314f5e5a77",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:9173acefc4f61404fd61abb73a5d5a1baad77e2ccff3438204e20c7bcdf475d4",
-  "kernel_sha256": "789543c06f1d30d3e8338f072a57c4f8f441e8d5641afcc163ca100381cfc206",
+  "kernel_blake3": "blake3:9471f25a482d2ae37e95d423647f6e006441be3db49fff78ca5464eb96bdfb80",
+  "kernel_sha256": "893dfd4ca88210d6b3847c5cda0a6c18a6ce083d1d14cf34c659ba48266bcfd3",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -448,15 +448,15 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 33535,
-    "source_blake3": "blake3:cec610a5bfd3bf9771db1cf1c13eaa05718d6fb9f85ed60909ed1144955a4f84",
+    "source_bytes": 33048,
+    "source_blake3": "blake3:3a502bb69ccba8e1f8c81e8501dc968c1a59047351e6729d2dea4b6a597aa4ea",
     "markers": "GIC path markers M17-M21 and M23-M39 unique; M36 before the timer control read at 0x0200A000 offset 0x000, M37 after it and grid 0xB5; M38 before the distributor read at 0x02000000 offset 0x000, M39 after it and grid 0xB6; GCC and CPU interface reads are not in this boot; pe_armsupport.c keeps M15, M16 and M22",
     "build_host": "Debian 192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "789543c06f1d30d3e8338f072a57c4f8f441e8d5641afcc163ca100381cfc206",
-    "kernel_blake3": "blake3:9173acefc4f61404fd61abb73a5d5a1baad77e2ccff3438204e20c7bcdf475d4",
-    "boot_image_sha256": "2aa7d9e91a524d67dcabf5f01416f1343879a081920bbb78b88846adf8f9b19a",
-    "boot_image_blake3": "blake3:0cf1fd37101dac12426e8fcbb0f6c96cfe4c972e67a00e34e47c6cd8cf7103b3",
+    "kernel_sha256": "893dfd4ca88210d6b3847c5cda0a6c18a6ce083d1d14cf34c659ba48266bcfd3",
+    "kernel_blake3": "9471f25a482d2ae37e95d423647f6e006441be3db49fff78ca5464eb96bdfb80",
+    "boot_image_sha256": "f0d47c6bff0db5ee0214e812ccd18d3476b66a6b7a8610a85badd0314f5e5a77",
+    "boot_image_blake3": "e84e9937c08a0a29434ba053a770214af7ca25f1b6801b6081750ce908778aa8",
     "boot_image_bytes": 9963520,
     "prior_attempt": {
       "run": 43,
@@ -984,7 +984,7 @@
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
     },
-    "boot_image_receipt_blake3": "blake3:411945485291d15ecbca93e297e05b090ae00d7d25240c984eb2b9be1b8977eb",
+    "boot_image_receipt_blake3": "c1214ab47a723c1c743307d003b213a2a7b23c76c20173ad3f2a3ea1bcb48724",
     "run45": {
       "capture": "artifacts/obs/run45.mp4",
       "capture_bytes": 41880126,
@@ -1108,6 +1108,57 @@
       "gic_fault_localized": true,
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38 with the 180 degree rotation applied; no local image read.",
       "next": "Inspect why the timer page read does not return while the UART page read does, for example timer block clock or power state, or the device tree status of that timer node."
+    },
+    "run47": {
+      "capture": "artifacts/obs/run47.mp4",
+      "capture_bytes": 40825401,
+      "capture_duration_s": 75,
+      "capture_sha256": "eea6452f07f8696a8230b732454fa95e1c21fe9fbd8a01a2a7c809a980d83ed5",
+      "capture_blake3": "blake3:a24d80701d752b729ef632805c93a8b0867706cf770a39e03a01d21ecf8b364b",
+      "preboot": "artifacts/obs/run47-preboot.json",
+      "preboot_blake3": "blake3:11f4ddb2dee481e13175790e6519907a73cd10b06fcf688feae7568035b31238",
+      "marker_sequence": "Shim C3 timer value 0x00000000 at 31.27-31.83 s. Grid C4 UART 0x00000000 clean 35.90-36.00 s. Grid C8 type 0x00000400 clean 36.37-36.57 s. Grid C9 VA 0xC00F5000 clean 36.93-37.07 s. Grid D3 PTE 0x0200A412 clean 37.53-37.63 s. Grid D1 second UART 0x00000000 clean 38.10-38.13 s. M36 held 38.20-51.10 s. Dark 51.13 s; Android returned.",
+      "grids": [
+        {
+          "tag": "C4",
+          "value": "0x00000000",
+          "meaning": "first mapped UART control read"
+        },
+        {
+          "tag": "C8",
+          "value": "0x00000400",
+          "meaning": "device type: TEX=0, C=0, B=0, S=1"
+        },
+        {
+          "tag": "C9",
+          "value": "0xC00F5000",
+          "meaning": "fresh timer VA"
+        },
+        {
+          "tag": "D3",
+          "value": "0x0200A412",
+          "meaning": "live L2 PTE readback: valid, AP=PRW, S=1"
+        },
+        {
+          "tag": "D1",
+          "value": "0x00000000",
+          "meaning": "second mapped UART control read just before the timer read"
+        },
+        {
+          "tag": "D2",
+          "value": null,
+          "meaning": "timer read value; did not appear"
+        }
+      ],
+      "pte_low_bits": "0x412",
+      "pte_readback": "0x0200A412",
+      "where_hang": "The hang is the mapped timer read itself with S=1 and AP kept: two mapped UART reads returned 0x00000000, the PTE readback proved S=1 and AP, M36 was painted, then the timer read at 0xC00F5000 did not return.",
+      "last_marker": "M36",
+      "fault": "mapped timer read at fresh VA 0xC00F5000 with S=1 and AP kept hung after the PTE readback and a second UART control read returned",
+      "device_tree_record": "timer@200a000 has no status (default okay), clock-frequency 27000000, clocks <&sleep_clk> fixed 32768, clock-names sleep, no power-domains or gate; mako dts has no timer override; timer-qcom.c does not enable a clock. Records do not answer the hang.",
+      "correction": "pmap_map_device_attr mask changed from 0x1FC (cleared AP bits 5:4) to 0x5CC (TEX 8:6, C 3, B 2, S 10, AP kept).",
+      "evidence_route": "Text-only pixel sampling through door debian-run ssh on capture host 192.168.0.38 with the 180 degree rotation applied; no local image read, no frames or sheets.",
+      "next": "Check the timer block clock and power path and the default S=0 AP=PRW map with a PTE readback; S=1 alone is ruled out."
     }
   }
 }

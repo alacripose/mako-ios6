@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-19T23:54:15+00:00",
+  "at": "2026-12-20T00:15:58+00:00",
   "device": "mako",
   "stages": [
     {
@@ -37,7 +37,7 @@
       "evidence": [
         "build/kernelcache.mako"
       ],
-      "detail": "9659400 bytes"
+      "detail": "9658832 bytes"
     },
     {
       "stage": "userspace",
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "core-state-timer-read-hang",
-      "detail": "The door verified the run 46 capture before boot. The mapped UART control read gave 0x00000000 (grid C4). Core registers: SCTLR 0x00C55879 (CB), TTBCR 0x00000002 (CC), DACR 0x00000001 (CD), TTBR0 0x80C84018 (CE), TTBR1 0x80C84018 (CF), ACTLR 0x00000000 (D0). Device type 0x00000004 (C8), fresh VA 0xC00F5000 (C9), second UART control read 0x00000000 (D1). Then M36 held 50.17-59.53 s and grid D2 did not appear: the mapped timer read itself hung, not a core stop before it. Dark at 59.57 s was the watchdog reset.",
+      "code": "shareable-timer-read-still-hangs",
+      "detail": "The door verified the run 47 capture before boot. The mapped UART control read gave 0x00000000 (C4). Device type 0x00000400 (C8), fresh VA 0xC00F5000 (C9), live L2 PTE 0x0200A412 (D3: valid, AP=PRW, S=1). Second UART control read 0x00000000 (D1). Then M36 held 38.20-51.10 s and grid D2 did not appear: the mapped timer read at the S=1 mapping hung. Dark at 51.13 s was the watchdog reset about 20 s after the shim start. The device tree record does not explain it: timer@200a000 has no disabled status, uses fixed 32768 Hz sleep_clk, and has no gate or power domain.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
