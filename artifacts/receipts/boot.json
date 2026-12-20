@@ -1,21 +1,21 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T08:58:33Z",
+  "at": "2026-12-20T09:44:34Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "post-9c-path-unproven",
-  "detail": "Run 70: long watchdog 0x00FFFFFF kept; page route debt DFSR 7 DFAR 0xC00F5000; post-map live L1 index 0xF01 = 0x00900402 and 0xF00 = 0x02000406; TTBCR 2, TTBR0/TTBR1 0x80C88018; GCC reads bypassed, D8 0xB10C0000; markers 9B,9A,DA,DD,97,98,99,9F,9C appeared; 9C held 78.07-89.97 s; 9E/9D not reached; no GCC Data Abort.",
+  "code": "post-8c-path-unproven",
+  "detail": "Run 71: phone back in Android after Buffy restart; live L1 index 0xF01 = 0x00900402 immediately before one fault-caught GCC read; that read at VA 0xF0100000 offset 0x000 raised FSR 5 with FAR 0xF0100000; E2 value 0, E3 abort 1, D8 0xB10C0000; GIC RPR 0xF0 (E4), HPPIR 0x11 (E5), ICENABLER disable E6 0xFFFFFFFF, handler E7 1 before 97/98/99; 9F then 9C 74.93-75.33 s; 8C on XNU path after interrupt_init returned held 75.40-89.97 s as last marker; page debt DFSR 7 DFAR 0xC00F5000.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:55147fe850bea2113367c2734938a9c2f5623fe56446d8f04435e86e143a14fd",
-  "image_sha256": "385c2991ec512c6bff8824f0d5fdefb0a388bcc2c826c5ee30e31edb8ed8cc44",
+  "image_blake3": "blake3:7f95eebdf25bba27c9bbb7177bbd9313b129e5f51d49b93c2a04444c4659e4d3",
+  "image_sha256": "3b9a333a3e581c299438286014b7bd144f53b1b73115474dd79935ba84868d3b",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:a78dfc84a84383931243acd96df6cd4fdd47eb2e142753d2196a5432f6ef2025",
-  "kernel_sha256": "ef6d027b0d50cc9e0690340a0133aedf8196c5fb925ff71ea4dca979347dc76d",
+  "kernel_blake3": "blake3:b1a94b9bd3876689d7f57a47187303988bf082f7f825aef0249293861bb42bb7",
+  "kernel_sha256": "42b641988d17df9d013de847e9baeb4eb14aae704808425d32a4390f1b64ddef",
   "header": {
     "magic": "ANDROID!",
-    "kernel_size": 9665376,
+    "kernel_size": 9965568,
     "kernel_addr": "0x80300000",
     "ramdisk_size": 0,
     "ramdisk_addr": "0x81800000",
@@ -56,7 +56,7 @@
       "timeout_seconds": 20,
       "value": "0x000a0000"
     },
-    "observed": "E0 at 29.67-29.80 s; no dark after; marker 9C held 78.07-89.97 s; 0x00FFFFFF watchdog did not fire inside 90 s capture",
+    "observed": "E0 at 29.67-29.80 s; no dark after; marker 8C held 75.40-89.97 s; 0x00FFFFFF watchdog did not fire inside 90 s capture",
     "previous_run66": {
       "timeout_seconds": 40,
       "value": "0x00140000"
@@ -346,13 +346,13 @@
       "recovered": true
     }
   ],
-  "screen_observation": "Run 70 capture: DA F000A000 and DD 1 painted; 97/98/99 returned; 9F then 9C held 78.07-89.97 s.",
+  "screen_observation": "Run 71 capture: GCC read abort markers FA/FB, E1-E3, D8; GIC E4-E7 then 97/98/99; 9F then 9C; 8C held 75.40-89.97 s.",
   "usb_observation": {
-    "before": "mako adb device transport_id 34, sys.boot_completed=1 at 08:23:58Z",
+    "before": "phone back in Android after Buffy restart, adb 01acf2a84f107762 Nexus_4 mako transport_id 36",
     "fastboot": "01acf2a84f107762 fastboot",
-    "after_boot": "adb returned after watchdog at 08:35:33Z, transport_id 35, sys.boot_completed=1"
+    "after_boot": "after capture adb devices and fastboot devices showed no device; phone return after 512 s watchdog not observed yet"
   },
-  "final_state": "blocked after marker 9C at 78.07-89.97 s; DA and DD painted; 97/98/99 returned; 9E/9D not reached",
+  "final_state": "blocked after marker 8C at 75.40-89.97 s; E4/E5/E6/E7 then 97/98/99 returned; 9F/9C; 9E/9D not reached",
   "image_layout_fixed": {
     "path": "build/mako-boot-test.img",
     "bytes": 9951232,
@@ -445,15 +445,15 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 46455,
-    "source_blake3": "blake3:fd5ce509ac140cc5cf5fd7896b8c57cf6152e149c91e98f658333d9fd08ad1d6",
-    "markers": "Run 70: live L1 alias 0x93, index 0xF00 0x91 and 0xF01 0x92 after mako_map_device_sections; GCC probe bypass with 0xED,0xA2,0xCE,D8 blocked; 0x9B after controller_ready; explicit mako_timebase_init; 0x9F after return; 0x9C after ml_set_interrupts_enabled; 0x9E/0x9D caller path guard; DA/DD; GIC CPU 0x97/0x98/0x99 after DD.",
+    "source_bytes": 48002,
+    "source_blake3": "blake3:d025f360bc1f8d8ca2299bc26d7a0f2eb489271e9783f3150072c5313bd11b31",
+    "markers": "Run 71: live L1 0xF01 E1 before one GCC read, E2 value, E3 abort, FA/FB abort, D8 blocked; GIC RPR E4, HPPIR E5, ICENABLER E6, handler E7 before 97/98/99; 8C after interrupt_init returns on XNU path.",
     "build_host": "192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "ef6d027b0d50cc9e0690340a0133aedf8196c5fb925ff71ea4dca979347dc76d",
-    "kernel_blake3": "blake3:a78dfc84a84383931243acd96df6cd4fdd47eb2e142753d2196a5432f6ef2025",
-    "boot_image_sha256": "385c2991ec512c6bff8824f0d5fdefb0a388bcc2c826c5ee30e31edb8ed8cc44",
-    "boot_image_blake3": "blake3:55147fe850bea2113367c2734938a9c2f5623fe56446d8f04435e86e143a14fd",
+    "kernel_sha256": "42b641988d17df9d013de847e9baeb4eb14aae704808425d32a4390f1b64ddef",
+    "kernel_blake3": "blake3:b1a94b9bd3876689d7f57a47187303988bf082f7f825aef0249293861bb42bb7",
+    "boot_image_sha256": "3b9a333a3e581c299438286014b7bd144f53b1b73115474dd79935ba84868d3b",
+    "boot_image_blake3": "blake3:7f95eebdf25bba27c9bbb7177bbd9313b129e5f51d49b93c2a04444c4659e4d3",
     "boot_image_bytes": 9967616,
     "prior_attempt": "run68",
     "run35": {
@@ -969,7 +969,7 @@
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
     },
-    "boot_image_receipt_blake3": "blake3:d9e5d45f4fecf1dc3683f487fb9c4320bdec5f219d8fc29585786d6799cd29cb",
+    "boot_image_receipt_blake3": "blake3:4d3a759f83e99f94336822d743a1a9409c0928acfae2c9f4f49a83d09c5eaad1",
     "run45": {
       "capture": "artifacts/obs/run45.mp4",
       "capture_bytes": 41880126,
@@ -3778,7 +3778,7 @@
         "receipt": "artifacts/receipts/gate-run.json"
       }
     },
-    "source_sha256": "80779ed9c79f5928b19d7314d070888b0b58a2388691a68b305538d4fb7a20a3",
+    "source_sha256": "3d92b3863d1993d449b99beed9a56317c51ab5ce77302f679346c2456561b7f3",
     "run68": {
       "capture": "artifacts/obs/run68.mp4",
       "capture_bytes": 41192761,
@@ -3969,13 +3969,13 @@
         "receipt": "artifacts/receipts/gate-run.json"
       }
     },
-    "phone_check": "At 08:58:33Z adb devices showed no phone; fastboot devices showed no phone at 08:56:27Z; phone did not return within the observation window; no power press or reset was done.",
+    "phone_check": "Buffy restarted the phone; at run 71 start adb showed 01acf2a84f107762 transport_id 36; after boot at 09:44Z adb and fastboot showed no device.",
     "gate": {
       "exit": 0,
       "checks": 12,
       "refusals": 0,
       "stdout_blake3": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
-      "stdout_file": "data/run70/gate70-stdout.txt",
+      "stdout_file": "data/run71/gate71-stdout.txt",
       "receipt": "artifacts/receipts/gate-run.json"
     },
     "run70": {
@@ -4089,6 +4089,22 @@
         "stdout_file": "data/run70/gate70-stdout.txt",
         "receipt": "artifacts/receipts/gate-run.json"
       }
+    },
+    "run71": {
+      "capture": "artifacts/obs/run71.mp4",
+      "capture_bytes": 44117114,
+      "capture_duration_s": 90,
+      "capture_sha256": "b9b7d5a06735852a94b7f92f7f08f1e381f0c8986ceb7ac61f5b7a509c0bb6ce",
+      "capture_blake3": "blake3:b8c3ff242b6ae33763409518856e6f5e21a609b8886ac66ed61aa706eda0a54f",
+      "preboot": "artifacts/obs/run71-preboot.json",
+      "preboot_blake3": "blake3:9d2090a1703a64c24abe5a25a7ece47434251220a42847d3981da3352eb163ef",
+      "decode": "data/run71/decode71-output.txt",
+      "decode_blake3": "blake3:b0a77c1993067cf63391ef14a55fe84feee04ea0ef43012a6e2a9aa12a170c43",
+      "last_marker": "8C",
+      "where_hang": "Marker 8C held 75.40-89.97 s (438 frames); last marker.",
+      "gcc_read": "E1 0x00900402; FA FSR 5, FB FAR 0xF0100000; E2 0; E3 1; D8 0xB10C0000",
+      "gic_order": "E4 RPR 0xF0; E5 HPPIR 0x11; E6 0xFFFFFFFF; E7 1; then 97,98,99; 9F; 9C; 8C",
+      "next": "Add a marker on the XNU path beyond 8C after pe_arm_init_interrupts returns."
     }
   }
 }

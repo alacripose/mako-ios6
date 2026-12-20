@@ -34,6 +34,8 @@ Run 69 (2026-12-20) read the live L1 through the 0xE0000000 table section. At 47
 
 Run 70 (2026-12-20) moved the live L1 read after `mako_map_device_sections`. The alias was `0xE0088000`, index `0xF00` read `0x02000406` and index `0xF01` read `0x00900402`, matching the GCC strongly ordered descriptor `A2 0x00900402`. the writer populated the slot and the run 69 zero came from reading before the map. The GCC reads were bypassed, `D8` stayed `0xB10C0000`, and markers `9B`, `9A`, `DA 0xF000A000`, `DD 1`, `97`, `98`, `99`, `9F` and `9C` all appeared. `9C` held from 78.07 to 89.97 s. `9E` and `9D` were not reached. The page route stays debt. Full note: data/probes/2026-12-20-mako-run70-post-map-live-l1-gcc-bypass-timer-probe.md.
 
+Run 71 (2026-12-20) started with the phone back in Android after Buffy restarted it. Live L1 index 0xF01 read 0x00900402 immediately before one fault-caught GCC read, and that read at VA 0xF0100000 offset 0x000 raised FSR 5 (0xFA 0x00000005, 0xFB 0xF0100000). E2 read value 0 and E3 abort flag 1 followed, and D8 stayed 0xB10C0000. Before unmask, GIC CPU RPR read 0xF0 (E4) and HPPIR read 0x11 (E5). the ICENABLER writes painted E6 0xFFFFFFFF. the handler pointer was set and painted E7 1. then 97, 98 and 99 appeared, followed by 9F and 9C. 9C held from 74.93 to 75.33 s. Marker 8C on the XNU path after pe_arm_init_interrupts returned from gPESocDispatch.interrupt_init settled at 75.40 s and held to 89.97 s as the last marker. The page route stays debt. Full note: data/probes/2026-12-20-mako-run71-live-l1-before-one-gcc-read-post-9c-marker-and-gic-unmask-order-probe.md.
+
 ## Kernel board and sub-items
 
 The mako board lives in `sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c` and `.h`, is listed in
