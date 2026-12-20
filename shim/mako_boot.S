@@ -110,6 +110,69 @@ _start:
     mov     r0, #0xE7
     bl      paint_grid
     bl      hold_grid
+
+    /* Run 50: set GPT_ENABLE bit 0 and DGT_ENABLE bit 0 with the MMU off,
+     * then read status and both counts twice after a long hold. Reload r4
+     * before every access because paint_grid clobbers r4-r11. */
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0x0c]
+    orr     r1, r1, #1
+    str     r1, [r4, #0x0c]
+    movw    r4, #0xa000
+    movt    r4, #0x0208
+    ldr     r1, [r4, #0x2c]
+    orr     r1, r1, #1
+    str     r1, [r4, #0x2c]
+    dsb     sy
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0x88]
+    mov     r0, #0xF0
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0x08]
+    mov     r0, #0xF1
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0208
+    ldr     r1, [r4, #0x28]
+    mov     r0, #0xF2
+    bl      paint_grid
+    bl      hold_long
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0x08]
+    mov     r0, #0xF3
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0208
+    ldr     r1, [r4, #0x28]
+    mov     r0, #0xF4
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0x0c]
+    mov     r0, #0xF5
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0208
+    ldr     r1, [r4, #0x2c]
+    mov     r0, #0xF6
+    bl      paint_grid
+    bl      hold_grid
+    movw    r4, #0xa000
+    movt    r4, #0x0200
+    ldr     r1, [r4, #0x88]
+    mov     r0, #0xF7
+    bl      paint_grid
+    bl      hold_grid
     movw    r4, #0x0000
     movt    r4, #0x0090
     ldr     r1, [r4, #0]

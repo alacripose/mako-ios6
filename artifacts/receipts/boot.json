@@ -1,15 +1,15 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T00:32:07Z",
+  "at": "2026-12-20T03:18:18Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "timer-disabled-mapped-timer-read-hang",
-  "detail": "Run 48 and run 49 measured the timer clock path and the plain S=0 AP=PRW map. Run 48 had a shim r4 clobber bug; run 49 fixed it. Run 49 MMU-off grids: GPT_COUNT 0x00000000 (E0), GPT_ENABLE 0x00000000 (E1), SPSS_TIMER_STATUS 0x01000000 (E2), DGT_CLK_CTL 0x00000003 (E3), DGT_ENABLE 0x00000000 (E4), DGT_COUNT 0x00000000 (E5); after hold GPT_COUNT 0x00000000 (E6), DGT_COUNT 0x00000000 (E7). Kernel: UART 0x00000000 (C4), type 0x00000000 (C8), VA 0xC00F5000 (C9), live PTE 0x0200A012 (D3: valid, AP=PRW, S=0), second UART 0x00000000 (D1). M36 held 34.87-46.07 s, no D2, dark 46.07 s. Both timer enables are 0; DGT clock divider is already 3. Android returned.",
+  "code": "timer-enabled-mapped-timer-read-still-hangs",
+  "detail": "Run 50 enabled GPT_ENABLE bit 0 and DGT_ENABLE bit 0 with the MMU off, then read status and counters twice. F1 GPT_COUNT 0x00001593, F2 DGT_COUNT 0x0022BA91, F3 GPT_COUNT 0x000078E1, F4 DGT_COUNT 0x0072A2A9, F5 GPT_ENABLE 0x00000001, F6 DGT_ENABLE 0x00000001, F7 SPSS_TIMER_STATUS 0x01000101. GPT delta 25422 counts is 0.7758 s at 32768 Hz; DGT delta 5240856 counts is 0.7764 s at 6.75 MHz. Both clocks run and the sleep clock route is present. Kernel C4 UART 0x00000000, C8 type 0x00000000, C9 VA 0xC00F5000, D3 PTE 0x0200A012, D1 UART 0x00000000, M36 to dark 47.90 s, no D2. The mapped timer read still hangs after enable. Android returned.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:9f6f24bb70fc3171c32020236c8dffa7d86867c700362423b623405fd0563428",
-  "image_sha256": "3593cc17cd13285bff1125249a872c4d46bdd73066fb465de40acf7ebbde0e6f",
+  "image_blake3": "blake3:bf626724ffcd2dbc7f2ff90b5112a06cb6dedece79a6c16df726b4fd0468f84f",
+  "image_sha256": "7e760467ae81025c797f728230bfd80ab228c9971663599609aa03baf4965a5b",
   "kernel": "build/kernelcache.mako",
   "kernel_blake3": "blake3:b4a5cf67efe9c2c0b7cf3e84b3ae74ced6b08937bd8a74c253e5f6ca010d8af8",
   "kernel_sha256": "bc6a9d1cf8223b863a62d699db3262d2f238771e3b31516d9b38133663b39f0a",
@@ -454,9 +454,9 @@
     "build_host": "Debian 192.168.0.15",
     "build_exit": 0,
     "kernel_sha256": "bc6a9d1cf8223b863a62d699db3262d2f238771e3b31516d9b38133663b39f0a",
-    "kernel_blake3": "b4a5cf67efe9c2c0b7cf3e84b3ae74ced6b08937bd8a74c253e5f6ca010d8af8",
-    "boot_image_sha256": "3593cc17cd13285bff1125249a872c4d46bdd73066fb465de40acf7ebbde0e6f",
-    "boot_image_blake3": "9f6f24bb70fc3171c32020236c8dffa7d86867c700362423b623405fd0563428",
+    "kernel_blake3": "blake3:b4a5cf67efe9c2c0b7cf3e84b3ae74ced6b08937bd8a74c253e5f6ca010d8af8",
+    "boot_image_sha256": "7e760467ae81025c797f728230bfd80ab228c9971663599609aa03baf4965a5b",
+    "boot_image_blake3": "blake3:bf626724ffcd2dbc7f2ff90b5112a06cb6dedece79a6c16df726b4fd0468f84f",
     "boot_image_bytes": 9963520,
     "prior_attempt": {
       "run": 43,
@@ -984,7 +984,7 @@
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
     },
-    "boot_image_receipt_blake3": "0bc92fd22193a490b21545fd605694de40899d328053bc97f41dd51c8a4374d6",
+    "boot_image_receipt_blake3": "685ec3f92248ca9655922b77079bb556236cbc11e022e23d1a46072cf84e8353",
     "run45": {
       "capture": "artifacts/obs/run45.mp4",
       "capture_bytes": 41880126,
@@ -1267,6 +1267,96 @@
       "correction": "Run 48 shim paint_grid clobbered r4; run 49 reloads r4 before every read and holds each grid for the camera.",
       "evidence_route": "Text-only pixel sampling through door debian-run ssh on capture host 192.168.0.38 with the 180 degree rotation applied; decoder piped to python3 stdin; no temp file, no local image read, no frames or sheets.",
       "next": "With the MMU off, set GPT_ENABLE bit0 and DGT_ENABLE bit0, check SPSS_TIMER_STATUS, read GPT_COUNT and DGT_COUNT twice, then test the mapped timer read after the enable."
+    },
+    "run50": {
+      "capture": "artifacts/obs/run50.mp4",
+      "capture_bytes": 44402092,
+      "capture_duration_s": 75,
+      "capture_sha256": "28bf6b06dc4b07f4ef38a2bbfc96b1e89a88d1d7dda43bbf7d72a1fc1909c95e",
+      "capture_blake3": "blake3:2196ae6e00239baac0db4407d64cffcf421bc4788a0637fc719864fa31259d66",
+      "preboot": "artifacts/obs/run50-preboot.json",
+      "preboot_blake3": "blake3:8703ebcf16ac90e1cec84cf5e41f0a5b15908ff663c5732d85726c115c9fc80c",
+      "shim_sha256": "d48de1af71bc24408427fc4ba1f4f0d9b8d3640a9e976d98420928233b0b76ae",
+      "shim_blake3": "blake3:999a4760a7f6bd9a082b1ed376d51aeb7325577ebcca62cc51bc0b1a9c5d8ad1",
+      "marker_sequence": "Shim before enable E0 GPT_COUNT 0x00000000, E1 GPT_ENABLE 0x00000000, E2 SPSS_TIMER_STATUS 0x01000000 (noisy tag), E3 DGT_CLK_CTL 0x00000003, E4 DGT_ENABLE 0x00000000, E5 DGT_COUNT 0x00000000, E6 GPT_COUNT 0x00000000, E7 DGT_COUNT 0x00000000. After enable F1 GPT_COUNT 0x00001593, F2 DGT_COUNT 0x0022BA91, F3 GPT_COUNT 0x000078E1, F4 DGT_COUNT 0x0072A2A9, F5 GPT_ENABLE 0x00000001, F6 DGT_ENABLE 0x00000001, F7 SPSS_TIMER_STATUS 0x01000101. Kernel C4 UART 0x00000000 (36.20-36.30 s), C8 type 0x00000000 (36.40-36.83 s), C9 VA 0xC00F5000 (37.17-37.37 s), D3 PTE 0x0200A012 (37.80-37.90 s), D1 UART 0x00000000 (38.37-38.40 s), M36 to dark 47.90 s, no M37 and no D2.",
+      "grids": [
+        {
+          "tag": "F1",
+          "value": "0x00001593",
+          "meaning": "GPT_COUNT after enable, MMU off"
+        },
+        {
+          "tag": "F2",
+          "value": "0x0022BA91",
+          "meaning": "DGT_COUNT after enable, MMU off"
+        },
+        {
+          "tag": "F3",
+          "value": "0x000078E1",
+          "meaning": "GPT_COUNT after hold_long, MMU off"
+        },
+        {
+          "tag": "F4",
+          "value": "0x0072A2A9",
+          "meaning": "DGT_COUNT after hold_long, MMU off"
+        },
+        {
+          "tag": "F5",
+          "value": "0x00000001",
+          "meaning": "GPT_ENABLE readback: bit 0 set"
+        },
+        {
+          "tag": "F6",
+          "value": "0x00000001",
+          "meaning": "DGT_ENABLE readback: bit 0 set"
+        },
+        {
+          "tag": "F7",
+          "value": "0x01000101",
+          "meaning": "SPSS_TIMER_STATUS: DGT_EN bit0=1, GPT_EN bit8=1, bit24=1"
+        },
+        {
+          "tag": "C4",
+          "value": "0x00000000",
+          "meaning": "first mapped UART control read"
+        },
+        {
+          "tag": "C8",
+          "value": "0x00000000",
+          "meaning": "device type TEX=0 C=0 B=0 S=0 AP kept"
+        },
+        {
+          "tag": "C9",
+          "value": "0xC00F5000",
+          "meaning": "fresh timer VA"
+        },
+        {
+          "tag": "D3",
+          "value": "0x0200A012",
+          "meaning": "live L2 PTE: valid, AP=PRW, S=0"
+        },
+        {
+          "tag": "D1",
+          "value": "0x00000000",
+          "meaning": "second mapped UART control read"
+        },
+        {
+          "tag": "D2",
+          "value": null,
+          "meaning": "timer mapped read; did not appear"
+        }
+      ],
+      "gpt_delta_counts": 25422,
+      "gpt_delta_seconds_at_32768_hz": 0.7758,
+      "dgt_delta_counts": 5240856,
+      "dgt_delta_seconds_at_6750000_hz": 0.7764,
+      "pte_readback": "0x0200A012",
+      "where_hang": "The mapped timer read at 0xC00F5000 offset 0 still hung after both enable bits were set; M36 held to dark 47.90 s with no D2.",
+      "last_marker": "M36",
+      "fault": "mapped timer read at fresh VA 0xC00F5000 with plain PTE 0x0200A012 hangs with MMU on even when GPT_ENABLE=1 and DGT_ENABLE=1",
+      "timer_block_needs": "Both enable bits set makes GPT (32768 Hz sleep clock) and DGT (27 MHz / 4 = 6.75 MHz) counters run; the mapped read hang remains with both enabled.",
+      "evidence_route": "Text-only pixel sampling through door debian-run ssh on capture host 192.168.0.38 with the 180 degree rotation applied; decoder piped to python3 stdin; no temp file, no local image read, no frames or sheets.",
+      "next": "Probe why the mapped timer read hangs with MMU on while MMU-off reads at the same offset return 0. Read GPT_COUNT at offset 0x08 after the kernel map, and compare mapped timer, mapped UART, mapped GIC and mapped GCC reads."
     }
   }
 }
