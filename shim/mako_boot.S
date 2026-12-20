@@ -19,9 +19,9 @@ _start:
     str     r1, [r0, #0x40]
     mov     r1, #1
     str     r1, [r0, #0x38]
-    movw    r1, #0xFFFF
-    movt    r1, #0x00FF
-    /* Run 67: 0x00FFFFFF at 32768 Hz is about 512 s, so a slow read cannot erase a marker. */
+    movw    r1, #0x0000
+    movt    r1, #0x0032
+    /* Run 75: 0x00320000 at 32768 Hz is 100 s, just past the 90 s capture, so the hardware resets the phone after capture while preserving marker hold to 90 s. */
     str     r1, [r0, #0x4c]
     str     r1, [r0, #0x5c]
     mov     r1, #1
