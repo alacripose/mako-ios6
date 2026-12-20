@@ -9,7 +9,7 @@
       "codename": "mako",
       "model": "Nexus_4",
       "product": "occam",
-      "transport_id": "47"
+      "transport_id": "37"
     }
   ],
   "device": {
@@ -18,7 +18,7 @@
     "codename": "mako",
     "model": "Nexus_4",
     "product": "occam",
-    "transport_id": "47",
+    "transport_id": "37",
     "model_note": "the ROM calls this Nexus_4; the codename is mako"
   },
   "facts": {
@@ -32,9 +32,7 @@
     "ro.debuggable": "1",
     "ro.secure": "1"
   },
-  "fastboot": {},
-  "fastboot_refusal": {
-    "code": "fastboot-exec-failed",
-    "detail": "/mnt/f/Documents/mako-ios6/host/platform-tools/fastboot.exe could not run here: [Errno 8] Exec format error: '/mnt/f/Documents/mako-ios6/host/platform-tools/fastboot.exe'"
+  "fastboot": {
+    "devices": []
   }
 }

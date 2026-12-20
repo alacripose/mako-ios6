@@ -1,6 +1,6 @@
 {
   "schema": "mako.debian-fleex-stay-awake/1",
-  "at": "2026-12-18T17:58:06.402Z",
+  "at": "2026-12-20T10:25:33.045Z",
   "host": "debian-fleex",
   "address": "192.168.0.38",
   "login": "ala",
@@ -19,18 +19,11 @@
     "lxqt_lid_closed_action": -1,
     "xscreensaver_autostart_hidden": true,
     "x11_blanking": "xset s off s noblank -dpms",
-    "wifi_powersave_profile": "2 (nmcli reads disable)",
-    "sleep_targets_masked": true,
-    "logind_idle_action": "ignore",
-    "logind_handle_lid_switch": "ignore",
-    "logind_handle_lid_switch_external_power": "ignore",
-    "logind_handle_lid_switch_docked": "ignore",
-    "wifi_connected": true
+    "wifi_powersave_profile": "2 (nmcli reads disable)"
   },
-  "root_block": {
-    "resolved": true,
-    "note": "Root authentication was provided by Ala after this user-level receipt was written. Root settings were applied and verified in artifacts/receipts/debian-fleex-stay-awake-root.json.",
-    "user_level_only": true
+  "root_setup": {
+    "receipt": "artifacts/receipts/debian-fleex-stay-awake-root.json",
+    "note": "Root settings were applied separately; this tool records user-level settings and readback."
   },
   "steps": [
     {
@@ -39,7 +32,7 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "debian-fleex\n 10:57:42 up 30 min,  3 users,  load average: 0.00, 0.10, 0.19\n2026-12-18T10:57:42-07:00\n",
+      "stdout": "debian-fleex\n 03:25:16 up 1 day, 16:58,  2 users,  load average: 0.00, 0.00, 0.00\n2026-12-20T03:25:16-07:00\n",
       "stderr": ""
     },
     {
@@ -48,7 +41,7 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "static\nstatic\nstatic\nstatic\n",
+      "stdout": "masked\nmasked\nmasked\nmasked\n",
       "stderr": ""
     },
     {
@@ -57,7 +50,7 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "s \"ignore\"\ns \"suspend\"\ns \"\"\n",
+      "stdout": "s \"ignore\"\ns \"ignore\"\ns \"ignore\"\n",
       "stderr": ""
     },
     {
@@ -75,7 +68,7 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "2808 /usr/bin/lxqt-powermanagement\n",
+      "stdout": "3194 /usr/bin/lxqt-powermanagement\n",
       "stderr": ""
     },
     {
@@ -93,7 +86,7 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "802-11-wireless.powersave:default\n",
+      "stdout": "802-11-wireless.powersave:disable\n",
       "stderr": ""
     },
     {
@@ -183,37 +176,7 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "3194 /usr/bin/lxqt-powermanagement\n",
-      "stderr": ""
-    },
-    {
-      "name": "write-inhibit-autostart",
-      "cmd": "printf %s W0Rlc2t0b3AgRW50cnldClR5cGU9QXBwbGljYXRpb24KTmFtZT1TdGF5IEF3YWtlIEluaGliaXQKRXhlYz1zeXN0ZW1kLWluaGliaXQgLS13aGF0PWhhbmRsZS1saWQtc3dpdGNoOnNsZWVwIC0td2hvPXN0YXktYXdha2UgLS13aHk9S2VlcC1kZWJpYW4tZmxlZXgtYXdha2UgLS1tb2RlPWJsb2NrIHNsZWVwIGluZmluaXR5Ck9ubHlTaG93SW49TFhRdDsK | base64 -d > /home/ala/.config/autostart/stay-awake-inhibit.desktop",
-      "held": true,
-      "refusal": null,
-      "exit": 0,
-      "stdout": "",
-      "stderr": "",
-      "file": "/home/ala/.config/autostart/stay-awake-inhibit.desktop",
-      "bytes": 201,
-      "blake3": "11393f3d07ef0ebbb32ea4dcc615887856fd0a159ab9526c32768b7fb764238c"
-    },
-    {
-      "name": "inhibit-start",
-      "cmd": "nohup systemd-inhibit --what=handle-lid-switch:sleep --who=stay-awake --why=Keep-debian-fleex-awake --mode=block sleep infinity >/dev/null 2>&1 < /dev/null & echo inhibit-requested",
-      "held": true,
-      "refusal": null,
-      "exit": 0,
-      "stdout": "inhibit-requested\n",
-      "stderr": ""
-    },
-    {
-      "name": "inhibit-after-start",
-      "cmd": "sleep 1; systemd-inhibit --list --no-pager 2>&1",
-      "held": true,
-      "refusal": null,
-      "exit": 0,
-      "stdout": "WHO            UID  USER PID  COMM           WHAT  WHY                                       MODE\nModemManager   0    root 719  ModemManager   sleep ModemManager needs to reset devices       delay\nNetworkManager 0    root 688  NetworkManager sleep NetworkManager needs to turn off networks delay\nUPower         0    root 1249 upowerd        sleep Pause device polling                      delay\nLXQt Session   1000 ala  1018 lxqt-session   sleep Start screen locker before sleep.         delay\n\n4 inhibitors listed.\n",
+      "stdout": "18703 /usr/bin/lxqt-powermanagement\n",
       "stderr": ""
     },
     {
@@ -231,34 +194,7 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "802-11-wireless.powersave:default\n",
-      "stderr": ""
-    },
-    {
-      "name": "root-mask-attempt",
-      "cmd": "systemctl --no-ask-password mask sleep.target suspend.target hibernate.target hybrid-sleep.target 2>&1",
-      "held": true,
-      "refusal": null,
-      "exit": 0,
-      "stdout": "Failed to mask unit: Interactive authentication required.\n",
-      "stderr": ""
-    },
-    {
-      "name": "root-priv-check",
-      "cmd": "/usr/bin/sudo -n true 2>&1",
-      "held": true,
-      "refusal": null,
-      "exit": 0,
-      "stdout": "sudo: a password is required\n",
-      "stderr": ""
-    },
-    {
-      "name": "root-logind-dir",
-      "cmd": "ls -la /etc/systemd/logind.conf.d 2>&1",
-      "held": true,
-      "refusal": null,
-      "exit": 0,
-      "stdout": "ls: cannot access '/etc/systemd/logind.conf.d': No such file or directory\n",
+      "stdout": "802-11-wireless.powersave:disable\n",
       "stderr": ""
     },
     {
@@ -267,7 +203,7 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "static\nstatic\nstatic\nstatic\n",
+      "stdout": "masked\nmasked\nmasked\nmasked\n",
       "stderr": ""
     },
     {
@@ -276,7 +212,7 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "s \"ignore\"\ns \"suspend\"\ns \"\"\n",
+      "stdout": "s \"ignore\"\ns \"ignore\"\ns \"ignore\"\n",
       "stderr": ""
     },
     {
@@ -303,7 +239,7 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "3194 /usr/bin/lxqt-powermanagement\n",
+      "stdout": "18703 /usr/bin/lxqt-powermanagement\n",
       "stderr": ""
     },
     {
@@ -321,14 +257,8 @@
       "held": true,
       "refusal": null,
       "exit": 0,
-      "stdout": "802-11-wireless.powersave:default\n",
+      "stdout": "802-11-wireless.powersave:disable\n",
       "stderr": ""
     }
-  ],
-  "root_followup": {
-    "receipt": "artifacts/receipts/debian-fleex-stay-awake-root.json",
-    "digest": "blake3:441759dc6e9cd95886bfef34f309a8bd1089476a3998e2b0599b2e785249e8b7",
-    "sleep_targets_masked": true,
-    "logind_dropin_written": true
-  }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T09:50:15+00:00",
+  "at": "2026-12-20T10:36:07+00:00",
   "device": "mako",
   "stages": [
     {
@@ -15,11 +15,12 @@
     {
       "stage": "bootloader",
       "title": "the bootloader is unlocked and reachable",
-      "state": "passed",
+      "state": "refused",
+      "code": "bootloader-not-in-fastboot",
+      "detail": "no fastboot device; boot the phone to the bootloader",
       "evidence": [
         "artifacts/receipts/fastboot-status.json"
-      ],
-      "detail": "mako \u00b7 mako 8GB \u00b7 bootloader MAKOZ30f \u00b7 unlocked"
+      ]
     },
     {
       "stage": "shim",
@@ -37,7 +38,7 @@
       "evidence": [
         "build/kernelcache.mako"
       ],
-      "detail": "9665576 bytes"
+      "detail": "9665472 bytes"
     },
     {
       "stage": "userspace",
@@ -54,12 +55,12 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "post-8c-path-unproven",
-      "detail": "Run 71: phone back in Android after Buffy restart; live L1 index 0xF01 = 0x00900402 immediately before one fault-caught GCC read; that read at VA 0xF0100000 offset 0x000 raised FSR 5 with FAR 0xF0100000; E2 value 0, E3 abort 1, D8 0xB10C0000; GIC RPR 0xF0 (E4), HPPIR 0x11 (E5), ICENABLER disable E6 0xFFFFFFFF, handler E7 1 before 97/98/99; 9F then 9C 74.93-75.33 s; 8C on XNU path after interrupt_init returned held 75.40-89.97 s as last marker; page debt DFSR 7 DFAR 0xC00F5000.",
+      "code": "post-8e-path-unproven",
+      "detail": "Run 72: 8C after interrupt_init returned (pe_armsupport.c:58) 76.50-76.90 s, 8D after pe_arm_init_interrupts returned (pe_init.c:187) 76.97-77.40 s, 8E after PE_init_platform returned (arm_init.c:194) 77.50-89.97 s and last marker; 90 after cache_initialize returned (arm_init.c:214) absent; GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F then 9C 76.07-76.47 s; GCC fault read removed and D8=0xB10C0000; page debt DFSR 7 DFAR 0xC00F5000.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]
     }
   ],
-  "next": "boot"
+  "next": "bootloader"
 }

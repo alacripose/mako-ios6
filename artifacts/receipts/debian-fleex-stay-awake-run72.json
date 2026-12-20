@@ -1,0 +1,201 @@
+{
+  "schema": "mako.debian-fleex-stay-awake-run72/1",
+  "at": "2026-12-20T10:26:02.811Z",
+  "run": 72,
+  "ticket": "T-MAKO-0001",
+  "host": "debian-fleex",
+  "address": "192.168.0.38",
+  "login": "ala",
+  "route": "door debian-run -> /usr/bin/ssh ala@192.168.0.38",
+  "separate_from": "run72 boot and capture evidence",
+  "source_user_receipt": {
+    "path": "artifacts/receipts/debian-fleex-stay-awake.json",
+    "bytes": 13975,
+    "blake3": "blake3:44f5d39e5b7b085e58fc81d4ef9a613f9c0740f0a61f9f7db77c4bcdc4a7b3c6"
+  },
+  "source_root_receipt": {
+    "path": "artifacts/receipts/debian-fleex-stay-awake-root.json",
+    "bytes": 6619,
+    "blake3": "blake3:441759dc6e9cd95886bfef34f309a8bd1089476a3998e2b0599b2e785249e8b7",
+    "at": "2026-12-18T11:07:59-07:00"
+  },
+  "before": {
+    "targets": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "masked\nmasked\nmasked\nmasked\n",
+      "stderr": ""
+    },
+    "logind": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "s \"ignore\"\ns \"ignore\"\ns \"ignore\"\n",
+      "stderr": ""
+    },
+    "lxqt": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "[General]\n__userfile__=true\nbacklightIdleness=0\nbacklightIdlenessOnBatteryDischarging=true\ndisableIdlenessWhenFullscreen=false\nenableBatteryWatcher=true\nenableExtMonLidClosedActions=false\nenableIdlenessBacklightWatcher=false\nenableIdlenessWatcher=false\nenableLidWatcher=true\niconType=1\nidlenessACAction=-1\nidlenessBatteryAction=-1\nidlenessAction=-1\nlidClosedAcAction=-1\nlidClosedAction=-1\nlidClosedExtMonAcAction=-1\nlidClosedExtMonAction=-1\npowerLowAction=-1\npowerLowLevel=5\npowerLowWarning=30\nrunCheckLevel=1\nshowIcon=true\nuseThemeIcons=true\n",
+      "stderr": ""
+    },
+    "xset": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "Keyboard Control:\n  auto repeat:  on    key click percent:  0    LED mask:  00000000\n  XKB indicators:\n    00: Caps Lock:   off    01: Num Lock:    off    02: Scroll Lock: off\n    03: Compose:     off    04: Kana:        off    05: Sleep:       off\n    06: Suspend:     off    07: Mute:        off    08: Misc:        off\n    09: Mail:        off    10: Charging:    off    11: Shift Lock:  off\n    12: Group 2:     off    13: Mouse Keys:  off\n  auto repeat delay:  500    repeat rate:  33\n  auto repeating keys:  00ffffffdffffbbf\n                        fadfffefffedffff\n                        9fffffffffffffff\n                        fff7ffffffffffff\n  bell percent:  0    bell pitch:  400    bell duration:  100\nPointer Control:\n  acceleration:  2/1    threshold:  4\nScreen Saver:\n  prefer blanking:  no    allow exposures:  no\n  timeout:  0    cycle:  0\nColors:\n  default colormap:  0x20    BlackPixel:  0x0    WhitePixel:  0xffffff\nFont Path:\n  /usr/share/fonts/X11/misc,/usr/share/fonts/X11/100dpi/:unscaled,/usr/share/fonts/X11/75dpi/:unscaled,/usr/share/fonts/X11/Type1,/usr/share/fonts/X11/100dpi,/usr/share/fonts/X11/75dpi,built-ins\nDPMS (Display Power Management Signaling):\n  Standby: 600    Suspend: 600    Off: 600\n  DPMS is Disabled\n",
+      "stderr": ""
+    },
+    "procs": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "3194 /usr/bin/lxqt-powermanagement\n",
+      "stderr": ""
+    },
+    "wifi": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "802-11-wireless.powersave:disable\n",
+      "stderr": ""
+    }
+  },
+  "actions": {
+    "write_lxqt": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "write_xs_override": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "write_x11_autostart": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "xset_now": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "xscreensaver_stop": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "lxqt_restart": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "restart-requested\n",
+      "stderr": ""
+    },
+    "lxqt_after_restart": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "18703 /usr/bin/lxqt-powermanagement\n",
+      "stderr": ""
+    },
+    "wifi_powersave_set": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "Error: Failed to modify connection 'DeadLock&Drop': Insufficient privileges\n",
+      "stderr": ""
+    },
+    "wifi_powersave_read": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "802-11-wireless.powersave:disable\n",
+      "stderr": ""
+    }
+  },
+  "after": {
+    "targets": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "masked\nmasked\nmasked\nmasked\n",
+      "stderr": ""
+    },
+    "logind": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "s \"ignore\"\ns \"ignore\"\ns \"ignore\"\n",
+      "stderr": ""
+    },
+    "lxqt": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "[General]\n__userfile__=true\nbacklightIdleness=0\nbacklightIdlenessOnBatteryDischarging=true\ndisableIdlenessWhenFullscreen=false\nenableBatteryWatcher=true\nenableExtMonLidClosedActions=false\nenableIdlenessBacklightWatcher=false\nenableIdlenessWatcher=false\nenableLidWatcher=true\niconType=1\nidlenessACAction=-1\nidlenessBatteryAction=-1\nidlenessAction=-1\nlidClosedAcAction=-1\nlidClosedAction=-1\nlidClosedExtMonAcAction=-1\nlidClosedExtMonAction=-1\npowerLowAction=-1\npowerLowLevel=5\npowerLowWarning=30\nrunCheckLevel=1\nshowIcon=true\nuseThemeIcons=true\n",
+      "stderr": ""
+    },
+    "xset": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "Keyboard Control:\n  auto repeat:  on    key click percent:  0    LED mask:  00000000\n  XKB indicators:\n    00: Caps Lock:   off    01: Num Lock:    off    02: Scroll Lock: off\n    03: Compose:     off    04: Kana:        off    05: Sleep:       off\n    06: Suspend:     off    07: Mute:        off    08: Misc:        off\n    09: Mail:        off    10: Charging:    off    11: Shift Lock:  off\n    12: Group 2:     off    13: Mouse Keys:  off\n  auto repeat delay:  500    repeat rate:  33\n  auto repeating keys:  00ffffffdffffbbf\n                        fadfffefffedffff\n                        9fffffffffffffff\n                        fff7ffffffffffff\n  bell percent:  0    bell pitch:  400    bell duration:  100\nPointer Control:\n  acceleration:  2/1    threshold:  4\nScreen Saver:\n  prefer blanking:  no    allow exposures:  no\n  timeout:  0    cycle:  0\nColors:\n  default colormap:  0x20    BlackPixel:  0x0    WhitePixel:  0xffffff\nFont Path:\n  /usr/share/fonts/X11/misc,/usr/share/fonts/X11/100dpi/:unscaled,/usr/share/fonts/X11/75dpi/:unscaled,/usr/share/fonts/X11/Type1,/usr/share/fonts/X11/100dpi,/usr/share/fonts/X11/75dpi,built-ins\nDPMS (Display Power Management Signaling):\n  Standby: 600    Suspend: 600    Off: 600\n  DPMS is Disabled\n",
+      "stderr": ""
+    },
+    "procs": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "18703 /usr/bin/lxqt-powermanagement\n",
+      "stderr": ""
+    },
+    "inhibit": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "WHO            UID  USER PID  COMM           WHAT  WHY                                       MODE\nModemManager   0    root 719  ModemManager   sleep ModemManager needs to reset devices       delay\nNetworkManager 0    root 688  NetworkManager sleep NetworkManager needs to turn off networks delay\nUPower         0    root 1249 upowerd        sleep Pause device polling                      delay\nLXQt Session   1000 ala  1018 lxqt-session   sleep Start screen locker before sleep.         delay\n\n4 inhibitors listed.\n",
+      "stderr": ""
+    },
+    "wifi": {
+      "held": true,
+      "refusal": null,
+      "exit": 0,
+      "stdout": "802-11-wireless.powersave:disable\n",
+      "stderr": ""
+    }
+  },
+  "root_readback": {
+    "targets_masked": true,
+    "targets_active_inactive": true,
+    "logind_idle_action": "ignore",
+    "logind_idle_action_usec": 1800000000,
+    "logind_handle_lid_switch": "ignore",
+    "logind_handle_lid_switch_external_power": "ignore",
+    "logind_handle_lid_switch_docked": "ignore",
+    "dropin": "/etc/systemd/logind.conf.d/99-stay-awake.conf",
+    "note": "Root targets were masked and logind drop-in was installed on 2026-12-18; live readback on 2026-12-20 still shows masked x4 and ignore values. No root write was needed this run."
+  },
+  "settings_after": {
+    "sleep_targets": "masked x4, inactive x4",
+    "idle_suspend": "logind IdleAction=ignore; sleep.target masked; lxqt enableIdlenessWatcher=false idlenessACAction=-1",
+    "hibernate": "hibernate.target and hybrid-sleep.target masked",
+    "blanking": "xset prefer blanking: no; timeout 0; cycle 0; DPMS is Disabled",
+    "lid_close_ac": "logind HandleLidSwitch=ignore; HandleLidSwitchExternalPower=ignore; HandleLidSwitchDocked=ignore; lxqt lidClosedAcAction=-1 lidClosedAction=-1",
+    "wifi_powersave": "disable"
+  }
+}
