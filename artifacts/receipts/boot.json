@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T03:28:42Z",
+  "at": "2026-12-20T03:36:30Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "mapped-timer-offset-hang-same-pte-attrs",
-  "detail": "Run 51 mapped GIC distributor and GCC with the same plain S=0 AP=PRW attr and read PTEs side by side: UART 0x16340012 (A0), GIC 0x02000012 (A1), GCC 0x00900012 (A2), timer 0x0200A012 (D3); all low 12 bits 0x012. Mapped UART read D6 0x00000000. Mapped timer GPT_COUNT at offset 0x08 hung: M36 held to dark 46.70 s, no D4. GCC (D8), GIC (D7) and timer offset 0 (D5) reads were not reached. Shim clocks still ran: F1 0x00001594, F2 0x0022BB87, F3 0x000078E3, F4 0x0072A46D, F5 1, F6 1, F7 0x01000101. Android returned.",
+  "code": "mapped-gcc-read-hang-same-pte-attrs",
+  "detail": "Run 52 reordered the mapped reads with the same maps and PTEs. PTEs: UART 0x16340012 (A0), GIC 0x02000012 (A1), GCC 0x00900012 (A2), timer 0x0200A012 (D3), all low bits 0x012. UART offset 0 read D6 0x00000000 held from 40.50 s to dark at 48.43 s. GCC offset 0 read D8 did not appear, so GCC hung first. GIC distributor (D7), timer offset 0 (D5) and timer offset 0x08 (D4) were not reached. Shim clocks ran again: F1 0x00001594, F2 0x0022BB97, F3 0x000078E2, F4 0x0072A418, F5 1, F6 1, F7 0x01000101. Android returned.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:5cc645c77e6a53434c84f7d38f3b926db2800e530863cff0e1dac2a886e1750c",
-  "image_sha256": "838fcea2f89d3040aa0c176d10118762655b7a047950a7f2146b1e497e5a3a03",
+  "image_blake3": "blake3:25e5eb424956f7ad6ffb5bedcf1ec1235c68d225622ed6dcce4a65856b90632d",
+  "image_sha256": "bbcbaa3d5f24bfda62a40914b3733610e4f8943fd57ec2e1c358c18b16868dee",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:9766e1eba1cbcb649771b2d22adcefceb47c640927ae05ed2aea376e3689d005",
-  "kernel_sha256": "e1ea25cd2e49244294ca15d78d506c6694a98ed6fa59984c0b4a786de2c41d42",
+  "kernel_blake3": "blake3:230f741308c769f60d5931e8cb90639e186a9c1f9415b1ffa27a80049d744d56",
+  "kernel_sha256": "edc12869bc3e936c77af8dc918f1f4a2c9c47605baf758e11a7184b87a1397cc",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -448,15 +448,15 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 34519,
-    "source_blake3": "blake3:8dcb9626cf84ef80519f4afceb313322db78cd3f287e1a200759e6707c9fb6ef",
+    "source_bytes": 34614,
+    "source_blake3": "blake3:5f543db113f876d9de1e553d121e8b9a8fb392e8fc16e3fc175eb9c26a0489a6",
     "markers": "GIC path markers M17-M21 and M23-M39 unique; M36 before the timer control read at 0x0200A000 offset 0x000, M37 after it and grid 0xB5; M38 before the distributor read at 0x02000000 offset 0x000, M39 after it and grid 0xB6; GCC and CPU interface reads are not in this boot; pe_armsupport.c keeps M15, M16 and M22",
     "build_host": "Debian 192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "e1ea25cd2e49244294ca15d78d506c6694a98ed6fa59984c0b4a786de2c41d42",
-    "kernel_blake3": "blake3:9766e1eba1cbcb649771b2d22adcefceb47c640927ae05ed2aea376e3689d005",
-    "boot_image_sha256": "838fcea2f89d3040aa0c176d10118762655b7a047950a7f2146b1e497e5a3a03",
-    "boot_image_blake3": "blake3:5cc645c77e6a53434c84f7d38f3b926db2800e530863cff0e1dac2a886e1750c",
+    "kernel_sha256": "edc12869bc3e936c77af8dc918f1f4a2c9c47605baf758e11a7184b87a1397cc",
+    "kernel_blake3": "blake3:230f741308c769f60d5931e8cb90639e186a9c1f9415b1ffa27a80049d744d56",
+    "boot_image_sha256": "bbcbaa3d5f24bfda62a40914b3733610e4f8943fd57ec2e1c358c18b16868dee",
+    "boot_image_blake3": "blake3:25e5eb424956f7ad6ffb5bedcf1ec1235c68d225622ed6dcce4a65856b90632d",
     "boot_image_bytes": 9963520,
     "prior_attempt": {
       "run": 43,
@@ -984,7 +984,7 @@
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
     },
-    "boot_image_receipt_blake3": "5c1f0f7eff8b168e110496a11dad79709bae8a92831087a8cc2753b6bae700e1",
+    "boot_image_receipt_blake3": "b214e7ff4d799ca2342302a1192dbccd409d39aeb05c331ecb2557078546e1bb",
     "run45": {
       "capture": "artifacts/obs/run45.mp4",
       "capture_bytes": 41880126,
@@ -1426,6 +1426,69 @@
       "fault": "mapped timer read hangs at offset 0x08 as well as offset 0; PTE low bits 0x012 match the working UART page",
       "not_checked": "GCC (D8), GIC distributor (D7) and timer offset 0 (D5) data reads were not reached because timer offset 0x08 hung first.",
       "next": "Run 52 with the same maps and PTEs but reorder reads: UART offset 0, GCC offset 0, GIC distributor offset 0, timer offset 0, timer offset 0x08 last."
+    },
+    "run52": {
+      "capture": "artifacts/obs/run52.mp4",
+      "capture_bytes": 43353187,
+      "capture_duration_s": 75,
+      "capture_sha256": "216e6a7a1e7c8dba72ad1eb5d3ad202a558e0d969b216ff300aa6aea9a576d85",
+      "capture_blake3": "blake3:2779fc3ca54eb99bce9e027af016f3d4fc63d2ca104f9443cbb669101737de27",
+      "preboot": "artifacts/obs/run52-preboot.json",
+      "preboot_blake3": "blake3:f31cfddbe82645c2123c77ea6a08a46bb62d9c8c9730dbe53cab5e9966d3ded1",
+      "marker_sequence": "Shim baseline E0-E7 and enable F1 GPT_COUNT 0x00001594, F2 DGT_COUNT 0x0022BB97, F3 GPT_COUNT 0x000078E2, F4 DGT_COUNT 0x0072A418, F5 GPT_ENABLE 1, F6 DGT_ENABLE 1, F7 SPSS_TIMER_STATUS 0x01000101. Kernel C4 UART 0x00000000 (36.77-36.87 s), C8 attr 0, C9 timer VA 0xC00F5000, D3 timer PTE 0x0200A012, A0 UART PTE 0x16340012, A1 GIC PTE 0x02000012, A2 GCC PTE 0x00900012, D6 UART read 0x00000000 held 40.50-48.00 s, dark 48.43 s, no D8; D7/D5/D4 not reached.",
+      "grids": [
+        {
+          "tag": "D3",
+          "value": "0x0200A012",
+          "meaning": "timer PTE valid AP=PRW S=0"
+        },
+        {
+          "tag": "A0",
+          "value": "0x16340012",
+          "meaning": "UART PTE valid AP=PRW S=0"
+        },
+        {
+          "tag": "A1",
+          "value": "0x02000012",
+          "meaning": "GIC distributor PTE valid AP=PRW S=0"
+        },
+        {
+          "tag": "A2",
+          "value": "0x00900012",
+          "meaning": "GCC PTE valid AP=PRW S=0"
+        },
+        {
+          "tag": "D6",
+          "value": "0x00000000",
+          "meaning": "mapped UART offset 0 read"
+        },
+        {
+          "tag": "D8",
+          "value": null,
+          "meaning": "mapped GCC offset 0; did not appear, GCC hung"
+        },
+        {
+          "tag": "D7",
+          "value": null,
+          "meaning": "mapped GIC distributor offset 0; not reached"
+        },
+        {
+          "tag": "D5",
+          "value": null,
+          "meaning": "mapped timer offset 0; not reached"
+        },
+        {
+          "tag": "D4",
+          "value": null,
+          "meaning": "mapped timer offset 0x08; not reached"
+        }
+      ],
+      "where_hang": "Mapped GCC offset 0 read hung; D8 did not appear and D6 0x00000000 held until dark at 48.43 s.",
+      "last_marker": "D6",
+      "fault": "mapped GCC read hangs with PTE 0x00900012 while mapped UART answers with PTE 0x16340012; same low bits 0x012",
+      "not_checked": "GIC distributor offset 0 (D7), timer offset 0 (D5) and timer offset 0x08 (D4) were not reached.",
+      "frame_sampling": "Second text-only frame sampling over ssh showed D6 0x00000000 from 40.50 s through 48.00 s, dark at 48.50 s; main decoder skipped this grid due to its brightness threshold.",
+      "next": "Run 53 reorder: UART offset 0, GIC distributor offset 0 (D7), timer offset 0 (D5), timer offset 0x08 (D4), GCC offset 0 last."
     }
   }
 }
