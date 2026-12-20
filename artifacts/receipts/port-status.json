@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T11:28:34+00:00",
+  "at": "2026-12-20T11:41:24+00:00",
   "device": "mako",
   "stages": [
     {
@@ -37,7 +37,7 @@
       "evidence": [
         "build/kernelcache.mako"
       ],
-      "detail": "9665892 bytes"
+      "detail": "9666008 bytes"
     },
     {
       "stage": "userspace",

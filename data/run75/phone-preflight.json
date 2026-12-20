@@ -1,0 +1,68 @@
+{
+  "schema": "mako.phone-preflight/1",
+  "run": 75,
+  "saw_phone": false,
+  "boot_attempted": false,
+  "initial_check": {
+    "at": "2026-12-20T11:32:42.167Z",
+    "adb": {
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    "fastboot": {
+      "held": true,
+      "refusal": null,
+      "stdout": ""
+    }
+  },
+  "rechecks": [
+    {
+      "attempt": 1,
+      "at": "2026-12-20T11:37:37.107Z",
+      "adb": {
+        "held": true,
+        "refusal": null,
+        "stdout": "List of devices attached\r\n\r\n"
+      },
+      "fastboot": {
+        "held": true,
+        "refusal": null,
+        "stdout": ""
+      }
+    },
+    {
+      "attempt": 2,
+      "at": "2026-12-20T11:37:47.302Z",
+      "adb": {
+        "held": true,
+        "refusal": null,
+        "stdout": "List of devices attached\r\n\r\n"
+      },
+      "fastboot": {
+        "held": true,
+        "refusal": null,
+        "stdout": ""
+      }
+    },
+    {
+      "attempt": 3,
+      "at": "2026-12-20T11:38:02.490Z",
+      "adb": {
+        "held": true,
+        "refusal": null,
+        "stdout": "List of devices attached\r\n\r\n"
+      },
+      "fastboot": {
+        "held": true,
+        "refusal": null,
+        "stdout": ""
+      }
+    }
+  ],
+  "gaps_seconds": [
+    10,
+    15
+  ],
+  "note": "No adb device line and no fastboot device in any check. Boot was not attempted."
+}

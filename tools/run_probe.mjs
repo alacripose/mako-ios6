@@ -7,11 +7,12 @@ const DOOR = "F:/Documents/systems_orchestration_manager/orchestration-devkit/ta
 const T2P = "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6";
 const T3 = "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager";
 const SERIAL = "01acf2a84f107762";
-const CAPTURE = "/home/ala/mako-run74.mp4";
-const CAPTURE_LOG = "/home/ala/mako-run74.log";
+const CAPTURE = "/home/ala/mako-run75.mp4";
+const CAPTURE_LOG = "/home/ala/mako-run75.log";
 const CAPTURE_SECONDS = 90;
-const LOCAL_MP4 = "F:/Documents/mako-ios6/artifacts/obs/run74.mp4";
-const LOCAL_PREBOOT = "F:/Documents/mako-ios6/artifacts/obs/run74-preboot.json";
+const LOCAL_MP4 = "F:/Documents/mako-ios6/artifacts/obs/run75.mp4";
+const LOCAL_PREBOOT = "F:/Documents/mako-ios6/artifacts/obs/run75-preboot.json";
+const LOCAL_RETURN = "F:/Documents/mako-ios6/artifacts/obs/run75-return.json";
 const SSH_BASE = ["-i", "/root/.ssh/desktop_ed25519", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null", "-o", "ConnectTimeout=5", "-o", "LogLevel=ERROR", "ala@192.168.0.38"];
 
 function door(args, input) {
@@ -148,17 +149,23 @@ async function main() {
     }
   }
 
+  const returnStart = new Date().toISOString();
   let back = null;
-  for (let i = 0; i < 60; i++) {
+  let lastAt = null;
+  let lastOut = "";
+  let polls = 0;
+  for (let i = 0; i < 150; i++) {
+    lastAt = new Date().toISOString();
     const r = door(["run", "--program", "adb.exe", "--ticket", T3, "--", "devices", "-l"]);
-    if (r.held && isAndroidDevice(r.stdout || "")) { back = r; backOk = true; break; }
+    lastOut = r.stdout || "";
+    polls++;
+    if (r.held && isAndroidDevice(lastOut)) { back = r; backOk = true; break; }
     await sleep(2000);
   }
-  if (backOk) {
-    console.log(JSON.stringify({ step: "android-return", held: true, stdout: back.stdout }));
-  } else {
-    console.log(JSON.stringify({ step: "android-return", held: false, detail: "no adb device after 120 s; continuing to collect capture before exit" }));
-  }
+  const returnReceipt = { schema: "mako.android-return/1", started_at: returnStart, returned: backOk, returned_at: backOk ? lastAt : null, last_check_at: lastAt, last_adb_stdout: lastOut, polls, wait_seconds: 300, watchdog_seconds: 100, capture: CAPTURE };
+  const rw = doorWrite(LOCAL_RETURN, JSON.stringify(returnReceipt, null, 2) + "
+");
+  console.log(JSON.stringify({ step: "android-return", held: backOk, at: lastAt, stdout: back ? back.stdout : undefined, detail: backOk ? "Android returned on its own" : "no adb device after 300 s; continuing to collect capture before exit", receipt_path: LOCAL_RETURN, receipt_held: rw.held, receipt_digest: rw.digest }));
 
   let done = false;
   for (let i = 0; i < 60; i++) {
