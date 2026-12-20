@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T03:36:30Z",
+  "at": "2026-12-20T03:47:09Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "mapped-gcc-read-hang-same-pte-attrs",
-  "detail": "Run 52 reordered the mapped reads with the same maps and PTEs. PTEs: UART 0x16340012 (A0), GIC 0x02000012 (A1), GCC 0x00900012 (A2), timer 0x0200A012 (D3), all low bits 0x012. UART offset 0 read D6 0x00000000 held from 40.50 s to dark at 48.43 s. GCC offset 0 read D8 did not appear, so GCC hung first. GIC distributor (D7), timer offset 0 (D5) and timer offset 0x08 (D4) were not reached. Shim clocks ran again: F1 0x00001594, F2 0x0022BB97, F3 0x000078E2, F4 0x0072A418, F5 1, F6 1, F7 0x01000101. Android returned.",
+  "code": "mapped-gic-read-hang-same-pte-attrs",
+  "detail": "Run 53 reordered the mapped reads with the same maps and PTEs and added a second timer map with TEX=1 C=0 B=0 S=0 AP kept (attr 0x00000040, PTE 0x0200A052 at VA 0xC00FB000). PTEs: UART 0x16340012 (A0), GIC 0x02000012 (A1), GCC 0x00900012 (A2), timer 0x0200A012 (D3), alias timer 0x0200A052 (A5). UART offset 0 read D6 0x00000000 held from 40.57 s to dark at 47.30 s. GIC distributor offset 0 read D7 did not appear, so GIC hung first. Timer offset 0 (D5), plain timer offset 0x08 (D4), alias timer offset 0x08 (D9) and GCC offset 0 (D8) were not reached. Shim clocks ran again: F1 0x00001594, F2 0x0022BAA9, F3 0x000078E2, F4 0x0072A324, F5 1, F6 1, F7 0x01000101. Android returned.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:25e5eb424956f7ad6ffb5bedcf1ec1235c68d225622ed6dcce4a65856b90632d",
-  "image_sha256": "bbcbaa3d5f24bfda62a40914b3733610e4f8943fd57ec2e1c358c18b16868dee",
+  "image_blake3": "blake3:feb0d48f6532f4c08826cc3dc68883d41b88a6a125865b4b985536860e5885e8",
+  "image_sha256": "e294e43cb086c8e738c42d1f65c1687b65b2dd39af9a5eaea13fa0f305e05608",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:230f741308c769f60d5931e8cb90639e186a9c1f9415b1ffa27a80049d744d56",
-  "kernel_sha256": "edc12869bc3e936c77af8dc918f1f4a2c9c47605baf758e11a7184b87a1397cc",
+  "kernel_blake3": "blake3:78e3cc7cd0f18925c495d5ac0d4ae4a1169bed185669fb2e2b4dc41ee967af29",
+  "kernel_sha256": "1f25f359d0f2bfea49edbb77f4e3d04f1702d78348b5c9e8506438356bd75e99",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9961472,
@@ -1489,6 +1489,85 @@
       "not_checked": "GIC distributor offset 0 (D7), timer offset 0 (D5) and timer offset 0x08 (D4) were not reached.",
       "frame_sampling": "Second text-only frame sampling over ssh showed D6 0x00000000 from 40.50 s through 48.00 s, dark at 48.50 s; main decoder skipped this grid due to its brightness threshold.",
       "next": "Run 53 reorder: UART offset 0, GIC distributor offset 0 (D7), timer offset 0 (D5), timer offset 0x08 (D4), GCC offset 0 last."
+    },
+    "run53": {
+      "capture": "artifacts/obs/run53.mp4",
+      "capture_bytes": 42558090,
+      "capture_duration_s": 75,
+      "capture_sha256": "ef9c3045f6ea7045c737a1ff20a232d5851216a5ec30aae05c556bf44ebe176a",
+      "capture_blake3": "blake3:dc9de33b1f7e8dc400c1c4ef725499af2a16be94c99977975c06d5f0be7f959f",
+      "preboot": "artifacts/obs/run53-preboot.json",
+      "preboot_blake3": "blake3:40f1b44f4624f8d78de1b93ee54fddd57f7b0c96a5cffed64d86c29d31d2e6a8",
+      "marker_sequence": "Shim baseline E0-E7 and enable F1 GPT_COUNT 0x00001594, F2 DGT_COUNT 0x0022BAA9, F3 GPT_COUNT 0x000078E2, F4 DGT_COUNT 0x0072A324, F5 GPT_ENABLE 1, F6 DGT_ENABLE 1, F7 SPSS_TIMER_STATUS 0x01000101. Kernel C4 UART 0x00000000 (35.87-35.97 s), C8 attr 0, C9 plain timer VA 0xC00F5000, D3 plain timer PTE 0x0200A012, A0 UART PTE 0x16340012, A1 GIC PTE 0x02000012, A2 GCC PTE 0x00900012, A5 alias timer PTE 0x0200A052, A6 alias timer VA 0xC00FB000, D6 UART read 0x00000000 held 40.57-47.07 s, dark 47.30 s, no D7; D5/D4/D9/D8 not reached.",
+      "grids": [
+        {
+          "tag": "D3",
+          "value": "0x0200A012",
+          "meaning": "plain timer PTE valid AP=PRW S=0 TEX=0 C=0 B=0"
+        },
+        {
+          "tag": "A0",
+          "value": "0x16340012",
+          "meaning": "UART PTE valid AP=PRW S=0"
+        },
+        {
+          "tag": "A1",
+          "value": "0x02000012",
+          "meaning": "GIC distributor PTE valid AP=PRW S=0"
+        },
+        {
+          "tag": "A2",
+          "value": "0x00900012",
+          "meaning": "GCC PTE valid AP=PRW S=0"
+        },
+        {
+          "tag": "A5",
+          "value": "0x0200A052",
+          "meaning": "alias timer PTE, TEX=1 (0x40), same page 0x0200A000"
+        },
+        {
+          "tag": "A6",
+          "value": "0xC00FB000",
+          "meaning": "alias timer VA"
+        },
+        {
+          "tag": "D6",
+          "value": "0x00000000",
+          "meaning": "mapped UART offset 0 read"
+        },
+        {
+          "tag": "D7",
+          "value": null,
+          "meaning": "mapped GIC distributor offset 0; did not appear, GIC hung"
+        },
+        {
+          "tag": "D5",
+          "value": null,
+          "meaning": "mapped timer offset 0; not reached"
+        },
+        {
+          "tag": "D4",
+          "value": null,
+          "meaning": "mapped timer offset 0x08 plain; not reached"
+        },
+        {
+          "tag": "D9",
+          "value": null,
+          "meaning": "mapped timer offset 0x08 through uncached alias; not reached"
+        },
+        {
+          "tag": "D8",
+          "value": null,
+          "meaning": "mapped GCC offset 0; not reached"
+        }
+      ],
+      "where_hang": "Mapped GIC distributor offset 0 read hung; D7 did not appear and D6 0x00000000 held until dark at 47.30 s.",
+      "last_marker": "D6",
+      "fault": "mapped GIC distributor read hangs with PTE 0x02000012 while mapped UART answers with PTE 0x16340012; same low bits 0x012",
+      "alias_mapping": "Second map of timer page with TEX=1 C=0 B=0 S=0 AP kept (attr 0x00000040) created PTE 0x0200A052 at VA 0xC00FB000; alias read not reached.",
+      "not_checked": "Timer offset 0 (D5), plain timer offset 0x08 (D4), alias timer offset 0x08 (D9) and GCC offset 0 (D8) were not reached. Plain-versus-alias read comparison not done.",
+      "frame_sampling": "Second text-only frame sampling at 0.25 s steps over ssh showed D6 0x00000000 from 40.57 s through 47.07 s, dark at 47.30 s; main decoder skipped this grid due to its brightness threshold.",
+      "next": "Run 54 reorder: UART offset 0, timer offset 0 (D5), plain timer offset 0x08 (D4), alias timer offset 0x08 (D9), GIC distributor offset 0 (D7), GCC offset 0 (D8) last."
     }
   }
 }
