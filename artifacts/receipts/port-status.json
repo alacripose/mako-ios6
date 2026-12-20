@@ -1,6 +1,6 @@
 {
   "schema": "mako.port-status/1",
-  "at": "2026-12-20T08:36:21+00:00",
+  "at": "2026-12-20T08:59:12+00:00",
   "device": "mako",
   "stages": [
     {
@@ -54,8 +54,8 @@
       "stage": "boot",
       "title": "the chain reaches SpringBoard",
       "state": "blocked",
-      "code": "post-d8-stop-before-timebase-entry",
-      "detail": "Run 69: long watchdog 0x00FFFFFF kept; page route debt DFSR 7 DFAR 0xC00F5000; table section VA 0xE0000000 -> PA 0x80C00000; live L1 alias 0xE0088000; index 0xF00 = 0x02000406 and index 0xF01 = 0 at 47-48 s before fallback GCC mapping; TTBCR 2, TTBR0/TTBR1 0x80C88018; four repeat GCC reads all 0xBAD00005; D8 0xB10C0000; marker 94 after probe; marker 96 after gic_dist_init held 79.27-89.97 s; 97-99, 9A, DA and DD not reached.",
+      "code": "post-9c-path-unproven",
+      "detail": "Run 70: long watchdog 0x00FFFFFF kept; page route debt DFSR 7 DFAR 0xC00F5000; post-map live L1 index 0xF01 = 0x00900402 and 0xF00 = 0x02000406; TTBCR 2, TTBR0/TTBR1 0x80C88018; GCC reads bypassed, D8 0xB10C0000; markers 9B,9A,DA,DD,97,98,99,9F,9C appeared; 9C held 78.07-89.97 s; 9E/9D not reached; no GCC Data Abort.",
       "evidence": [
         "artifacts/receipts/boot.json"
       ]

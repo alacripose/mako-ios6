@@ -1,18 +1,18 @@
 {
   "schema": "mako.boot/1",
-  "at": "2026-12-20T08:35:33Z",
+  "at": "2026-12-20T08:58:33Z",
   "device": "mako",
   "serial": "01acf2a84f107762",
   "booted": false,
   "state": "blocked",
-  "code": "post-d8-stop-before-timebase-entry",
-  "detail": "Run 69: long watchdog 0x00FFFFFF kept; page route debt DFSR 7 DFAR 0xC00F5000; table section VA 0xE0000000 -> PA 0x80C00000; live L1 alias 0xE0088000; index 0xF00 = 0x02000406 and index 0xF01 = 0 at 47-48 s before fallback GCC mapping; TTBCR 2, TTBR0/TTBR1 0x80C88018; four repeat GCC reads all 0xBAD00005; D8 0xB10C0000; marker 94 after probe; marker 96 after gic_dist_init held 79.27-89.97 s; 97-99, 9A, DA and DD not reached.",
+  "code": "post-9c-path-unproven",
+  "detail": "Run 70: long watchdog 0x00FFFFFF kept; page route debt DFSR 7 DFAR 0xC00F5000; post-map live L1 index 0xF01 = 0x00900402 and 0xF00 = 0x02000406; TTBCR 2, TTBR0/TTBR1 0x80C88018; GCC reads bypassed, D8 0xB10C0000; markers 9B,9A,DA,DD,97,98,99,9F,9C appeared; 9C held 78.07-89.97 s; 9E/9D not reached; no GCC Data Abort.",
   "image": "build/mako-boot-test.img",
-  "image_blake3": "blake3:e862839b2a7dc05ff1d92cfafe9e909bcf68a2cc2ded17134f18778aef507cec",
-  "image_sha256": "90f9f6a8aa0e8e01858912b9c52fb1e231fad4984dba1a2d7fcb1cb57bbc5f40",
+  "image_blake3": "blake3:55147fe850bea2113367c2734938a9c2f5623fe56446d8f04435e86e143a14fd",
+  "image_sha256": "385c2991ec512c6bff8824f0d5fdefb0a388bcc2c826c5ee30e31edb8ed8cc44",
   "kernel": "build/kernelcache.mako",
-  "kernel_blake3": "blake3:a53b98deafd53b82c88d7009cb54fdd3d5d1e4f424e5c9bb7fee7ce4d346d25e",
-  "kernel_sha256": "8c0f103e154b54456b7a48f736929f79351097669540b63eba79ff17af0f24cb",
+  "kernel_blake3": "blake3:a78dfc84a84383931243acd96df6cd4fdd47eb2e142753d2196a5432f6ef2025",
+  "kernel_sha256": "ef6d027b0d50cc9e0690340a0133aedf8196c5fb925ff71ea4dca979347dc76d",
   "header": {
     "magic": "ANDROID!",
     "kernel_size": 9665376,
@@ -56,7 +56,7 @@
       "timeout_seconds": 20,
       "value": "0x000a0000"
     },
-    "observed": "E0 at 29.67-29.80 s; no dark after E0; marker 96 held 79.27-89.97 s; 0x00FFFFFF watchdog did not fire inside 90 s capture",
+    "observed": "E0 at 29.67-29.80 s; no dark after; marker 9C held 78.07-89.97 s; 0x00FFFFFF watchdog did not fire inside 90 s capture",
     "previous_run66": {
       "timeout_seconds": 40,
       "value": "0x00140000"
@@ -346,13 +346,13 @@
       "recovered": true
     }
   ],
-  "screen_observation": "Run 69 capture: marker 96 held 79.27-89.97 s; no 9A, DA or DD.",
+  "screen_observation": "Run 70 capture: DA F000A000 and DD 1 painted; 97/98/99 returned; 9F then 9C held 78.07-89.97 s.",
   "usb_observation": {
     "before": "mako adb device transport_id 34, sys.boot_completed=1 at 08:23:58Z",
     "fastboot": "01acf2a84f107762 fastboot",
     "after_boot": "adb returned after watchdog at 08:35:33Z, transport_id 35, sys.boot_completed=1"
   },
-  "final_state": "blocked after marker 96 and before timebase_init entry 9A, DA and DD not reached; live L1 GCC slot read before fallback map; four GCC reads repeated",
+  "final_state": "blocked after marker 9C at 78.07-89.97 s; DA and DD painted; 97/98/99 returned; 9E/9D not reached",
   "image_layout_fixed": {
     "path": "build/mako-boot-test.img",
     "bytes": 9951232,
@@ -445,15 +445,15 @@
     "ticket": "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
     "door_ticket": "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
     "source": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
-    "source_bytes": 47183,
-    "source_blake3": "blake3:597081ff4ff3fc2bf886db6a8d101b4b7d1b3d7ad2d2cda42fdfcc0927fe9880",
-    "markers": "Run 69: live L1 alias 0x93; index 0xF00 0x91; index 0xF01 0x92; 0x94 after mako_gcc_probe; 0x95 before/0x96 after mako_gic_dist_init; 0x97/0x98/0x99 around GIC CPU writes; 0x9A timebase_init entry; gic_cpu_init moved after DD; D8 blocked kept; page route debt kept.",
+    "source_bytes": 46455,
+    "source_blake3": "blake3:fd5ce509ac140cc5cf5fd7896b8c57cf6152e149c91e98f658333d9fd08ad1d6",
+    "markers": "Run 70: live L1 alias 0x93, index 0xF00 0x91 and 0xF01 0x92 after mako_map_device_sections; GCC probe bypass with 0xED,0xA2,0xCE,D8 blocked; 0x9B after controller_ready; explicit mako_timebase_init; 0x9F after return; 0x9C after ml_set_interrupts_enabled; 0x9E/0x9D caller path guard; DA/DD; GIC CPU 0x97/0x98/0x99 after DD.",
     "build_host": "192.168.0.15",
     "build_exit": 0,
-    "kernel_sha256": "8c0f103e154b54456b7a48f736929f79351097669540b63eba79ff17af0f24cb",
-    "kernel_blake3": "blake3:a53b98deafd53b82c88d7009cb54fdd3d5d1e4f424e5c9bb7fee7ce4d346d25e",
-    "boot_image_sha256": "90f9f6a8aa0e8e01858912b9c52fb1e231fad4984dba1a2d7fcb1cb57bbc5f40",
-    "boot_image_blake3": "blake3:e862839b2a7dc05ff1d92cfafe9e909bcf68a2cc2ded17134f18778aef507cec",
+    "kernel_sha256": "ef6d027b0d50cc9e0690340a0133aedf8196c5fb925ff71ea4dca979347dc76d",
+    "kernel_blake3": "blake3:a78dfc84a84383931243acd96df6cd4fdd47eb2e142753d2196a5432f6ef2025",
+    "boot_image_sha256": "385c2991ec512c6bff8824f0d5fdefb0a388bcc2c826c5ee30e31edb8ed8cc44",
+    "boot_image_blake3": "blake3:55147fe850bea2113367c2734938a9c2f5623fe56446d8f04435e86e143a14fd",
     "boot_image_bytes": 9967616,
     "prior_attempt": "run68",
     "run35": {
@@ -969,7 +969,7 @@
       "evidence_route": "Text-only pixel sampling through door debian-run on capture host 192.168.0.38; no local image read.",
       "next": "Any mapped read of the timer page hangs while UART mapped reads and MMU-off physical reads of the timer page work. Attributes or ordering are back on the table."
     },
-    "boot_image_receipt_blake3": "blake3:89da12b409e6939bfdded889f55dc275f96d1d0b60b4ec2afe24fe72dec7b81d",
+    "boot_image_receipt_blake3": "blake3:d9e5d45f4fecf1dc3683f487fb9c4320bdec5f219d8fc29585786d6799cd29cb",
     "run45": {
       "capture": "artifacts/obs/run45.mp4",
       "capture_bytes": 41880126,
@@ -3120,10 +3120,10 @@
       "frame_sampling": "Text-only frame scan every frame through door ssh on 192.168.0.38 confirmed F1-F7, E0, C4, C2, CA, CB, EA, DC at 38.87-38.93 s, B9 at 39.37-39.43 s, BA at 39.87-39.93 s, BD at 40.40-40.43 s, F9 from 40.77 s, dark at 67.63 s; decoder threshold corrected to 55/65; no temp file, no local image read, no frames or sheets.",
       "next": "Run 63 should read PA 0x02002000 offset 0 through the proven 1 MB section at VA 0xF0002000 with EA/DC markers, after printing the section descriptor and before any page-based GIC CPU read, to separate page mapping from a GIC CPU block hang."
     },
-    "where_hang": "EF pending from 52.67-66.50 s; dark 66.57-90.00 s, 40.00 s after E0 at 26.57 s.",
-    "last_marker": "EF",
-    "fault": "Live TTBR0=TTBR1=0x80C88018, live base 0x80C88000, live L1 0x80CAC001 -> L2 0x80CAC000, old L2 0, wrote and read back 0x02002016, ran DSB/TLBIALL/ISB, page still aborted FSR 7 FAR 0xC00F5000; section control DC=1.",
-    "not_checked": "Live L2 readback came through the same linear alias; no independent section read of L2 slot; gPhysBase/gVirtBase not painted; no DCCMVAC cache clean; cause of FSR 7 not confirmed.",
+    "where_hang": "Marker 9C held 78.07-89.97 s (358 frames); no 9E/9D; path beyond 9C not marked.",
+    "last_marker": "9C",
+    "fault": "Page route debt remains; GCC reads bypassed so no GCC Data Abort.",
+    "not_checked": "Why GCC reads raised FSR 5 with slot 0x00900402; exact run69 stop; caller path from XNU with controller_ready 0; continuation beyond 9C to SpringBoard.",
     "frame_sampling": "Text-only frame scan every frame through door ssh on 192.168.0.38; decoder data/run65/decode65.py; no temp file, no local image read, no frames or sheets.",
     "next": "Run 66 should print gPhysBase, gVirtBase and mako_phys_to_virt(live_l2_phys); map a 1 MB section to the L2 physical region and read slot 0xAC3D4 through it; clean the table line to PoC with DCCMVAC then DSB, TLBIALL, ISB before reading VA 0xC00F5000; keep the section control and the 40 s watchdog and 90 s capture.",
     "prose_and_lifestream": "tools/prose_write.py calls family_prose_gate.rewrite for note and README paragraph; lifestream and collab refused --as juno as roster-row-absent, exit 1, recorded in data/run65/lifestream65.json; not retried.",
@@ -3778,7 +3778,7 @@
         "receipt": "artifacts/receipts/gate-run.json"
       }
     },
-    "source_sha256": "3eb51a8d45f88dd675da424dc92bad491eeab7cead125e5d8dab51a0454f539f",
+    "source_sha256": "80779ed9c79f5928b19d7314d070888b0b58a2388691a68b305538d4fb7a20a3",
     "run68": {
       "capture": "artifacts/obs/run68.mp4",
       "capture_bytes": 41192761,
@@ -3966,6 +3966,127 @@
         "refusals": 0,
         "stdout_blake3": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
         "stdout_file": "data/run69/gate69-stdout.txt",
+        "receipt": "artifacts/receipts/gate-run.json"
+      }
+    },
+    "phone_check": "At 08:58:33Z adb devices showed no phone; fastboot devices showed no phone at 08:56:27Z; phone did not return within the observation window; no power press or reset was done.",
+    "gate": {
+      "exit": 0,
+      "checks": 12,
+      "refusals": 0,
+      "stdout_blake3": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
+      "stdout_file": "data/run70/gate70-stdout.txt",
+      "receipt": "artifacts/receipts/gate-run.json"
+    },
+    "run70": {
+      "capture": "artifacts/obs/run70.mp4",
+      "capture_bytes": 41040752,
+      "capture_duration_s": 90,
+      "capture_sha256": "665a513d360aad18ea4356311aed4b1b5d77994ce3f7086035f995ce3b4c9e96",
+      "capture_blake3": "blake3:142aa6be3e8808a30bbbf67ca136a6167b68b72dc739c03337ece9e09bbc911c",
+      "preboot": "artifacts/obs/run70-preboot.json",
+      "preboot_blake3": "blake3:4215ba5f099337c10297740a466939d704cb8189fbd3a22593668e0fd0dadd5a",
+      "grids": [
+        {
+          "tag": "93",
+          "value": "0xE0088000",
+          "meaning": "live L1 alias after map at 59.83-60.03 s"
+        },
+        {
+          "tag": "91",
+          "value": "0x02000406",
+          "meaning": "live L1 index 0xF00 after map at 60.43-60.53 s"
+        },
+        {
+          "tag": "92",
+          "value": "0x00900402",
+          "meaning": "live L1 index 0xF01 after map at 60.77-61.03 s"
+        },
+        {
+          "tag": "A2",
+          "value": "0x00900402",
+          "meaning": "GCC strongly ordered descriptor at 71.30-71.37 s"
+        },
+        {
+          "tag": "CE",
+          "value": "0x00900406",
+          "meaning": "GCC shared descriptor at 71.83-71.93 s"
+        },
+        {
+          "tag": "D8",
+          "value": "0xB10C0000",
+          "meaning": "blocked sentinel at 72.43-72.50 s"
+        },
+        {
+          "tag": "94",
+          "value": "0x00000001",
+          "meaning": "after probe at 72.93-73.00 s"
+        },
+        {
+          "tag": "96",
+          "value": "0x00000001",
+          "meaning": "after gic_dist_init at 73.03-73.50 s"
+        },
+        {
+          "tag": "9B",
+          "value": "0x00000001",
+          "meaning": "after controller_ready at 73.57-74.03 s"
+        },
+        {
+          "tag": "9A",
+          "value": "0x00000001",
+          "meaning": "explicit timebase_init entry at 74.07-74.60 s"
+        },
+        {
+          "tag": "DA",
+          "value": "0xF000A000",
+          "meaning": "timer base at 75.17-75.23 s"
+        },
+        {
+          "tag": "DD",
+          "value": "0x00000001",
+          "meaning": "timebase ready at 75.77-75.83 s"
+        },
+        {
+          "tag": "97",
+          "value": "0x00000001",
+          "meaning": "before GIC CPU PRIMASK at 75.90-76.40 s"
+        },
+        {
+          "tag": "98",
+          "value": "0x00000001",
+          "meaning": "after PRIMASK at 76.47-76.97 s"
+        },
+        {
+          "tag": "99",
+          "value": "0x00000001",
+          "meaning": "after GIC CPU CTRL at 77.00-77.50 s"
+        },
+        {
+          "tag": "9F",
+          "value": "0x00000001",
+          "meaning": "after explicit timebase_init returned at 77.57-78.03 s"
+        },
+        {
+          "tag": "9C",
+          "value": "0x00000001",
+          "meaning": "after ml_set_interrupts_enabled at 78.07-89.97 s; last marker"
+        }
+      ],
+      "where_hang": "Marker 9C held 78.07-89.97 s (358 frames); no 9E/9D; path beyond 9C not marked.",
+      "last_marker": "9C",
+      "fault": "Page route debt remains; GCC reads bypassed with D8 blocked.",
+      "correction": "Run 69 live L1 index 0xF01 = 0 was read before the map; after the map it is 0x00900402.",
+      "not_checked": "Why GCC reads raised FSR 5; exact run69 stop; caller path from XNU; continuation beyond 9C to SpringBoard.",
+      "frame_sampling": "Text-only frame scan every frame through door ssh on capture host; decoder data/run70/decode70.py; full decode data/run70/decode70-output.txt; no temp file.",
+      "next": "Run 71 keep GCC bypass, keep explicit timebase bring-up, add marker beyond 9C on XNU path.",
+      "phone_check": "At 08:58:33Z adb devices showed no phone; fastboot devices showed no phone at 08:56:27Z; phone did not return within the observation window; no power press or reset was done.",
+      "gate": {
+        "exit": 0,
+        "checks": 12,
+        "refusals": 0,
+        "stdout_blake3": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
+        "stdout_file": "data/run70/gate70-stdout.txt",
         "receipt": "artifacts/receipts/gate-run.json"
       }
     }

@@ -7,11 +7,11 @@ const DOOR = "F:/Documents/systems_orchestration_manager/orchestration-devkit/ta
 const T2P = "T-MAKO-0002 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6";
 const T3 = "T-MAKO-0003 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager";
 const SERIAL = "01acf2a84f107762";
-const CAPTURE = "/home/ala/mako-run69.mp4";
-const CAPTURE_LOG = "/home/ala/mako-run69.log";
+const CAPTURE = "/home/ala/mako-run70.mp4";
+const CAPTURE_LOG = "/home/ala/mako-run70.log";
 const CAPTURE_SECONDS = 90;
-const LOCAL_MP4 = "F:/Documents/mako-ios6/artifacts/obs/run69.mp4";
-const LOCAL_PREBOOT = "F:/Documents/mako-ios6/artifacts/obs/run69-preboot.json";
+const LOCAL_MP4 = "F:/Documents/mako-ios6/artifacts/obs/run70.mp4";
+const LOCAL_PREBOOT = "F:/Documents/mako-ios6/artifacts/obs/run70-preboot.json";
 const SSH_BASE = ["-i", "/root/.ssh/desktop_ed25519", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null", "-o", "ConnectTimeout=5", "-o", "LogLevel=ERROR", "ala@192.168.0.38"];
 
 function door(args, input) {
