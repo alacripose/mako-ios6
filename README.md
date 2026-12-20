@@ -18,6 +18,8 @@ claims more than its receipt shows.
 `python tools/port.py status` rewrites `artifacts/receipts/port-status.json`; `site/index.html` is
 generated from it by `python tools/landing.py`.
 
+Run 63 (2026-12-20) mapped PA 0x02000000 as a 1 MB section at VA 0xF0000000 with descriptor 0x02000406. The GIC distributor control at PA 0x02000000 offset 0 read 0x00000001 through VA 0xF0000000 (A9/AA at 47.83-48.40 s), and GIC CPU offset 0 at PA 0x02002000 read 0x00000001 through VA 0xF0002000 (EA/DC at 48.83-49.43 s) with no data abort (FA/FB absent). The page-based GIC CPU read at PA 0x02002000 still hung (B9 0xC00F4000, BA 0x80CA8001, BD 0x02002012, F9 pending 51.40-74.97 s, DA absent). the section route answered while the page route did not. The run 62 timer value 0x0004765C at PA 0x0200A008 matches the Linux timer record GPT count offset and is consistent with a 32-bit counter at 32768 Hz. Full note: data/probes/2026-12-20-mako-section-gic-block-probe.md.
+
 ## Kernel board and sub-items
 
 The mako board lives in `sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c` and `.h`, is listed in
