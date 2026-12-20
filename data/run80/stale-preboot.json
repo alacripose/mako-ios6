@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-20T21:25:36.174Z",
+  "capture": "/home/ala/mako-run80.mp4",
+  "log": "/home/ala/mako-run80.log",
+  "checks": [
+    {
+      "name": "pre-reboot",
+      "growing": true,
+      "a_size": 786480,
+      "b_size": 2097200,
+      "a_running": true,
+      "b_running": true
+    },
+    {
+      "name": "before-fastboot-boot",
+      "growing": true,
+      "a_size": 14155824,
+      "b_size": 15466544,
+      "a_running": true,
+      "b_running": true
+    }
+  ],
+  "log_tail": "[mjpeg @ 0x55eff3453b40] unable to decode APP fields: Invalid data found when processing input\n[mjpeg @ 0x55eff3458200] unable to decode APP fields: Invalid data found when processing input\n"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "mako.android-return/1",
+  "boot_at": "2026-12-20T21:31:02.406Z",
+  "returned": false,
+  "observed_at": "2026-12-20T21:39:04.336Z",
+  "last_adb_stdout": "List of devices attached\r\n\r\n",
+  "last_fastboot_stdout": "",
+  "watchdog_seconds": 100,
+  "capture": "/home/ala/mako-run80.mp4",
+  "note": "run_probe.mjs reached the tool command timeout at 295 s during the adb return wait and was killed before it wrote the return receipt; no return to Android was observed before the kill. This receipt records the later direct check."
+}

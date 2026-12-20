@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-20T21:41:46.517Z",
+  "records": [
+    {
+      "route": "lifestream",
+      "at": "2026-12-20T21:41:46.389Z",
+      "args": [
+        "lifestream",
+        "--say",
+        "run 80 mako UART L1 descriptor and GCC clock reads: marker 70 slot 0xF02 descriptor 0x16300402; GCC offsets 0x2c60 0x2c64 0x2ca0 all fault FSR full word 0x00000005 FAR equal VA at 0xF0102C60 0xF0102C64 0xF0102CA0; raw serial markers 71 72 73 not reached in 90 s; first fastboot boot used stale local image and was discarded; rebuilt image boot at 21:31:02Z did not return to adb by 21:39:04Z with fastboot empty so reset answer unknown",
+        "--as",
+        "juno",
+        "--ticket",
+        "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"detail\": \"roster identity \\\"juno\\\" was refused\",\n  \"held\": false,\n  \"refusal\": \"roster-row-absent\",\n  \"route\": \"lifestream\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "route": "collab",
+      "at": "2026-12-20T21:41:46.517Z",
+      "args": [
+        "collab",
+        "--post",
+        "run 80 mako UART L1 descriptor and GCC clock reads: marker 70 slot 0xF02 descriptor 0x16300402; GCC offsets 0x2c60 0x2c64 0x2ca0 all fault FSR full word 0x00000005 FAR equal VA at 0xF0102C60 0xF0102C64 0xF0102CA0; raw serial markers 71 72 73 not reached in 90 s; first fastboot boot used stale local image and was discarded; rebuilt image boot at 21:31:02Z did not return to adb by 21:39:04Z with fastboot empty so reset answer unknown",
+        "--as",
+        "juno",
+        "--ticket",
+        "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"detail\": \"roster identity \\\"juno\\\" was refused\",\n  \"held\": false,\n  \"refusal\": \"roster-row-absent\",\n  \"route\": \"collab\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}

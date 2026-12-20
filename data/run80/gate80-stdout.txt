@@ -1,0 +1,14 @@
+[ok] a-device-receipt-names-the-phone-or-a-refusal: the device receipt says what adb answered
+[ok] a-fastboot-receipt-carries-the-bootloader-answer: unlocked is read from the bootloader, not assumed
+[ok] every-stage-names-its-proof-or-its-refusal: no stage is a mood: each one carries evidence or a code
+[ok] a-passed-stage-has-an-artifact: a pass without a file is a claim
+[ok] the-package-is-signed: an identity and a signature exist beside the payload
+[ok] the-package-subscribes-to-the-settings-package: the payload carries the base's identity and a mutation record
+[ok] every-signed-file-is-the-file-on-disk: a package signs the bytes it serves
+[ok] the-package-signature-verifies: the publisher's key verifies the record
+[ok] the-prose-checker-runs: the family checker reads this project
+[ok] no-refused-construction-is-drawn: brand headers, lane bars and family-surface footers
+[ok] no-heredoc-in-a-tool: the family refuses heredocs in runnable files
+[ok] the-landing-page-matches-the-receipts: site/index.html is generated from evidence
+
+12 checks, 0 refusals
