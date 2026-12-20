@@ -1,0 +1,39 @@
+{
+  "schema": "mako.phone-preflight/1",
+  "run": 77,
+  "checks": [
+    {
+      "at_adb": "2026-12-20T12:53:35.082Z",
+      "adb_held": true,
+      "adb_refusal": null,
+      "adb_exit": 0,
+      "adb_stdout": "List of devices attached\r\n\r\n",
+      "adb_stdout_digest": "blake3:1b85356bde9dab3217fd9ef25c23ee0ac1717c315468f643a5008e1384b964a6",
+      "at_fastboot": "2026-12-20T12:53:35.185Z",
+      "fastboot_held": true,
+      "fastboot_refusal": null,
+      "fastboot_exit": 0,
+      "fastboot_stdout": "",
+      "fastboot_stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+    },
+    {
+      "at_adb": "2026-12-20T12:53:36.180Z",
+      "adb_held": true,
+      "adb_refusal": null,
+      "adb_exit": 0,
+      "adb_stdout": "List of devices attached\r\n\r\n",
+      "adb_stdout_digest": "blake3:1b85356bde9dab3217fd9ef25c23ee0ac1717c315468f643a5008e1384b964a6",
+      "at_fastboot": "2026-12-20T12:53:36.270Z",
+      "fastboot_held": true,
+      "fastboot_refusal": null,
+      "fastboot_exit": 0,
+      "fastboot_stdout": "",
+      "fastboot_stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+    }
+  ],
+  "debian": {
+    "held": true,
+    "refusal": null,
+    "stdout": "Linux cua-driver 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux\n"
+  }
+}

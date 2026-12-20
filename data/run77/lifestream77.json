@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-20T12:53:36.784Z",
+  "records": [
+    {
+      "route": "lifestream",
+      "args": [
+        "lifestream",
+        "--say",
+        "run 77 mako source sweep: phone dark, check phone and source sweep done",
+        "--as",
+        "juno",
+        "--ticket",
+        "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"detail\": \"roster identity \\\"juno\\\" was refused\",\n  \"held\": false,\n  \"refusal\": \"roster-row-absent\",\n  \"route\": \"lifestream\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "route": "collab",
+      "at": "2026-12-20T12:53:36.846Z",
+      "args": [
+        "collab",
+        "--post",
+        "run 77 mako source sweep: phone dark, check phone and source sweep done",
+        "--as",
+        "juno",
+        "--ticket",
+        "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6"
+      ],
+      "exit": 1,
+      "stdout": "{\n  \"detail\": \"roster identity \\\"juno\\\" was refused\",\n  \"held\": false,\n  \"refusal\": \"roster-row-absent\",\n  \"route\": \"collab\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}

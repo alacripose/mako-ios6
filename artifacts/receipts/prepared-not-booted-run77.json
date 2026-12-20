@@ -1,0 +1,44 @@
+{
+  "schema": "mako.prepared-not-booted/1",
+  "at": "2026-12-20T12:58:03.622Z",
+  "run": 77,
+  "state": "prepared-not-booted",
+  "code": "phone-absent-before-boot",
+  "booted": false,
+  "capture": false,
+  "detail": "Run 77 checked adb and fastboot through the door at 12:53:35Z and 12:53:36Z and the phone was absent. No boot, capture, marker readback or Android return time ran. Source sweep mapped the post-A5 path and found no new proven fix. Run 76 source, kernel and boot image remain unchanged and ready.",
+  "kernel": "build/kernelcache.mako",
+  "kernel_bytes": 9666008,
+  "kernel_sha256": "c28621df868475672affb2427b9059dfcd1dc3a9e094fb498be335a133130e68",
+  "kernel_blake3": "blake3:ff6c4c790ad5f32d00dc1f800a5051653b461b7676f96a767410ecc12f05f7b9",
+  "image": "build/mako-boot-test.img",
+  "image_bytes": 9967616,
+  "image_sha256": "0a547d65f5be81ac6efd0f21f157409abcc68ec798ecf163348c7e80d6c75c69",
+  "image_blake3": "blake3:cbd31c995f709e854b013aea4bac0ee5d9903405f5da826f8085f78cad0836d5",
+  "boot_image_receipt": "artifacts/receipts/boot-image-run76.json",
+  "cmdline": "console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug",
+  "cmdline_contains_no_cache": false,
+  "watchdog_seconds": 100,
+  "watchdog_value": "0x00320000",
+  "trampoline_sha256": "e900138704a3345fb41e74277ae4081d3d3383165c99ca2af2852ea9ff48c2fa",
+  "source_changed": false,
+  "fix_applied": false,
+  "sweep_note": "data/probes/2026-12-20-mako-run77-post-a5-source-sweep-and-phone-absent-prepared-record.md",
+  "next_stops": [
+    "cache_initialize A7/A8 at arm_init.c:231, no cache hook and no D-cache invalidate before enable at cache.s:220-225",
+    "arm_processor_identify kprintf CPU print at arm_init.c:267",
+    "init_vfp at arm_init.c:272 sets CPACR but not FPEXC.EN, then machine_startup first printf and clock path"
+  ],
+  "phone_preflight": "data/run77/phone-preflight.json",
+  "lifestream_refusal": {
+    "at": "2026-12-20T12:53:36.784Z",
+    "refusal": "roster-row-absent",
+    "record": "data/run77/lifestream77.json"
+  },
+  "debian": {
+    "host": "192.168.0.15",
+    "reached": true,
+    "read_only": true,
+    "uname": "Linux cua-driver 6.12.115+deb13.1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.115-2 (2026-11-01) x86_64 GNU/Linux"
+  }
+}

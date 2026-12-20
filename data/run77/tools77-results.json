@@ -1,0 +1,48 @@
+{
+  "port_status": {
+    "exit": 1,
+    "inner_exit": 3,
+    "held": false,
+    "refusal": "script-failed",
+    "stdout": "{\n  \"schema\": \"mako.port-status/1\",\n  \"at\": \"2026-12-20T12:58:16+00:00\",\n  \"device\": \"mako\",\n  \"stages\": [\n    {\n      \"stage\": \"device\",\n      \"title\": \"the phone answers adb as mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"artifacts/receipts/device-status.json\"\n      ],\n      \"detail\": \"01acf2a84f107762 \\u00b7 Android 9 \\u00b7 msm8960\"\n    },\n    {\n      \"stage\": \"bootloader\",\n      \"title\": \"the bootloader is unlocked and reachable\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"artifacts/receipts/fastboot-status.json\"\n      ],\n      \"detail\": \"mako \\u00b7 mako 8GB \\u00b7 bootloader MAKOZ30f \\u00b7 unlocked\"\n    },\n    {\n      \"stage\": \"shim\",\n      \"title\": \"an ARMv7 loader starts XNU on mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"build/shim-mako.img\"\n      ],\n      \"detail\": \"4096 bytes\"\n    },\n    {\n      \"stage\": \"kernel\",\n      \"title\": \"XNU 2107 (iOS 6) builds for mako\",\n      \"state\": \"passed\",\n      \"evidence\": [\n        \"build/kernelcache.mako\"\n      ],\n      \"detail\": \"9666008 bytes\"\n    },\n    {\n      \"stage\": \"userspace\",\n      \"title\": \"an iOS 6 system image is staged and read\",\n      \"state\": \"passed\",\n      \"code\": \"userspace-staged\",\n      \"detail\": \"iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest\",\n      \"evidence\": [\n        \"images/iPhone4,1_6.1.3_10B329_Restore.ipsw\",\n        \"artifacts/receipts/ipsw-status.json\"\n      ]\n    },\n    {\n      \"stage\": \"boot\",\n      \"title\": \"the chain reaches SpringBoard\",\n      \"state\": \"blocked\",\n      \"code\": \"post-a5-pre-cache-kprintf-unproven\",\n      \"detail\": \"Run 73: A3 early sanity at 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 after MAKO_MARK(13) arm_init.c:197 78.33-78.70 s; A5 after PE_parse_boot_argn(-no-cache) arm_init.c:213 78.73-89.97 s (338 frames) last marker; A6 kprintf arm_init.c:220, A7 cache.s:183, A8 cache.s:213, 90 arm_init.c:224 absent. Source cache.s:183 EnterARM(cache_initialize) has no cache ops table and mako board has no platform cache hook. Stop between A5 and A6 before cache_initialize. GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F/9C; D8=0xB10C0000 with no faulting GCC read; page debt FA FSR 7 FB FAR 0xC00F5000.\",\n      \"evidence\": [\n        \"artifacts/receipts/boot.json\"\n      ]\n    }\n  ],\n  \"next\": \"boot\"\n}\n",
+    "stdout_digest": "blake3:d9814e30fc9bcaa808bf6287b88f0d4fea88fb5d64af73117251324b321442a1",
+    "interpreter": "wsl.exe -d Debian -e python3"
+  },
+  "port_plan": {
+    "exit": 0,
+    "inner_exit": 0,
+    "held": true,
+    "refusal": null,
+    "stdout": "# The next step\n\nWritten by `python tools/port.py plan` from `port-status.json`.\n\n| stage | state | code | what proves it |\n|---|---|---|---|\n| device | passed |  | 01acf2a84f107762 · Android 9 · msm8960 |\n| bootloader | passed |  | mako · mako 8GB · bootloader MAKOZ30f · unlocked |\n| shim | passed |  | 4096 bytes |\n| kernel | passed |  | 9666008 bytes |\n| userspace | passed | userspace-staged | iPhone4,1_6.1.3_10B329_Restore.ipsw: iOS 6.1.3 (10B329), product iPhone4,1, Apple A5, 32-bit ARMv7 Cortex-A9 class, BuildManifest read with 2 identities and 1 kernelcache entries; architecture not in manifest |\n| boot | blocked | post-a5-pre-cache-kprintf-unproven | Run 73: A3 early sanity at 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 after MAKO_MARK(13) arm_init.c:197 78.33-78.70 s; A5 after PE_parse_boot_argn(-no-cache) arm_init.c:213 78.73-89.97 s (338 frames) last marker; A6 kprintf arm_init.c:220, A7 cache.s:183, A8 cache.s:213, 90 arm_init.c:224 absent. Source cache.s:183 EnterARM(cache_initialize) has no cache ops table and mako board has no platform cache hook. Stop between A5 and A6 before cache_initialize. GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F/9C; D8=0xB10C0000 with no faulting GCC read; page debt FA FSR 7 FB FAR 0xC00F5000. |\n\n## What has to be supplied\n\n- **boot** — Run 73: A3 early sanity at 35.90-36.03 s; 8C 76.87-77.27 s; 8D 77.30-77.77 s; 8E 77.87-78.23 s; A4 after MAKO_MARK(13) arm_init.c:197 78.33-78.70 s; A5 after PE_parse_boot_argn(-no-cache) arm_init.c:213 78.73-89.97 s (338 frames) last marker; A6 kprintf arm_init.c:220, A7 cache.s:183, A8 cache.s:213, 90 arm_init.c:224 absent. Source cache.s:183 EnterARM(cache_initialize) has no cache ops table and mako board has no platform cache hook. Stop between A5 and A6 before cache_initialize. GIC E4 RPR 0xF0, E5 HPPIR 0x11, E6 0xFFFFFFFF, E7 1 then 97/98/99; 9F/9C; D8=0xB10C0000 with no faulting GCC read; page debt FA FSR 7 FB FAR 0xC00F5000.\n\n",
+    "stdout_digest": "blake3:1dbeeea0bc8beb2182f68309a399dca7a98ab1bfb4e0d92ae7ea474dbcfdfd0a",
+    "interpreter": "wsl.exe -d Debian -e python3"
+  },
+  "landing": {
+    "exit": 0,
+    "inner_exit": 0,
+    "held": true,
+    "refusal": null,
+    "stdout": "wrote site/index.html\n",
+    "stdout_digest": "blake3:060853d7baf81cddead700807a8d83162697a86f8c8e234b3ffdac6134e876c6",
+    "interpreter": "wsl.exe -d Debian -e python3"
+  },
+  "landing_check": {
+    "exit": 0,
+    "inner_exit": 0,
+    "held": true,
+    "refusal": null,
+    "stdout": "landing current\n",
+    "stdout_digest": "blake3:1d87ed8ea63e928a876afcf4918aa535afdb3bcea01ad5a228e86591ae1ff5a8",
+    "interpreter": "wsl.exe -d Debian -e python3"
+  },
+  "gate": {
+    "exit": 0,
+    "inner_exit": 0,
+    "held": true,
+    "refusal": null,
+    "stdout": "[ok] a-device-receipt-names-the-phone-or-a-refusal: the device receipt says what adb answered\n[ok] a-fastboot-receipt-carries-the-bootloader-answer: unlocked is read from the bootloader, not assumed\n[ok] every-stage-names-its-proof-or-its-refusal: no stage is a mood: each one carries evidence or a code\n[ok] a-passed-stage-has-an-artifact: a pass without a file is a claim\n[ok] the-package-is-signed: an identity and a signature exist beside the payload\n[ok] the-package-subscribes-to-the-settings-package: the payload carries the base's identity and a mutation record\n[ok] every-signed-file-is-the-file-on-disk: a package signs the bytes it serves\n[ok] the-package-signature-verifies: the publisher's key verifies the record\n[ok] the-prose-checker-runs: the family checker reads this project\n[ok] no-refused-construction-is-drawn: brand headers, lane bars and family-surface footers\n[ok] no-heredoc-in-a-tool: the family refuses heredocs in runnable files\n[ok] the-landing-page-matches-the-receipts: site/index.html is generated from evidence\n\n12 checks, 0 refusals\n",
+    "stdout_digest": "blake3:0ad91fbedcd602fc3140be18e988c761924ef3a4d7799e8d5acec575479c8268",
+    "interpreter": "wsl.exe -d Debian -e python3"
+  },
+  "gate_stdout_file": "data/run77/gate77-stdout.txt"
+}
