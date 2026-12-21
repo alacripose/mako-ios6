@@ -1,0 +1,12 @@
+## 5. Not measured, blocked
+- No boot ran in this ticket. The phone stays on Android and the boot waits for Ala. Markers 0x65, 0x66, 0x67 and 0x68 built in run 85 are still unread; markers 0x65 and 0x66 depend on the abort path being reached.
+- The effect of cs_enforcement_disable=1, debug=0x14e, msgbuf=1048576 and keepsyms=1 on mako is predicted from source lines only, not measured. The next real boot will show the kprintf and panic behavior.
+- amfi_get_out_of_my_way=1 has no consumer in this kernel tree. It is a carried expectation, not a verified effect.
+- The boot blocker from run 79 (abort FA FSR=0x00000005, FB FAR=0xF0240008, UART status read at VA from the section route) is unchanged by this ticket.
+
+## 6. SSDF and Rule of Three
+- Recording the exact source lines, before and after digests of the edited tool, the kernel and image digests and the byte-level readback serves NIST SP 800-218 SSDF practices RV.1, RV.3, PW.7 and PW.8.
+- Rule of Three: no third instance of a refactor pattern occurred. One string change and one new checker script were made; no refactor was done.
+
+## 7. Gate, ledger, ticket, commit, push and PR
+This note was rewritten by tools/prose_write.py through the door script route and checked with the pinned family prose gate and tools/gate.py. The ledger row is appended through tools/record_row.py. The commit, push and PR are made through the door routes and the GitHub integration under T-MAKO-0002 on branch feat/T-MAKO-0001-mako-board. Evidence: logs/evidence/2026-12-21-run86-T-MAKO-0002.jsonl.

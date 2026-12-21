@@ -1,0 +1,22 @@
+## 4. Change made through the door and real-world runs
+### Edit
+Door replace on F:/Documents/mako-ios6/tools/build_boot_image.py: before blake3:e5f4819f5b9da11d73acfaab5147e8b37233e111eec0cffdf0ed1c715cd5e4c3; after 7,085 bytes blake3:3d30bac015547f3508f57ef3c9b59d807c96ba340cbbf7abbe1dbc7aa42412ac, 131 lines. The change is line 9 only.
+
+### Debian sync and build (door debian-write and debian-run, 192.168.0.15)
+- Synced tools/build_boot_image.py to /home/alacrity/mako-toolchain/mako-ios6/tools/build_boot_image.py. Debian sha256: b3c012b96776e2b19d7db61dc2ebda232f1f482fafd5fb7020bb23bb22dda44a.
+- Kernel input: /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys, 9,671,080 bytes, sha256 b54d3f35b1df32c28318fb989430cb84189046411b6563d01e0ec6786608c0d7 (the run 85 kernel).
+- Trampoline source: /home/alacrity/mako-toolchain/mako-ios6/shim/mako_boot.S, sha256 ed2be1180cfa15e5ea2d841ddd53ad39fd17c0392dee7185852dd3e338139006.
+- Command: /usr/bin/python3 /home/alacrity/mako-toolchain/mako-ios6/tools/build_boot_image.py --kernel .../mach_kernel.sys --asm .../shim/mako_boot.S --out /home/alacrity/mako-toolchain/mako-ios6/build/mako-boot-test.img. Exit 0, stderr empty.
+- Actual build output (JSON, 2,657 bytes, blake3:c3fb2007...), quoted lines: kernel_bytes 9671080; kernel_sha256 b54d3f35b1df32c28318fb989430cb84189046411b6563d01e0ec6786608c0d7; bootargs_phys 0x80c82000; header.cmdline "console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug debug=0x14e msgbuf=1048576 keepsyms=1 amfi_get_out_of_my_way=1 cs_enforcement_disable=1"; image.path /home/alacrity/mako-toolchain/mako-ios6/build/mako-boot-test.img; image.bytes 9975808; image.sha256 50c5f08522f2686cc9623834c14f2d296a10d84c4ce97657d1251dbcd02cc57c.
+- Build receipt: data/run86/boot86-build.json, 4,062 bytes, blake3:8274e8605a582e176423be771bb4136b53b5e3a430e20d0798f3c36ccbba4529.
+- The new image was pulled back through the door debian-pull route into build/mako-boot-test.img: 9,975,808 bytes, blake3:27c5fe27393f0ce7d160f2f2ae3a1f6816a6adee1b4ce098a77d3b0f02a5a4c7.
+
+### Readback of the image bytes on the real file (door script data/run86/check_boot_args.py)
+Output (exit 0), quoted:
+- bytes 9975808; sha256 50c5f08522f2686cc9623834c14f2d296a10d84c4ce97657d1251dbcd02cc57c; header_magic ANDROID!.
+- header_cmdline_bytes 199; bootargs_phys 0x80c82000; bootargs_file_offset 0x982800.
+- boot_args: version 1, pad 2, virtBase 0x80000000, physBase 0x80300000, memSize 0x8000000, topOfKernelData 0x80c84000.
+- boot_args_cmdline_bytes 199; match_header true; match_build_receipt true.
+- Arguments seen in the image: console=ttyHSL0,115200,n8 / androidboot.hardware=mako / lpj=67677 / user_debug=31 / vmalloc=340M / buildvariant=userdebug / debug=0x14e / msgbuf=1048576 / keepsyms=1 / amfi_get_out_of_my_way=1 / cs_enforcement_disable=1.
+So the kernel command line in the Android header and in the in-memory boot_args block both carry the new arguments, and the file on disk is the image Debian built.
+

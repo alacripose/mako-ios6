@@ -1,0 +1,29 @@
+{
+  "read": {
+    "bytes": 7085,
+    "digest": "blake3:3d30bac015547f3508f57ef3c9b59d807c96ba340cbbf7abbe1dbc7aa42412ac",
+    "lines": 131
+  },
+  "debianWrite": {
+    "held": true,
+    "refusal": null,
+    "detail": null,
+    "bytes": 7085,
+    "digest": "blake3:3d30bac015547f3508f57ef3c9b59d807c96ba340cbbf7abbe1dbc7aa42412ac",
+    "stderr": ""
+  },
+  "debianShaBefore": {
+    "held": true,
+    "stdout": "b3c012b96776e2b19d7db61dc2ebda232f1f482fafd5fb7020bb23bb22dda44a  /home/alacrity/mako-toolchain/mako-ios6/tools/build_boot_image.py\nb54d3f35b1df32c28318fb989430cb84189046411b6563d01e0ec6786608c0d7  /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys\ned2be1180cfa15e5ea2d841ddd53ad39fd17c0392dee7185852dd3e338139006  /home/alacrity/mako-toolchain/mako-ios6/shim/mako_boot.S\n",
+    "refusal": null
+  },
+  "build": {
+    "held": true,
+    "exit": 0,
+    "refusal": null,
+    "stdout": "{\n  \"schema\": \"mako.boot-image/1\",\n  \"kernel\": \"/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys\",\n  \"kernel_bytes\": 9671080,\n  \"kernel_sha256\": \"b54d3f35b1df32c28318fb989430cb84189046411b6563d01e0ec6786608c0d7\",\n  \"segments\": [\n    {\n      \"name\": \"__TEXT\",\n      \"vmaddr\": 2147487744,\n      \"vmsize\": 6688768,\n      \"fileoff\": 0,\n      \"filesize\": 6688768\n    },\n    {\n      \"name\": \"__DATA\",\n      \"vmaddr\": 2154176512,\n      \"vmsize\": 466944,\n      \"fileoff\": 6688768,\n      \"filesize\": 172032\n    },\n    {\n      \"name\": \"__KLD\",\n      \"vmaddr\": 2154643456,\n      \"vmsize\": 8192,\n      \"fileoff\": 6864896,\n      \"filesize\": 8192\n    },\n    {\n      \"name\": \"__LAST\",\n      \"vmaddr\": 2154651648,\n      \"vmsize\": 0,\n      \"fileoff\": 0,\n      \"filesize\": 0\n    },\n    {\n      \"name\": \"__PRELINK_TEXT\",\n      \"vmaddr\": 2154651648,\n      \"vmsize\": 0,\n      \"fileoff\": 6873088,\n      \"filesize\": 0\n    },\n    {\n      \"name\": \"__PRELINK_STATE\",\n      \"vmaddr\": 2154651648,\n      \"vmsize\": 0,\n      \"fileoff\": 6873088,\n      \"filesize\": 0\n    },\n    {\n      \"name\": \"__PRELINK_INFO\",\n      \"vmaddr\": 2154651648,\n      \"vmsize\": 0,\n      \"fileoff\": 6873088,\n      \"filesize\": 0\n    },\n    {\n      \"name\": \"__LINKEDIT\",\n      \"vmaddr\": 2154651648,\n      \"vmsize\": 2801664,\n      \"fileoff\": 6873088,\n      \"filesize\": 2797992\n    }\n  ],\n  \"base\": \"0x80001000\",\n  \"end\": \"0x80982000\",\n  \"flat_image_bytes\": 9965568,\n  \"link_base\": \"0x80001000\",\n  \"boot_virt_base\": \"0x80000000\",\n  \"boot_phys_base\": \"0x80300000\",\n  \"load_base\": \"0x80300000\",\n  \"kernel_offset\": \"0x00001000\",\n  \"kernel_phys\": \"0x80301000\",\n  \"entry_va\": \"0x8011a8e0\",\n  \"entry_phys\": \"0x8041a8e0\",\n  \"bootargs_phys\": \"0x80c82000\",\n  \"bootargs_virt_after_mmu\": \"0x80982000\",\n  \"top_of_kernel_data_phys\": \"0x80c84000\",\n  \"mem_size\": \"0x08000000\",\n  \"trampoline_bytes\": 1492,\n  \"trampoline_sha256\": \"87bddf10fd82dfcaef44f1a3349d669c5abed2202bdcff9c4188ee73b6127b3e\",\n  \"header\": {\n    \"magic\": \"ANDROID!\",\n    \"kernel_size\": 9973760,\n    \"kernel_addr\": \"0x80300000\",\n    \"ramdisk_size\": 0,\n    \"ramdisk_addr\": \"0x81800000\",\n    \"second_size\": 0,\n    \"second_addr\": \"0x81100000\",\n    \"tags_addr\": \"0x80200100\",\n    \"page_size\": 2048,\n    \"cmdline\": \"console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug debug=0x14e msgbuf=1048576 keepsyms=1 amfi_get_out_of_my_way=1 cs_enforcement_disable=1\"\n  },\n  \"image\": {\n    \"path\": \"/home/alacrity/mako-toolchain/mako-ios6/build/mako-boot-test.img\",\n    \"bytes\": 9975808,\n    \"sha256\": \"50c5f08522f2686cc9623834c14f2d296a10d84c4ce97657d1251dbcd02cc57c\"\n  }\n}\n",
+    "stderr": "",
+    "stdout_bytes": 2657,
+    "stdout_digest": "blake3:c3fb20074f76353a04c468f28e875c9386802fcb64cb5f1db63d9d63b6e39042"
+  }
+}

@@ -1,0 +1,19 @@
+## 3. Method chosen and applied: boot arguments, adapted to mako XNU
+Evidence for the choice: the boot image is the one artifact the port builds and flashes on every probe run, and the XNU source in this tree directly consumes several of the retrora1n arguments. A signed Mach-O patch cannot be built or tested on this machine (see the table). A boot-args change can be built, read back and checked byte-for-byte today.
+
+Old CMDLINE (tools/build_boot_image.py line 9 before the change):
+`console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug`
+
+New CMDLINE (tools/build_boot_image.py line 9 after the change):
+`console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug debug=0x14e msgbuf=1048576 keepsyms=1 amfi_get_out_of_my_way=1 cs_enforcement_disable=1`
+
+### What each appended argument does in this tree
+- `debug=0x14e` from tools/device.py:43. Parsed at osfmk/arm/model_dep.c:436. Flag bits from osfmk/kern/debug.h:175-183: DB_HALT 0x1, DB_PRT 0x2, DB_NMI 0x4, DB_KPRT 0x8, DB_SLOG 0x20, DB_ARP 0x40, DB_LOG_PI_SCRN 0x100. So 0x14e = 0x100 | 0x40 | 0x20 | 0x8 | 0x4 | 0x2. DB_HALT (0x1) is clear, so halt_in_debugger stays 0 and the Debugger call at model_dep.c:462 is not taken. DB_PRT sets disable_debug_output = FALSE at model_dep.c:441 (the default is TRUE at osfmk/kern/debug.c:96). DB_SLOG sets systemLogDiags = TRUE at model_dep.c:443. DB_LOG_PI_SCRN sets logPanicDataToScreen = TRUE at model_dep.c:445. DB_KPRT keeps serial output enabled before VM init at pexpert/arm/common/pe_kprintf.c:88-90. DB_NMI only matters when a NMI driver calls PE_enter_debugger (pexpert/gen/pe_gen.c:47-51; callers found are AppleNMI.cpp:109 and AppleARMNMI.cpp:91, which are not in the mako build). DB_ARP is read only by KDP ARP code (osfmk/kdp/kdp_udp.c:341).
+- `msgbuf=1048576` from tools/device.py:43. Parsed at bsd/kern/bsd_init.c:1187-1188, then log_setsize(msgbuf). It enlarges the kernel message buffer.
+- `keepsyms=1` is not from retrora1n. Parsed at osfmk/arm/model_dep.c:287; the comment at lines 160-161 says symbol translation runs only when keepsyms is supplied. It gives symbol names in panic output for the next probes.
+- `cs_enforcement_disable=1` from tools/device.py:43. Parsed at osfmk/vm/vm_fault.c:194-197 under #if CONFIG_ENFORCE_SIGNED_CODE and #if !SECURE_KERNEL. CONFIG_ENFORCE_SIGNED_CODE is an option in osfmk/conf/MASTER:256 and bsd/conf/MASTER:435; the literal define SECURE_KERNEL has 0 hits in the tree (door search digest blake3:af1349b9...). With the variable set to 1, the switch-protect write-fault refusal at vm_fault.c:2418-2423 and the taint condition at vm_fault.c:2435-2439 are not taken. This is a kernel-side step toward running unsigned or re-hashed iOS 6 userland binaries on mako.
+- `amfi_get_out_of_my_way=1` from tools/device.py:43. Door search of sources/xnu-hd2/xnu gives 0 hits (digest blake3:af1349b9...). It is carried only for the userland AMFI kext. Its effect on iOS 6 armv7 AMFI is not measured here.
+- `wdt=-1` from tools/device.py:43 is omitted. Door search gives 3 hits, all mbuf watchdog timestamps (bsd/kern/uipc_mbuf.c:610, 5915, 5970); no boot-arg parser exists in this tree. The mako APCS watchdog is armed by shim/mako_boot.S, not by XNU.
+- NyanSatan `amfi=0xff`: not added. No parser exists in this tree and no source was read for it in this run.
+- Existing arguments not changed: `-no-cache` (osfmk/arm/arm_init.c:211) and `serial` (osfmk/arm/arm_init.c:242) exist but were not requested and stay out.
+

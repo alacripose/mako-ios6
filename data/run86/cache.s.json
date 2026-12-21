@@ -1,0 +1,6 @@
+{
+  "detail": "The system cannot find the file specified. (os error 2)",
+  "held": false,
+  "path": "F:\\Documents\\mako-ios6\\sources\\xnu-hd2\\xnu\\osfmk\\arm\\cache.s",
+  "refusal": "read-failed"
+}

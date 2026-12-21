@@ -1,0 +1,11 @@
+{
+  "name": "kernelcache.release.n94",
+  "bytes": 7754020,
+  "head_hex": "33676d492451760010517600b84876006c6e726b4550595420000000040000006c6e726b0000000000000000000000000000000041544144cc477600b74776009a82bd10112caa32d289b941e7e77c53",
+  "head_ascii": "3gmI$Qv..Qv..Hv.lnrkEPYT .......lnrk................ATAD.Gv..Gv......,.2...A..|S",
+  "complzss_at": -1,
+  "lzss_at": -1,
+  "macho_le": -1,
+  "macho_be": -1,
+  "img3_magic": "33676d49"
+}

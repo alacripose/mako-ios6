@@ -1,0 +1,22 @@
+{
+  "ticket_before": {
+    "held": true,
+    "bytes": 6600,
+    "digest": "blake3:55157776c967fe32dc1b776d3406e89c1a0fc565e82f73b80f0173000bd77433",
+    "refusal": null
+  },
+  "ticket_replace": {
+    "held": true,
+    "refusal": null,
+    "bytes": 8473,
+    "digest": "blake3:99e53368e9bf1617dadb352688f0a6d5414c2d683f46f7dcaac6995accb5a132"
+  },
+  "ticket_after": {
+    "held": true,
+    "bytes": 8473,
+    "digest": "blake3:99e53368e9bf1617dadb352688f0a6d5414c2d683f46f7dcaac6995accb5a132",
+    "lines": 64,
+    "has_addendum": true,
+    "refusal": null
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "tags": [
+    [
+      "0x14",
+      "TYPE",
+      32
+    ],
+    [
+      "0x34",
+      "DATA",
+      7751628
+    ],
+    [
+      "0x764800",
+      "SEPO",
+      28
+    ],
+    [
+      "0x76481c",
+      "KBAG",
+      76
+    ],
+    [
+      "0x764868",
+      "KBAG",
+      100
+    ],
+    [
+      "0x7648cc",
+      "SHSH",
+      140
+    ],
+    [
+      "0x764958",
+      "CERT",
+      1996
+    ]
+  ],
+  "payload_len": 7751620,
+  "u32_0": 7751607,
+  "decompress": {
+    "zlib": "Error -3 while decompressing data: incorrect header check",
+    "gzip": "Not a gzipped file (b'\\x9a\\x82')",
+    "bz2": "Invalid data stream",
+    "lzma": "Input format not supported by decoder"
+  },
+  "zlib_obj": "Error -3 while decompressing data: incorrect header check",
+  "after_data_hex": "4f5045531c00000004000000110000000000000000000000000000004741424b4c000000380000000100000000010000413745a33167a2da3aefad3af6d8eae7",
+  "after_data_ascii": "OPES........................GABKL...8...........A7E.1g..:..:...."
+}

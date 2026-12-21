@@ -6,7 +6,7 @@ BOOT_VIRT_BASE = 0x80000000
 LOAD_BASE = 0x80300000
 KERNEL_OFFSET = 0x1000
 PAGE = 2048
-CMDLINE = "console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug"
+CMDLINE = "console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug debug=0x14e msgbuf=1048576 keepsyms=1 amfi_get_out_of_my_way=1 cs_enforcement_disable=1"  # T-MAKO-0002: appended args from epf78tv/retrora1n tools/device.py:43 (GPL-2.0, credit); parse sites osfmk/arm/model_dep.c:436,287 and bsd/kern/bsd_init.c:1187
 TAGS_ADDR = 0x80200100
 RAMDISK_ADDR = 0x81800000
 SECOND_ADDR = 0x81100000

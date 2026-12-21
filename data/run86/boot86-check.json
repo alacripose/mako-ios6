@@ -1,0 +1,43 @@
+{
+  "image": "/mnt/f/Documents/mako-ios6/build/mako-boot-test.img",
+  "bytes": 9975808,
+  "sha256": "50c5f08522f2686cc9623834c14f2d296a10d84c4ce97657d1251dbcd02cc57c",
+  "header_magic": "ANDROID!",
+  "header": {
+    "kernel_size": 9973760,
+    "kernel_addr": "0x80300000",
+    "ramdisk_size": 0,
+    "second_size": 0,
+    "tags_addr": "0x80200100",
+    "page_size": 2048
+  },
+  "header_cmdline": "console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug debug=0x14e msgbuf=1048576 keepsyms=1 amfi_get_out_of_my_way=1 cs_enforcement_disable=1",
+  "header_cmdline_bytes": 199,
+  "bootargs_phys": "0x80c82000",
+  "bootargs_file_offset": "0x982800",
+  "boot_args": {
+    "version": 1,
+    "pad": 2,
+    "virtBase": "0x80000000",
+    "physBase": "0x80300000",
+    "memSize": "0x8000000",
+    "topOfKernelData": "0x80c84000"
+  },
+  "boot_args_cmdline": "console=ttyHSL0,115200,n8 androidboot.hardware=mako lpj=67677 user_debug=31 vmalloc=340M buildvariant=userdebug debug=0x14e msgbuf=1048576 keepsyms=1 amfi_get_out_of_my_way=1 cs_enforcement_disable=1",
+  "boot_args_cmdline_bytes": 199,
+  "match_header": true,
+  "match_build_receipt": true,
+  "args": [
+    "console=ttyHSL0,115200,n8",
+    "androidboot.hardware=mako",
+    "lpj=67677",
+    "user_debug=31",
+    "vmalloc=340M",
+    "buildvariant=userdebug",
+    "debug=0x14e",
+    "msgbuf=1048576",
+    "keepsyms=1",
+    "amfi_get_out_of_my_way=1",
+    "cs_enforcement_disable=1"
+  ]
+}
