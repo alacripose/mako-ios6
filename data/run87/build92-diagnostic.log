@@ -1,0 +1,8 @@
+MAKEFLAGS=[]
+MFLAGS=[]
+MAKELEVEL=[]
+GNU Make 4.4.1
+EXIT=0
+ls: cannot access '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys': No such file or directory
+ls: cannot access '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/pexpert/DEBUG/pe_apq8064_mako.o': No such file or directory
+sha256sum: /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys: No such file or directory
