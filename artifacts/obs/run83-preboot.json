@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-20T23:38:14.558Z",
+  "capture": "/home/ala/mako-run83.mp4",
+  "log": "/home/ala/mako-run83.log",
+  "checks": [
+    {
+      "name": "before-fastboot-boot",
+      "growing": true,
+      "a_size": 786480,
+      "b_size": 2097200,
+      "a_running": true,
+      "b_running": true
+    }
+  ]
+}

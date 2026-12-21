@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-21T00:43:04.695Z",
+  "adb": {
+    "detail": "adb.exe is none of: an inspector ([\"git\", \"git.exe\", \"sha256sum\", \"sha256sum.exe\", \"where\", \"where.exe\", \"cargo\", \"cargo.exe\"]), a declared program with matching bytes, a compiler, a build driver, or a build artifact under the office",
+    "held": false,
+    "refusal": "run-script-program-refused"
+  },
+  "capture": {
+    "held": true,
+    "exit": 0,
+    "stdout": "2a52ed7b5537e6b6f98cac746a3a9b829714e9cfcee0e8d19d9294e5f8265fcc  /home/ala/mako-run83.mp4\n37088794\nduration=90.000000\nsize=37088794\n",
+    "stderr": ""
+  },
+  "artifacts/obs/run83-preboot.json": {
+    "held": true,
+    "bytes": 307,
+    "digest": "blake3:a1c30bf9f94e39b8ccb9c96c7696b7dfa75895f3cf3710c88ba4ccfb3dfe6931"
+  },
+  "artifacts/obs/run83-return.json": {
+    "held": true,
+    "bytes": 8850,
+    "digest": "blake3:37e60f28a58e73dfe4c13685a3a05b2e761d55769dffa2848038251854e8c73c"
+  },
+  "artifacts/receipts/boot-image-run83.json": {
+    "held": true,
+    "bytes": 1665,
+    "digest": "blake3:064f5150859fa41f07971df95c5299d2b4ea29901be1d2e924fd97e56bde8fb4"
+  },
+  "data/run83/decode_final_output.txt": {
+    "held": true,
+    "bytes": 5304,
+    "digest": "blake3:cd8331c43fd546133499b6eb68e4997a35fbdb7c6b3873a0fae2017156a8949c"
+  },
+  "data/run83/decode_seg_43_57.txt": {
+    "held": true,
+    "bytes": 2962,
+    "digest": "blake3:4e28abe0dab5c2989a47b28aa9d8b8098a728da2e9c8796ea11b9dabb32419e7"
+  },
+  "data/run83/decode_seg_49_60.txt": {
+    "held": true,
+    "bytes": 4070,
+    "digest": "blake3:430e305a2248e57fce07431f44843a78d30582098a88eb8bc35b8d182c6d73a8"
+  },
+  "data/run83/decode_seg_58_72.txt": {
+    "held": true,
+    "bytes": 4812,
+    "digest": "blake3:dee17847d8a9716c5298cadc3db22fe525663c444085a291bd58895ab7487add"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "mako.phone-preflight/1",
+  "at": "2026-12-20T23:37:50.254Z",
+  "serial": "01acf2a84f107762",
+  "adb_stdout": "List of devices attached\r\n01acf2a84f107762       device product:occam model:Nexus_4 device:mako transport_id:1\r\n\r\n",
+  "adb_held": true,
+  "adb_digest": "blake3:c2205ce90beae0eb061fbfe77e7349582833a64eeafa1a76af583146c66b62e2"
+}

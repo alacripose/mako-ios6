@@ -1,0 +1,25 @@
+{
+  "address": "192.168.0.2:8842",
+  "claim": "lifestream|Juno|logs/authority/2026-12-21-juno-name-row.jsonl|blake3:3a91d6c8140a0fda4999fa22a6079fa976784b8a55ee53510c0e34ff48849e5f|T-JUNO-0001 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+  "detail": "Juno posted on lifestream over TLS",
+  "envelope_digest": "46031863865178e0dd90f54b0f87da9da94b7de28291d64464046c7fafcc5139",
+  "frame_verified": "9abe8f53decae905df23773b39eac926e4e7f09ee0c77b3adf0cbb2a792e84b7 signed by 2 distinct keys",
+  "held": true,
+  "member": "juno",
+  "message_digest": "blake3:3a91d6c8140a0fda4999fa22a6079fa976784b8a55ee53510c0e34ff48849e5f",
+  "name": "Juno",
+  "reply_frame_digest": "blake3:e9629e0e9d30cdfdc72a64f3640ab35faf41c873c53a79d9b7d8a5cfc2d43c89",
+  "roster_row": "logs/authority/2026-12-21-juno-name-row.jsonl",
+  "route": "lifestream",
+  "signatures": [
+    "8e173d2ebea205d5cb1f12866f650398fbb6939f098680509e240c33f0cafcfed8bad9f6143470a2e6a065366f87337e812b386bc5c9bbe999d09e26f38a5e0e",
+    "b2ae17fd04ebfccb86c03a19cf1141fe52300ca6628c5793156d7cd36735373de96018b208b7f6596a8eedbca233f19c4bb8449be86b79017be8aff5ffd0c000"
+  ],
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "ticket": "T-JUNO-0001 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+  "tls": true,
+  "to": "marlowe"
+}

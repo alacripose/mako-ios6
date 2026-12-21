@@ -1,0 +1,97 @@
+{
+  "data/run84/marlowe-poll-result.json": {
+    "held": true,
+    "bytes": 12174,
+    "digest": "blake3:491e5aa176f8ba783cc14da35f610bf52a42a37fbfe5733a85fd74139dc93907"
+  },
+  "data/run84/rewrite-result.json": {
+    "held": true,
+    "bytes": 2416,
+    "digest": "blake3:07d1a90aa052db5e71b1ae56313681689cb186fdea77aacad243320fee1ea133"
+  },
+  "data/run84/sanity84.json": {
+    "held": true,
+    "bytes": 1805,
+    "digest": "blake3:893430cb9331f38ce7073022a84f9f1770ea02d081b46391ed1a427028910f51"
+  },
+  "data/run84/marlowe-poll-console.txt": {
+    "held": true,
+    "bytes": 9099,
+    "digest": "blake3:a33577c7952f18c81b350d910e0dc80e73f29e15be877f93beb9537b1c75f436"
+  },
+  "data/run83/lifestream-juno-response.txt": {
+    "held": true,
+    "bytes": 1523,
+    "digest": "blake3:d53dd581cd85f002bff4d8f4c27e16d0abcf55e673c8d5493386fcaf96df91a6"
+  },
+  "data/run83/collab-juno-response.txt": {
+    "held": true,
+    "bytes": 1512,
+    "digest": "blake3:3da2abc3a9a90c8ecb32cca0b13575950697976e557c706f1b787f2f6001f948"
+  },
+  "data/run83/decode_final_output.txt": {
+    "held": true,
+    "bytes": 5304,
+    "digest": "blake3:cd8331c43fd546133499b6eb68e4997a35fbdb7c6b3873a0fae2017156a8949c"
+  },
+  "data/run83/decode_seg_43_57.txt": {
+    "held": true,
+    "bytes": 2962,
+    "digest": "blake3:4e28abe0dab5c2989a47b28aa9d8b8098a728da2e9c8796ea11b9dabb32419e7"
+  },
+  "data/run83/decode_seg_49_60.txt": {
+    "held": true,
+    "bytes": 4070,
+    "digest": "blake3:430e305a2248e57fce07431f44843a78d30582098a88eb8bc35b8d182c6d73a8"
+  },
+  "data/run83/decode_seg_58_72.txt": {
+    "held": true,
+    "bytes": 4812,
+    "digest": "blake3:dee17847d8a9716c5298cadc3db22fe525663c444085a291bd58895ab7487add"
+  },
+  "data/run83/decode83_final.py": {
+    "held": true,
+    "bytes": 1772,
+    "digest": "blake3:d22a164618d8cebf9a7b827f96f0037f5fbd95950d8aa50e0475ba707afe6224"
+  },
+  "artifacts/obs/run83-return.json": {
+    "held": true,
+    "bytes": 8850,
+    "digest": "blake3:37e60f28a58e73dfe4c13685a3a05b2e761d55769dffa2848038251854e8c73c"
+  },
+  "artifacts/obs/run83-preboot.json": {
+    "held": true,
+    "bytes": 307,
+    "digest": "blake3:a1c30bf9f94e39b8ccb9c96c7696b7dfa75895f3cf3710c88ba4ccfb3dfe6931"
+  },
+  "artifacts/receipts/boot-image-run83.json": {
+    "held": true,
+    "bytes": 1665,
+    "digest": "blake3:064f5150859fa41f07971df95c5299d2b4ea29901be1d2e924fd97e56bde8fb4"
+  },
+  "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-21-juno-marlowe-request-sent.jsonl": {
+    "held": true,
+    "bytes": 2232,
+    "digest": "blake3:a319cc0686b9238be7d127167563542a1be908a3979dc9698f0053148ee626fa"
+  },
+  "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-21-juno-name-row.jsonl": {
+    "held": true,
+    "bytes": 1575,
+    "digest": "blake3:8e8fa13579a21bb38b0c158d2d5e7e59fdf836b3c13a50c0e66944d3f00bd823"
+  },
+  "F:/Documents/systems_orchestration_manager/tickets/T-JUNO-0001.md": {
+    "held": true,
+    "bytes": 2425,
+    "digest": "blake3:f2ead67b554b22a47a5ab5475a91c2879f9a936a8739a7131549aecb87d686aa"
+  },
+  "F:/Documents/systems_orchestration_manager/workspace.transcript.jsonl": {
+    "held": true,
+    "bytes": 42269,
+    "digest": "blake3:12724c97463b61a911bd37294bd3c5ebe365f1d591867a62108debf99245c301"
+  },
+  "F:/Documents/systems_orchestration_manager/orchestration-devkit/workspace.transcript.jsonl": {
+    "held": true,
+    "bytes": 35893,
+    "digest": "blake3:6111311f6425d2eb3503134e050a8b58f72521de9df22a4e2f71195c3254fc16"
+  }
+}

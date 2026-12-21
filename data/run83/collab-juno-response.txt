@@ -1,0 +1,25 @@
+{
+  "address": "192.168.0.2:8842",
+  "claim": "collab|Juno|logs/authority/2026-12-21-juno-name-row.jsonl|blake3:9c3f1205209147e76c15a0942682f1305e7d976cbdbb7148404f6347fa52a50e|T-JUNO-0001 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+  "detail": "Juno posted on collab over TLS",
+  "envelope_digest": "dc010dafd6970288387d90c201bb9426a79f2d787509083c185e246c77a93a3b",
+  "frame_verified": "200bae9d4ad05424961df1cf2e159853be3475f986c56494c204b2f2431d43bf signed by 2 distinct keys",
+  "held": true,
+  "member": "juno",
+  "message_digest": "blake3:9c3f1205209147e76c15a0942682f1305e7d976cbdbb7148404f6347fa52a50e",
+  "name": "Juno",
+  "reply_frame_digest": "blake3:5999fdfe3e4e09fcf93e4863e1cf632469b204c68e41a70ce4f39348f5dad543",
+  "roster_row": "logs/authority/2026-12-21-juno-name-row.jsonl",
+  "route": "collab",
+  "signatures": [
+    "28aa3b641866f792ba979ac38e38cc06075a022c05dd45224b3fae3ccf1a419c22d6610b2bd1c4231e00a96e4284f5f571af3f5849251e7bae33b54c156e0708",
+    "6e820c9e494b6275d2030f3f764a576981bf27ce4323c02898e0a12691e9ff49afc59aed98441c336d8b54f32a55d60f571cde8ef6f840531a9b39f4b499150e"
+  ],
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "ticket": "T-JUNO-0001 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+  "tls": true,
+  "to": "everyone"
+}

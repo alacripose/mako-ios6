@@ -1,0 +1,352 @@
+{
+  "schema": "mako.android-return/1",
+  "boot_at": "2026-12-20T23:38:14.642Z",
+  "started_at": "2026-12-20T23:38:15.091Z",
+  "returned": true,
+  "returned_at": "2026-12-20T23:40:10.662Z",
+  "gap_seconds": 116.02,
+  "boot_completed": "",
+  "last_check_at": "2026-12-20T23:40:10.662Z",
+  "last_adb_stdout": "List of devices attached\r\n01acf2a84f107762       device product:occam model:Nexus_4 device:mako transport_id:2\r\n\r\n",
+  "polls": 56,
+  "poll_log": [
+    {
+      "at": "2026-12-20T23:38:15.091Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:17.197Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:19.305Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:21.408Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:23.508Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:25.615Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:27.723Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:29.827Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:31.919Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:34.011Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:36.104Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:38.197Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:40.303Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:42.402Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:44.499Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:46.601Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:48.695Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:50.797Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:52.907Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:55.006Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:57.111Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:38:59.201Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:01.304Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:03.404Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:05.507Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:07.611Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:09.720Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:11.820Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:13.922Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:16.024Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:18.122Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:20.233Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:22.334Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:24.431Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:26.536Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:28.628Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:30.736Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:32.838Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:34.942Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:37.039Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:39.142Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:41.235Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:43.341Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:45.446Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:47.550Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:49.654Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:51.754Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:53.848Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:55.955Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:39:58.058Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:40:00.148Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:40:02.256Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:40:04.363Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:40:06.463Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:40:08.564Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n\r\n"
+    },
+    {
+      "at": "2026-12-20T23:40:10.662Z",
+      "held": true,
+      "refusal": null,
+      "stdout": "List of devices attached\r\n01acf2a84f107762       device product:occam model:Nexus_4 device:mako transport_id:2\r\n\r\n"
+    }
+  ],
+  "wait_seconds": 120,
+  "capture": "/home/ala/mako-run83.mp4"
+}
