@@ -19,3 +19,17 @@ Path: /home/alacrity/mako-toolchain/src/xnu-hd2/xnu on Debian 192.168.0.15, buil
 ## Open question
 
 Why does make print CC/LD/STRIP with exit 0 and write nothing, on ext4 with space and inodes free, in the same ssh command that then lists the missing files? Next read: the build rule or wrapper that emits those echo lines, and whether the linker command is real or suppressed. Boot image stays 50c5f085...
+
+## Run D, 2026-12-21 (branch feat/T-MAKO-0005-diagnostic-log)
+
+- Branch: feat/T-MAKO-0005-diagnostic-log (off main 2665a6245c9f6d1c513e7e13f7731b9ea918b3eb).
+- Printed in one door bash -c run: MAKEFLAGS=[], MFLAGS=[], MAKELEVEL=[], GNU Make 4.4.1. The dry-run suspect (-n/-t in MAKEFLAGS) is ruled out.
+- With `env -u MAKEFLAGS -u MFLAGS make ... DEFAULT_TARGET=build`: EXIT=0, `ls -l mach_kernel.sys` and `ls -l pexpert/DEBUG/pe_apq8064_mako.o` both No such file or directory, sha256sum mach_kernel.sys No such file or directory.
+- Full log: data/run87/build92-diagnostic.log (491 bytes). Ticket stays open.
+
+## Run D, 2026-12-21 (branch feat/T-MAKO-0005-diagnostic-log)
+
+- Branch: feat/T-MAKO-0005-diagnostic-log (off main 2665a6245c9f6d1c513e7e13f7731b9ea918b3eb).
+- Printed in one door bash -c run: MAKEFLAGS=[], MFLAGS=[], MAKELEVEL=[], GNU Make 4.4.1. The dry-run suspect (-n/-t in MAKEFLAGS) is ruled out.
+- With `env -u MAKEFLAGS -u MFLAGS make ... DEFAULT_TARGET=build`: EXIT=0, `ls -l mach_kernel.sys` and `ls -l pexpert/DEBUG/pe_apq8064_mako.o` both No such file or directory, sha256sum mach_kernel.sys No such file or directory.
+- Full log: data/run87/build92-diagnostic.log (491 bytes). Ticket stays open.
