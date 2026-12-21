@@ -1,0 +1,32 @@
+# 2026-12-21 mako_raw_serial_test aborts guard (T-MAKO-0004)
+#
+# Source: sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c
+# Before: blake3:a36ba664... 59,955 bytes
+# After:  blake3:c475623848c6ac9754d9d4d0bb917829b6faafeb2529bf38214a86be6b05c5f3 60,415 bytes
+# Reason: mako_fault_read32 left the abort handler as the outer owner. A fault in
+# mako_raw_serial_test could end at the trap handler and the next marker (0xB7)
+# never painted. The catch is now armed inside the test and resumes at a local
+# label, so a fault always returns to the serial test and 0x71/0x72/0x73 paint.
+# Kept as a tracked patch because sources/ is gitignored; the on-disk edit stays.
+
+--- a/sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c
++++ b/sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c
+@@ -1326,13 +1326,20 @@ mako_raw_serial_test(void)
++    /* Run 88 guard: arm the catch here and resume at the local label after the
++     * status read, so a fault in mako_raw_serial_test always returns and the
++     * next marker paints. */
++    mako_abort_was_caught = 0U;
++    mako_abort_resume_pc = (uint32_t)(uintptr_t)&&mako_raw_serial_resume;
++    mako_sync();
++    mako_abort_catch_active = 1U;
++    mako_sync();
++    __asm__ volatile("ldr %0, [%1]" : "=r"(value) : "r"(va) : "memory");
++mako_raw_serial_resume:
++    mako_abort_catch_active = 0U;
++    mako_sync();
++    caught = mako_abort_was_caught;
++    fsr = mako_abort_last_fsr;
++    far = mako_abort_last_far;
++    mako_marker_word(0x71U, va);
++    mako_marker_word(0x72U, fsr);
++    mako_marker_word(0x73U, far);

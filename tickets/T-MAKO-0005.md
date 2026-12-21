@@ -1,0 +1,21 @@
+# T-MAKO-0005: Debian APQ8064 build writes do not persist
+
+Status: open. Opened 2026-12-21 by Juno (she/her).
+
+Path: /home/alacrity/mako-toolchain/src/xnu-hd2/xnu on Debian 192.168.0.15, build root BUILD/obj/DEBUG_ARM_APQ8064_MAKO.
+
+## Facts from three door runs
+
+- Run A: `make TARGET_CONFIGS=debug arm apq8064_mako DEFAULT_TARGET=build` exit 0, stdout 63027 bytes, prints `LD mach_kernel.sys`, `STRIP mach_kernel`. No mach_kernel.sys on disk.
+- Run B: env inside a door run has no SRCROOT, OBJROOT, SYMROOT or DSTROOT (only PWD=/root, HOME=/root). With `env -u` for all four roots, make prints `CC pe_apq8064_mako.o`, `CC version.o`, `LD mach_kernel.sys`, `STRIP mach_kernel`, exit 0; neither file on disk; mach_kernel mtime stays 2026-12-20 19:44:55, 7882660 bytes.
+- Run C: one bash -c chain: make exit 0, then `ls -l mach_kernel.sys` and `ls -l pexpert/DEBUG/pe_apq8064_mako.o` both say No such file or directory in the same call. `df -h /home /`: /dev/mapper/agentvg-root 40G size, 30G used, 9.7G avail, 76%. `df -i /home`: 10% inodes used. `findmnt -T`: ext4 rw,noatime,errors=remount-ro. Not overlay, not full, not read-only.
+- Generated text files do change (version.c, link.filelist, kernel-kpi.exp at 16:00) while compiled outputs and the kernel do not.
+
+## Missing paths
+
+- BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys (old sha256 b54d3f35..., run 85)
+- BUILD/obj/DEBUG_ARM_APQ8064_MAKO/pexpert/DEBUG/pe_apq8064_mako.o (deleted by rm on 2026-12-21)
+
+## Open question
+
+Why does make print CC/LD/STRIP with exit 0 and write nothing, on ext4 with space and inodes free, in the same ssh command that then lists the missing files? Next read: the build rule or wrapper that emits those echo lines, and whether the linker command is real or suppressed. Boot image stays 50c5f085...
