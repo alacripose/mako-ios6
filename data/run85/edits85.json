@@ -1,0 +1,47 @@
+{
+  "schema": "mako.run85-edits/1",
+  "at": "2026-12-21T02:41:51.485Z",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "files": [
+    {
+      "path": "sources/xnu-hd2/xnu/osfmk/arm/trap.c",
+      "before": {
+        "bytes": 39613,
+        "digest": "blake3:9ded5b2d9e46e6d2236ab3c1126e59b8c8163d7315bf6fbe516bf4fc1a3fc9de",
+        "sha256": null
+      },
+      "after": {
+        "bytes": 39868,
+        "digest": "blake3:1a38954eca772e255ef26e5b7d7dcb150ad8a875066d0ae41ab534b90defd14c",
+        "blake3": "blake3:1a38954eca772e255ef26e5b7d7dcb150ad8a875066d0ae41ab534b90defd14c",
+        "sha256": null
+      },
+      "write": {
+        "held": true,
+        "digest": "blake3:1a38954eca772e255ef26e5b7d7dcb150ad8a875066d0ae41ab534b90defd14c"
+      }
+    },
+    {
+      "path": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c",
+      "before": {
+        "bytes": 59621,
+        "digest": "blake3:27a3153f4594d4cc03bab383b6283cd9bb2492299b0d2f7d4af89a458eee3c81"
+      },
+      "after": {
+        "bytes": 59955,
+        "digest": "blake3:a36ba664437b2d7950ad14b07470a91af8a07372c9b7984fcff913e738180abe",
+        "blake3": "blake3:a36ba664437b2d7950ad14b07470a91af8a07372c9b7984fcff913e738180abe"
+      },
+      "write": {
+        "held": true,
+        "digest": "blake3:a36ba664437b2d7950ad14b07470a91af8a07372c9b7984fcff913e738180abe"
+      }
+    }
+  ],
+  "markers": {
+    "0x65": "trap.c sleh_abort top raw arm_ctx->fsr",
+    "0x66": "trap.c sleh_abort top arm_ctx->fsr & 0x0000040F",
+    "0x67": "pe_apq8064_mako.c mako_section_probe top mako_read_sctlr()",
+    "0x68": "pe_apq8064_mako.c mako_map_device_sections desc for MAKO_SECTION_GCC_VA"
+  }
+}

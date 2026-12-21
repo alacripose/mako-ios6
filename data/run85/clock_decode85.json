@@ -1,0 +1,93 @@
+{
+  "schema": "mako.run85-clock-check/1",
+  "at": "2026-12-21T02:46:40.744Z",
+  "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+  "descriptor": {
+    "source": {
+      "route": "mako_map_device_sections region { MAKO_SECTION_GCC_VA, MAKO_GCC_BASE, 0x00000000U }",
+      "writer": "pmap_map_device_section_attr in sources/xnu-hd2/xnu/osfmk/arm/pmap.c",
+      "formula": "attrs = 0x2 | 0x400; attrs |= (texcb & 0xC); attrs |= ((texcb & 0x5C0) << 6); desc = (phys_addr & 0xFFF00000) | attrs;",
+      "inputs": {
+        "virt": "0xF0100000",
+        "phys_addr": "0x00900000",
+        "texcb": "0x00000000"
+      },
+      "computed": "0x00900402",
+      "readback_markers": {
+        "0xA2": "0x00900402 (run 83)",
+        "0xE3": "0x00900402 (run 83)",
+        "0xE8": "0x00900402 (run 83)",
+        "0x68": "new exact desc marker for MAKO_SECTION_GCC_VA (next boot)"
+      }
+    },
+    "decode_against_requested_table": {
+      "word_hex": "0x00900402",
+      "word_decimal": 9438210,
+      "physical_base_hex": "0x00900000",
+      "type_bits_1_0": 2,
+      "type": "section",
+      "domain_bits_9_5": 0,
+      "ap_bits_15_10": 1,
+      "ap_bits_2_0": 1,
+      "shareable_bit_16": false,
+      "access_flag_bit_10": true,
+      "xn_bit_4": false,
+      "pxn_bit_0": false
+    },
+    "table_note": "Bit 10 (0x00000400) is inside the requested AP field bits 15:10 and is also named as the access flag mask. This word has bit 10 set, so it is both AP field value 1 and access flag set under that table. The port source comment calls 0x400 the PRW AP bit at bits 11:10 with domain 0."
+  },
+  "fsr_search": {
+    "literal_0x0A": {
+      "osfmk_arm": {
+        "count": 0,
+        "truncated": false,
+        "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+      },
+      "pexpert_arm": {
+        "count": 0,
+        "truncated": false,
+        "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+      },
+      "shim": {
+        "count": 0,
+        "truncated": false,
+        "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+      }
+    },
+    "literal_0x0a": {
+      "osfmk_arm": {
+        "count": 1,
+        "hit": "sources/xnu-hd2/xnu/osfmk/arm/proc_reg.h:394 #define FAULT_BUSERR_3 0x0a",
+        "digest": "blake3:83c2488e8617920e3c435fff388254cd087b90271adeb09511cc44b29ba7171c"
+      },
+      "pexpert_arm": {
+        "count": 1,
+        "hit": "sources/xnu-hd2/xnu/pexpert/arm/pe_apq8064_mako.c:1056 phy_regulator[5] = { 0x03U, 0x0aU, ... }",
+        "digest": "blake3:1e879ab91506be86acae4298c23638d03154e5788f6098ba0230cb5674f3917d"
+      },
+      "shim": {
+        "count": 0,
+        "truncated": false,
+        "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+      }
+    },
+    "fsr_mask_definition": {
+      "osfmk_arm": {
+        "count": 0
+      },
+      "pexpert_arm": {
+        "count": 0
+      }
+    },
+    "found_define": "sources/xnu-hd2/xnu/osfmk/arm/proc_reg.h:386 #define FAULT_TYPE_MASK 0x0f; trap.c reads arm_ctx->fsr without masking and masks nothing before mako_abort_caught"
+  },
+  "instrumentation": {
+    "markers": {
+      "0x65": "trap.c sleh_abort top raw arm_ctx->fsr",
+      "0x66": "trap.c sleh_abort top arm_ctx->fsr & 0x0000040F",
+      "0x67": "pe_apq8064_mako.c mako_section_probe top mako_read_sctlr()",
+      "0x68": "pe_apq8064_mako.c mako_map_device_sections desc for MAKO_SECTION_GCC_VA"
+    },
+    "sctlr_value": "not measured this run; no boot ran. Marker 0x67 is built into the run 85 image for the next boot."
+  }
+}

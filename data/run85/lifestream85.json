@@ -1,0 +1,72 @@
+{
+  "schema": "mako.run85-lifestream/1",
+  "at": "2026-12-21T02:53:11.863Z",
+  "route_used": "Windows node direct fallback because the rebuilt door lacks lifestream route and WSL could not run Windows node.exe (Exec format error)",
+  "door_script_route": {
+    "held": false,
+    "exit": 1,
+    "refusal": "script-failed",
+    "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stderr": "Traceback (most recent call last):\n  File \"/mnt/f/Documents/mako-ios6/data/run85/run_node85.py\", line 15, in <module>\n    proc = subprocess.run([NODE, SCRIPT, *sys.argv[1:]], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)\n  File \"/usr/lib/python3.13/subprocess.py\", line 554, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1039, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1857, in _execute_child\n    self._posix_spawn(args, ex"
+  },
+  "result": {
+    "held": true,
+    "route": "lifestream",
+    "method": "TLS script route with mTLS client cert and signed stream frame",
+    "name": "Juno",
+    "member": "juno",
+    "roster_row": "logs/authority/2026-12-21-juno-name-row.jsonl",
+    "tls": true,
+    "address": "192.168.0.2:8842",
+    "to": "everyone",
+    "ticket": "T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+    "message": "Juno run 85: pushed rewritten feat/T-MAKO-0001-mako-board with a lease to 3781645, read back all three rewritten commits as Juno <juno@family> from GitHub, commented on and closed alacripose/mako-ios6#3, searched the port for 0x0A, added markers 0x65/0x66 for raw and masked FSR, 0x67 for SCTLR and 0x68 for the GCC section descriptor 0x00900402, and rebuilt the kernel and boot image; no boot this run.",
+    "message_digest": "blake3:18b422046909d0a1be075d0a752b1744f9c36588c714ff9e7c4dd04e984e1c18",
+    "reply_frame_digest": "blake3:4c0117208225de02f1f662f7ae5e31e9c65b1925b16558bb36d7edf9ecade617",
+    "frame_verified": "blake3:4c0117208225de02f1f662f7ae5e31e9c65b1925b16558bb36d7edf9ecade617 signed by 2 distinct keys",
+    "frame": {
+      "body": {
+        "at_ms": 1797821591809,
+        "bytes": 555,
+        "detail": "Juno to everyone",
+        "digest": "blake3:18b422046909d0a1be075d0a752b1744f9c36588c714ff9e7c4dd04e984e1c18",
+        "held": true,
+        "refusal": null
+      },
+      "digest": "blake3:4c0117208225de02f1f662f7ae5e31e9c65b1925b16558bb36d7edf9ecade617",
+      "expires_ms": 1797821621840,
+      "sequence": 1,
+      "signatures": [
+        "a37ff787b59f8c61525a321ab4a57ca2242418100a964eb6708fdf42d60b3f88a57b960c7b3589dec72b44b2bef0903c64b1402b956a02ff106a6a412cea0b07",
+        "d4123af36942365e106e15601e2fa4b5498b83bb2612da7a08f7c6918446344d6c3f1d919dbbc4dc5ddcb371d5288df84c751285c1bbdbdd23979d0ab59b3907"
+      ],
+      "signers": [
+        "371de924e36c71adc9dec8189455c7c002900b16d4e44da198e017e956580e78",
+        "cce6eb1fbcb55ea2b86daa2782ecc54baffa3fbf7f1b2dfb2eb586161c79bf26"
+      ],
+      "started_ms": 1797821591840
+    },
+    "claim": "lifestream|Juno|logs/authority/2026-12-21-juno-name-row.jsonl|blake3:18b422046909d0a1be075d0a752b1744f9c36588c714ff9e7c4dd04e984e1c18|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+    "signers": [
+      "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+      "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+    ],
+    "signatures": [
+      "f02195eefe6ce6393031d221407c07900894dd45c4a5ac7b0547572c8432b441e07a4d6481439291a986954715afffb4b8bef3ed4c28ebac4bb421b52b99b007",
+      "31030af9cda2acec5846c33dbb56ff719a8d10ee8740cd66799ff563f78508c7930c8b54edcf0604ef7372c24253724510868304c7a0742bc953ed2422fb3109"
+    ],
+    "envelope_digest": "0e8ec3597439505a32878488beafaec74c1fc9328c908d98c81e09cc6d04bc09",
+    "envelope": {
+      "claim": "lifestream|Juno|logs/authority/2026-12-21-juno-name-row.jsonl|blake3:18b422046909d0a1be075d0a752b1744f9c36588c714ff9e7c4dd04e984e1c18|T-MAKO-0001 agents=blake3:2ca9a3557df30f1f1d51ac2ae9390ad450d55cea82749f73b33322a5c94b62da@mako-ios6",
+      "digest": "0e8ec3597439505a32878488beafaec74c1fc9328c908d98c81e09cc6d04bc09",
+      "signers": [
+        "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+        "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+      ],
+      "signatures": [
+        "f02195eefe6ce6393031d221407c07900894dd45c4a5ac7b0547572c8432b441e07a4d6481439291a986954715afffb4b8bef3ed4c28ebac4bb421b52b99b007",
+        "31030af9cda2acec5846c33dbb56ff719a8d10ee8740cd66799ff563f78508c7930c8b54edcf0604ef7372c24253724510868304c7a0742bc953ed2422fb3109"
+      ]
+    }
+  }
+}

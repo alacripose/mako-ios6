@@ -1,0 +1,15 @@
+{
+  "schema": "mako.leased-push/1",
+  "held": true,
+  "branch": "feat/T-MAKO-0001-mako-board",
+  "remote": "origin",
+  "expected_remote_tip": "ddae092fe4c4b1db820979254c84abcff7a69bd4",
+  "remote_tip_before": "ddae092fe4c4b1db820979254c84abcff7a69bd4",
+  "local_tip": "3781645c4ba75beabd1916a64b8a0670e9b89758",
+  "lease": "refs/heads/feat/T-MAKO-0001-mako-board:ddae092fe4c4b1db820979254c84abcff7a69bd4",
+  "push_exit": 0,
+  "push_stdout": "",
+  "push_stderr": "To https://github.com/alacripose/mako-ios6.git\n + ddae092...3781645 feat/T-MAKO-0001-mako-board -> feat/T-MAKO-0001-mako-board (forced update)\n",
+  "remote_tip_after": "3781645c4ba75beabd1916a64b8a0670e9b89758",
+  "ref": "refs/heads/feat/T-MAKO-0001-mako-board"
+}

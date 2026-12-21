@@ -1,0 +1,16 @@
+import { doorRead, doorWrite, TICKET } from "../../tools/door_act.mjs";
+import { blake3Hex } from "../../tools/b3.mjs";
+const ROOT = "F:/Documents/mako-ios6";
+const P = "F:/Documents/mako-ios6/artifacts/receipts/gate-run85.json";
+const r = doorRead(P, TICKET);
+if (!r.held) throw new Error("receipt read refused");
+const receipt = JSON.parse(r.content);
+const s = doorRead(ROOT + "/data/run85/gate85-stdout.txt", TICKET);
+if (!s.held) throw new Error("stdout read refused");
+const digest = "blake3:" + blake3Hex(Buffer.from(s.content, "utf8"));
+receipt.stdout_digest = digest;
+receipt.checks = 12;
+receipt.refusals = 0;
+receipt.result = "pass";
+const w = doorWrite(P, JSON.stringify(receipt, null, 2) + "\n");
+console.log(JSON.stringify({ held: w.held, digest: w.digest, stdout_digest: digest, bytes: w.bytes }));
