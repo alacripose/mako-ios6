@@ -33,3 +33,8 @@ Why does make print CC/LD/STRIP with exit 0 and write nothing, on ext4 with spac
 - Printed in one door bash -c run: MAKEFLAGS=[], MFLAGS=[], MAKELEVEL=[], GNU Make 4.4.1. The dry-run suspect (-n/-t in MAKEFLAGS) is ruled out.
 - With `env -u MAKEFLAGS -u MFLAGS make ... DEFAULT_TARGET=build`: EXIT=0, `ls -l mach_kernel.sys` and `ls -l pexpert/DEBUG/pe_apq8064_mako.o` both No such file or directory, sha256sum mach_kernel.sys No such file or directory.
 - Full log: data/run87/build92-diagnostic.log (491 bytes). Ticket stays open.
+
+## Run E, 2026-12-21 (trace)
+
+- One door bash -c run with `--trace`: EXIT=0; no `update target` line for mach_kernel or pe_apq8064, no `built kernel` line; ls shows mach_kernel.sys absent and mach_kernel at Dec 20 19:44, 7882660 bytes. Note: this run spelled the config `apq8064 mako` (space) instead of `apq8064_mako`, so it may have built nothing; the trace is inconclusive and a correct-config trace is still open. Log: data/run87/build93-trace.txt.
+- Door constant in data/run87/door87.mjs fixed: TICKET and TICKET_OFFICE now T-MAKO-0004.
