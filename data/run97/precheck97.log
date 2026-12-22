@@ -1,0 +1,33 @@
+=== STDOUT ===
+=== FILES ===
+ls: cannot access '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/pexpert/DEBUG/pe_apq8064_mako.o': No such file or directory
+-rwxr-xr-x 1 root root 7882660 Dec 21 17:54 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel
+-rwxr-xr-x 1 root root 9671080 Dec 21 17:54 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys
+5cb01f9ea80713ced74190759da81d40d9e9581772d352ea3be517729dca9fca  /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys
+sha256sum: /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/pexpert/DEBUG/pe_apq8064_mako.o: No such file or directory
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys 9671080 2026-12-21 17:54:08.830639149 -0700
+stat: cannot statx '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/pexpert/DEBUG/pe_apq8064_mako.o': No such file or directory
+=== TOOLS_DIR ===
+total 44
+drwxrwxrwx  4 root root 4096 Dec 17 18:27 .
+drwxrwxrwx 19 root root 4096 Dec 21 17:47 ..
+-rwxrwxrwx  1 root root 2044 Dec 17 18:27 cred_dump_backtraces.c
+-rwxrwxrwx  1 root root 3334 Dec 17 18:27 cred_dump_creds.c
+drwxrwxrwx  2 root root 4096 Dec 17 18:27 lockstat
+-rwxrwxrwx  1 root root 6602 Dec 17 18:27 remote_build.sh
+-rwxrwxrwx  1 root root 2123 Dec 17 18:27 symbolify.py
+drwxrwxrwx 12 root root 4096 Nov 25 16:16 tests
+-rwxrwxrwx  1 root root 8101 Dec 17 18:27 xcrun_cache.sh
+=== OTOOL ===
+-rwxr-xr-x 1 root root    246 Dec 17 18:59 /home/alacrity/mako-toolchain/bin/ld64-driver
+-rwxr-xr-x 1 root root   1295 Dec 17 18:30 /home/alacrity/mako-toolchain/bin/xcrun
+-rwxr-xr-x 1 root root 639000 Dec 17 18:01 /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-otool
+=== BOOT_IMG ===
+no /mnt/f on Debian
+=== HOST ===
+cua-driver
+x86_64
+root
+
+=== STDERR ===
+
