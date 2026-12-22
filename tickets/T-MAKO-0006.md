@@ -20,28 +20,28 @@ Status: open. Opened December 21 by Juno (she/her).
 
 | File and line | Quoted line |
 |---|---|
-| `MakeInc.cmd:207` | `export XCRUN:= /usr/bin/xcrun` |
-| `MakeInc.cmd:213` | `export SDKROOT_RESOLVED:= $(shell $(XCRUN) --show-sdk-path)` |
-| `MakeInc.cmd:230` | `export CC:= $(shell $(XCRUN) -sdk $(SDKROOT) -find clang)` |
-| `MakeInc.cmd:233` | `export CXX:= $(shell $(XCRUN) -sdk $(SDKROOT) -find clang++)` |
-| `MakeInc.cmd:240` | `export LD:= $(shell $(XCRUN) -sdk $(SDKROOT) -find ld)` |
-| `MakeInc.cmd:243` | `export AS:= $(shell $(XCRUN) -sdk $(SDKROOT) -find as)` |
-| `MakeInc.cmd:246` | `export STRIP:= $(shell $(XCRUN) -sdk $(SDKROOT) -find strip)` |
-| `MakeInc.cmd:249` | `export LIPO:= $(shell $(XCRUN) -sdk $(SDKROOT) -find lipo)` |
-| `MakeInc.cmd:252` | `export LIBTOOL:= $(shell $(XCRUN) -sdk $(SDKROOT) -find libtool)` |
-| `MakeInc.cmd:255` | `export NM:= $(shell $(XCRUN) -sdk $(SDKROOT) -find nm)` |
-| `MakeInc.cmd:268` | `export MIG:= $(shell $(XCRUN) -sdk $(SDKROOT) -find mig)` |
-| `MakeInc.cmd:274` | `export UNIFDEF:= $(shell $(XCRUN) -sdk $(SDKROOT) -find unifdef)` |
-| `MakeInc.cmd:292` | `SEG_HACK:= $(shell $(XCRUN) -sdk $(SDKROOT) -find setsegname)` |
-| `MakeInc.cmd:293` | `KEXT_CREATE_SYMBOL_SET:= $(shell $(XCRUN) -sdk $(SDKROOT) -find kextsymboltool)` |
-| `MakeInc.cmd:302` | `export HOST_CC:= $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find clang)` |
-| `MakeInc.cmd:305` | `export HOST_FLEX:= $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find flex)` |
-| `MakeInc.cmd:308` | `export HOST_BISON:= $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find bison)` |
-| `MakeInc.def:250` | `KCC:= $(CC)` |
-| `MakeInc.def:251` | `KC++:= $(CXX)` |
+| `MakeInc.cmd:207` | `export XCRUN := /usr/bin/xcrun` |
+| `MakeInc.cmd:213` | `export SDKROOT_RESOLVED := $(shell $(XCRUN) --show-sdk-path)` |
+| `MakeInc.cmd:230` | `export CC := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang)` |
+| `MakeInc.cmd:233` | `export CXX := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang++)` |
+| `MakeInc.cmd:240` | `export LD := $(shell $(XCRUN) -sdk $(SDKROOT) -find ld)` |
+| `MakeInc.cmd:243` | `export AS := $(shell $(XCRUN) -sdk $(SDKROOT) -find as)` |
+| `MakeInc.cmd:246` | `export STRIP := $(shell $(XCRUN) -sdk $(SDKROOT) -find strip)` |
+| `MakeInc.cmd:249` | `export LIPO := $(shell $(XCRUN) -sdk $(SDKROOT) -find lipo)` |
+| `MakeInc.cmd:252` | `export LIBTOOL := $(shell $(XCRUN) -sdk $(SDKROOT) -find libtool)` |
+| `MakeInc.cmd:255` | `export NM := $(shell $(XCRUN) -sdk $(SDKROOT) -find nm)` |
+| `MakeInc.cmd:268` | `export MIG := $(shell $(XCRUN) -sdk $(SDKROOT) -find mig)` |
+| `MakeInc.cmd:274` | `export UNIFDEF := $(shell $(XCRUN) -sdk $(SDKROOT) -find unifdef)` |
+| `MakeInc.cmd:292` | `SEG_HACK := $(shell $(XCRUN) -sdk $(SDKROOT) -find setsegname)` |
+| `MakeInc.cmd:293` | `KEXT_CREATE_SYMBOL_SET := $(shell $(XCRUN) -sdk $(SDKROOT) -find kextsymboltool)` |
+| `MakeInc.cmd:302` | `export HOST_CC := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find clang)` |
+| `MakeInc.cmd:305` | `export HOST_FLEX := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find flex)` |
+| `MakeInc.cmd:308` | `export HOST_BISON := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find bison)` |
+| `MakeInc.def:250` | `KCC  := $(CC)` |
+| `MakeInc.def:251` | `KC++ := $(CXX)` |
 | `MakeInc.def:466` | `LD	= $(KC++) -nostdlib` |
 | `MakeInc.def:473` | `-nostdlib \` inside `export LDFLAGS_KERNEL_GEN` |
-| `MakeInc.rule:524` | `C_RULE_1A=$(_v)${KCC} -c ${filter-out...}` |
+| `MakeInc.rule:524` | `C_RULE_1A=$(_v)${KCC} -c ${filter-out ${$@_CFLAGS_RM}, ${CFLAGS} ${CWARNFLAGS}} -MD ${$@_CFLAGS_ADD} ${$@_CWARNFLAGS_ADD} ${INCFLAGS} ${$@_INCFLAGS}` |
 | `MakeInc.rule:623` | `$(_v)$(STRIP) $(STRIP_FLAGS) $(TARGET)/mach_kernel.sys -o $(TARGET)/mach_kernel` |
 
 `MakeInc.cmd` has no line for `AR`, `RANLIB`, `MIGCOM` or `HOST_GM4`. `make -qp` shows `CC`, `CXX`, `KCC`, `KC++` and `STRIP` empty.
@@ -124,7 +124,7 @@ The wrapper ran the old broken command with no tool injection. Make exited 0 and
 | Patterns | `Error 127`, `: not found`, `command not found`, `: No such file or directory` |
 | Command | `run87tools/old96run.sh` with `TARGET_CONFIGS="debug arm apq8064_mako"` and `DEFAULT_TARGET=build` |
 | Output | `make_exit=0`, `BUILD96_LOUD_FAIL`, `WRAPPER_EXIT=97` |
-| Error line | `8162:make[3]: *** [.../config/Makefile:100:.../BSDKernel.symbolset] Error 127` |
+| Error line | `8162:make[3]: *** [.../config/Makefile:100: .../BSDKernel.symbolset] Error 127` |
 | Log | `data/run87/build96-old-broken.log`, 719696 bytes, `blake3:6143854186a625ef03080b982b1ecfe4ccdf3da6cab756ead3af755f5adb7e16` |
 | Proof output | `data/run87/build96-old-proof.txt` |
 
@@ -166,7 +166,7 @@ The handback posted through the door. The server stopped after the post. No refu
 | Code | Detail | Resolution |
 |---|---|---|
 | `debian-arg-refused` | Door `debian-run` argument cap is 4096 bytes. The combined tool proof script was longer. | Wrote scripts with door `debian-write` and ran short paths. |
-| `debian-write-failed` | `tee exited Some(1) for.../run87tools/proof96.sh` because `run87tools` did not exist. | `mkdir -p` through door `debian-run`. |
+| `debian-write-failed` | `tee exited Some(1) for /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/run87tools/proof96.sh` because `run87tools` did not exist. | `mkdir -p` through door `debian-run`. |
 | `debian-transport-failed` | `wsl.exe: Not enough memory resources are available to process this command. (os error 8)` on one call. | Retried the same call and it held. |
 
 ## Limits
