@@ -1,0 +1,141 @@
+=== STDOUT ===
+=== REAL_BUILD_START ===
+=== CLEAN_ENV_CHECK ===
+CC=<unset>
+CXX=<unset>
+LD=<unset>
+STRIP=<unset>
+NM=<unset>
+AR=<unset>
+RANLIB=<unset>
+LIBTOOL=<unset>
+LIPO=<unset>
+OTOOL=<unset>
+MIG=<unset>
+MIGCOM=<unset>
+UNIFDEF=<unset>
+HOST_CC=<unset>
+HOST_FLEX=<unset>
+HOST_BISON=<unset>
+HOST_GM4=<unset>
+XCRUN=<unset>
+=== WRAPPER_RUN_PLAIN ===
+make_exit=0
+BUILD97_OK: no Error 127 / not found lines; make exit 0
+wrapper_exit=0
+WRAPPER_EXIT=0
+=== TOOL_ENV_PROOF ===
+--- CC=/home/alacrity/mako-toolchain/bin/clang-armv7
+/home/alacrity/mako-toolchain/bin/clang-armv7
+cv_rc=0
+Debian clang version 19.1.7 (3+b1)
+Target: armv7-apple-darwin
+ver_rc=0
+--- CXX=/home/alacrity/mako-toolchain/bin/clang++-armv7
+/home/alacrity/mako-toolchain/bin/clang++-armv7
+cv_rc=0
+Debian clang version 19.1.7 (3+b1)
+Target: armv7-apple-darwin
+ver_rc=0
+--- LD=/home/alacrity/mako-toolchain/bin/ld64-driver
+/home/alacrity/mako-toolchain/bin/ld64-driver
+cv_rc=0
+Debian clang version 19.1.7 (3+b1)
+Target: armv7-apple-darwin
+ver_rc=0
+--- STRIP=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip
+cv_rc=0
+error: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip: unrecognized option: --version
+Usage: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip [-AnuSXx] [-] [-d filename] [-s filename] [-R filename] [-o output] file [...] 
+ver_rc=1
+--- NM=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm
+cv_rc=0
+error: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm: invalid argument --
+Usage: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm [-agnopruUmxjlfAP[s segname sectname] [-] [-t format] [[-arch <arch_flag>] ...] [file ...]
+ver_rc=1
+--- AR=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ar
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ar
+cv_rc=0
+usage:  ar -d [-TLsv] archive file ...
+	ar -m [-TLsv] archive file ...
+ver_rc=1
+--- RANLIB=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ranlib
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ranlib
+cv_rc=0
+error: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ranlib: unknown option character `-' in: --version
+Usage: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ranlib [-sactfqLT] [-] archive [...]
+ver_rc=1
+--- LIBTOOL=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool
+cv_rc=0
+error: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool: unknown option character `-' in: --version
+Usage: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool -static [-] file [...] [-filelist listfile[,dirname]] [-arch_only arch] [-sacLT] [-no_warning_for_no_symbols]
+ver_rc=1
+--- LIPO=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-lipo
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-lipo
+cv_rc=0
+fatal error: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-lipo: unknown flag: --version
+ver_rc=1
+--- OTOOL=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-otool
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-otool
+cv_rc=0
+otool(1): Apple Inc. version cctools-1035.1.102
+ver_rc=0
+--- MIG=/home/alacrity/mako-toolchain/prefix/bin/mig
+/home/alacrity/mako-toolchain/prefix/bin/mig
+cv_rc=0
+ver_rc=0
+--- MIGCOM=/home/alacrity/mako-toolchain/prefix/libexec/migcom
+/home/alacrity/mako-toolchain/prefix/libexec/migcom
+cv_rc=0
+mig: fatal: "(null)", line -1: unknown/unsupported flag: '--version'
+ver_rc=1
+--- UNIFDEF=/usr/bin/unifdef
+/usr/bin/unifdef
+cv_rc=0
+/usr/bin/unifdef: invalid option -- '-'
+usage:	unifdef [-bBcdehKkmnsStV] [-x{012}] [-Mext] [-opath] \
+ver_rc=2
+--- HOST_CC=/home/alacrity/mako-toolchain/bin/hostcc
+/home/alacrity/mako-toolchain/bin/hostcc
+cv_rc=0
+Debian clang version 19.1.7 (3+b1)
+Target: x86_64-pc-linux-gnu
+ver_rc=0
+--- HOST_FLEX=/usr/bin/flex
+/usr/bin/flex
+cv_rc=0
+flex 2.6.4
+ver_rc=0
+--- HOST_BISON=/usr/bin/bison
+/usr/bin/bison
+cv_rc=0
+bison (GNU Bison) 3.8.2
+Written by Robert Corbett and Richard Stallman.
+ver_rc=0
+--- HOST_GM4=/usr/bin/m4
+/usr/bin/m4
+cv_rc=0
+m4 (GNU M4) 1.4.19
+Copyright (C) 2021 Free Software Foundation, Inc.
+ver_rc=0
+--- XCRUN=/home/alacrity/mako-toolchain/bin/xcrun
+/home/alacrity/mako-toolchain/bin/xcrun
+cv_rc=0
+/bin/true
+ver_rc=0
+=== OUTPUT_STAT ===
+OBJ=/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/pexpert/DEBUG/pe_apq8064_mako.o
+0510978ee98002152576980447e0ef50af40f7f1c4c25e37703b34537986e9d6  /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys
+8d713c7f4bd41c6127e759c5403e84089da7843f8b9f3ba9b8791e850a1bc89b  /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel
+8edae09e7f66195765f4f69130117a38ea291d4caa8a158d61b8c30c6afea5e5  /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/pexpert/DEBUG/pe_apq8064_mako.o
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys 9671080 2026-12-21 18:33:40.610675604 -0700
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel 7882660 2026-12-21 18:33:40.654676269 -0700
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/pexpert/DEBUG/pe_apq8064_mako.o 63620 2026-12-21 18:33:39.466658302 -0700
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys:                 Mach-O armv7 executable, flags:<NOUNDEFS>
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/pexpert/DEBUG/pe_apq8064_mako.o: Mach-O armv7 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+
+=== STDERR ===
+

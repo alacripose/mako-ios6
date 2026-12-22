@@ -189,6 +189,8 @@ python tools/landing.py              # regenerate site/index.html from receipts
 python tools/gate.py                 # every leg, by name
 ```
 
+The standard Debian build entry is `tools/xnu-build/build.sh` beside `tools/xnu-build/env.sh` in this repository. The same two files live in the Debian xnu tree at `tools/xnu-build/`. A plain run sources `env.sh`, runs make, and fails loudly on missing-tool lines.
+
 ## Current state
 
 Read `artifacts/receipts/port-status.json`, or `site/index.html`, which is the same table for a
@@ -288,4 +290,4 @@ This block is generated from `civilian-restore/probes/family_project_audit.py`.
 Refresh it from the canonical record. Do not hand-edit it.
 Block digest: `blake3:06107000de2f`.
 **family-project-audit:end**
-**Register digest:** `blake3:5164c5c38dc7d04eea41cc894886e6c71f15a5f6c487b877f8f52dc7cdb6a6df`
+**Register digest:** `blake3:40f31f42f2c8e9b5b4f0656da911fc6c325fa0171ecc9f188498df97880f1af1`

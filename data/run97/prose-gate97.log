@@ -1,0 +1,26 @@
+{
+  "ticket": {
+    "findings_count": 0,
+    "findings": [],
+    "copy_strings": 0,
+    "strings": 412
+  },
+  "pr_body": {
+    "findings_count": 0,
+    "findings": [],
+    "copy_strings": 0,
+    "strings": 104
+  },
+  "handback": {
+    "findings_count": 0,
+    "findings": [],
+    "copy_strings": 0,
+    "strings": 3
+  },
+  "agents": {
+    "findings_count": 0,
+    "findings": [],
+    "copy_strings": 0,
+    "strings": 20
+  }
+}

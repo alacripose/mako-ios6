@@ -1,0 +1,392 @@
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys:
+Load command 0
+      cmd LC_SEGMENT
+  cmdsize 396
+  segname __TEXT
+   vmaddr 0x80001000
+   vmsize 0x00661000
+  fileoff 0
+ filesize 6688768
+  maxprot 0x00000005
+ initprot 0x00000005
+   nsects 5
+    flags 0x0
+Section
+  sectname __text
+   segname __TEXT
+      addr 0x80002000
+      size 0x005991d0
+    offset 4096
+     align 2^12 (4096)
+    reloff 0
+    nreloc 0
+     flags 0x80000400
+ reserved1 0
+ reserved2 0
+Section
+  sectname __cstring
+   segname __TEXT
+      addr 0x8059b1d0
+      size 0x000892ad
+    offset 5874128
+     align 2^0 (1)
+    reloff 0
+    nreloc 0
+     flags 0x00000002
+ reserved1 0
+ reserved2 0
+Section
+  sectname initcode
+   segname __TEXT
+      addr 0x80625000
+      size 0x0000ab9c
+    offset 6438912
+     align 2^12 (4096)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Section
+  sectname __const
+   segname __TEXT
+      addr 0x8062fba0
+      size 0x00031bb4
+    offset 6482848
+     align 2^4 (16)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Section
+  sectname __constructor
+   segname __TEXT
+      addr 0x80661754
+      size 0x00000264
+    offset 6686548
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+     flags 0x00000009
+ reserved1 0
+ reserved2 0
+Load command 1
+      cmd LC_SEGMENT
+  cmdsize 532
+  segname __DATA
+   vmaddr 0x80662000
+   vmsize 0x00072000
+  fileoff 6688768
+ filesize 172032
+  maxprot 0x00000003
+ initprot 0x00000003
+   nsects 7
+    flags 0x0
+Section
+  sectname __nl_symbol_ptr
+   segname __DATA
+      addr 0x80662000
+      size 0x00001064
+    offset 6688768
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+     flags 0x00000006
+ reserved1 0 (index into indirect symbol table)
+ reserved2 0
+Section
+  sectname __mod_init_func
+   segname __DATA
+      addr 0x80663064
+      size 0x00000004
+    offset 6692964
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+     flags 0x00000009
+ reserved1 0
+ reserved2 0
+Section
+  sectname __const
+   segname __DATA
+      addr 0x80664000
+      size 0x00006464
+    offset 6696960
+     align 2^12 (4096)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Section
+  sectname __data
+   segname __DATA
+      addr 0x8066a470
+      size 0x00020274
+    offset 6722672
+     align 2^4 (16)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Section
+  sectname __sysctl_set
+   segname __DATA
+      addr 0x8068b000
+      size 0x00000d2c
+    offset 6856704
+     align 2^12 (4096)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Section
+  sectname __common
+   segname __DATA
+      addr 0x8068c000
+      size 0x00025364
+    offset 0
+     align 2^12 (4096)
+    reloff 0
+    nreloc 0
+     flags 0x00000001
+ reserved1 0
+ reserved2 0
+Section
+  sectname __bss
+   segname __DATA
+      addr 0x806b2000
+      size 0x00021524
+    offset 0
+     align 2^12 (4096)
+    reloff 0
+    nreloc 0
+     flags 0x00000001
+ reserved1 0
+ reserved2 0
+Load command 2
+      cmd LC_SEGMENT
+  cmdsize 396
+  segname __KLD
+   vmaddr 0x806d4000
+   vmsize 0x00002000
+  fileoff 6864896
+ filesize 8192
+  maxprot 0x00000003
+ initprot 0x00000003
+   nsects 5
+    flags 0x0
+Section
+  sectname __text
+   segname __KLD
+      addr 0x806d4000
+      size 0x00001270
+    offset 6864896
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+     flags 0x80000400
+ reserved1 0
+ reserved2 0
+Section
+  sectname __cstring
+   segname __KLD
+      addr 0x806d5270
+      size 0x000007d1
+    offset 6869616
+     align 2^0 (1)
+    reloff 0
+    nreloc 0
+     flags 0x00000002
+ reserved1 0
+ reserved2 0
+Section
+  sectname __data
+   segname __KLD
+      addr 0x806d5a44
+      size 0x00000034
+    offset 6871620
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Section
+  sectname __constructor
+   segname __KLD
+      addr 0x806d5a78
+      size 0x00000008
+    offset 6871672
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Section
+  sectname __bss
+   segname __KLD
+      addr 0x806d5a80
+      size 0x00000001
+    offset 0
+     align 2^0 (1)
+    reloff 0
+    nreloc 0
+     flags 0x00000001
+ reserved1 0
+ reserved2 0
+Load command 3
+      cmd LC_SEGMENT
+  cmdsize 124
+  segname __LAST
+   vmaddr 0x806d6000
+   vmsize 0x00000000
+  fileoff 0
+ filesize 0
+  maxprot 0x00000003
+ initprot 0x00000003
+   nsects 1
+    flags 0x0
+Section
+  sectname __last
+   segname __LAST
+      addr 0x806d6000
+      size 0x00000000
+    offset 0
+     align 2^0 (1)
+    reloff 0
+    nreloc 0
+     flags 0x00000001
+ reserved1 0
+ reserved2 0
+Load command 4
+      cmd LC_SEGMENT
+  cmdsize 124
+  segname __PRELINK_TEXT
+   vmaddr 0x806d6000
+   vmsize 0x00000000
+  fileoff 6873088
+ filesize 0
+  maxprot 0x00000003
+ initprot 0x00000003
+   nsects 1
+    flags 0x4
+Section
+  sectname __text
+   segname __PRELINK_TEXT
+      addr 0x806d6000
+      size 0x00000000
+    offset 6873088
+     align 2^0 (1)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Load command 5
+      cmd LC_SEGMENT
+  cmdsize 192
+  segname __PRELINK_STATE
+   vmaddr 0x806d6000
+   vmsize 0x00000000
+  fileoff 6873088
+ filesize 0
+  maxprot 0x00000003
+ initprot 0x00000003
+   nsects 2
+    flags 0x4
+Section
+  sectname __kernel
+   segname __PRELINK_STATE
+      addr 0x806d6000
+      size 0x00000000
+    offset 6873088
+     align 2^0 (1)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Section
+  sectname __kexts
+   segname __PRELINK_STATE
+      addr 0x806d6000
+      size 0x00000000
+    offset 6873088
+     align 2^0 (1)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Load command 6
+      cmd LC_SEGMENT
+  cmdsize 124
+  segname __PRELINK_INFO
+   vmaddr 0x806d6000
+   vmsize 0x00000000
+  fileoff 6873088
+ filesize 0
+  maxprot 0x00000003
+ initprot 0x00000003
+   nsects 1
+    flags 0x4
+Section
+  sectname __info
+   segname __PRELINK_INFO
+      addr 0x806d6000
+      size 0x00000000
+    offset 6873088
+     align 2^0 (1)
+    reloff 0
+    nreloc 0
+     flags 0x00000000
+ reserved1 0
+ reserved2 0
+Load command 7
+      cmd LC_SEGMENT
+  cmdsize 56
+  segname __LINKEDIT
+   vmaddr 0x806d6000
+   vmsize 0x002ac000
+  fileoff 6873088
+ filesize 2797992
+  maxprot 0x00000001
+ initprot 0x00000001
+   nsects 0
+    flags 0x0
+Load command 8
+     cmd LC_SYMTAB
+ cmdsize 24
+  symoff 6903204
+   nsyms 112347
+  stroff 8251368
+ strsize 1419712
+Load command 9
+     cmd LC_UUID
+ cmdsize 24
+    uuid BCA854D4-45FA-3437-A69F-52B48C542709
+Load command 10
+      cmd LC_VERSION_MIN_IPHONEOS
+  cmdsize 16
+  version 5.0
+      sdk 5.0
+Load command 11
+        cmd LC_UNIXTHREAD
+    cmdsize 84
+     flavor ARM_THREAD_STATE
+      count ARM_THREAD_STATE_COUNT
+	    r0  0x00000000 r1     0x00000000 r2  0x00000000 r3  0x00000000
+	    r4  0x00000000 r5     0x00000000 r6  0x00000000 r7  0x00000000
+	    r8  0x00000000 r9     0x00000000 r10 0x00000000 r11 0x00000000
+	    r12 0x00000000 sp     0x00000000 lr  0x00000000 pc  0x8011a8e0
+	   cpsr 0x00000000
+Load command 12
+      cmd LC_FUNCTION_STARTS
+  cmdsize 16
+  dataoff 6873088
+ datasize 30116

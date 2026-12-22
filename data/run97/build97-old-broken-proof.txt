@@ -1,0 +1,60 @@
+=== STDOUT ===
+=== OLD_BROKEN_START ===
+=== CLEAN_ENV_CHECK ===
+CC=<unset>
+CXX=<unset>
+LD=<unset>
+STRIP=<unset>
+NM=<unset>
+AR=<unset>
+RANLIB=<unset>
+LIBTOOL=<unset>
+LIPO=<unset>
+OTOOL=<unset>
+MIG=<unset>
+MIGCOM=<unset>
+UNIFDEF=<unset>
+HOST_CC=<unset>
+HOST_FLEX=<unset>
+HOST_BISON=<unset>
+HOST_GM4=<unset>
+XCRUN=<unset>
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/pexpert/DEBUG/pexpert.filelist 2916 2026-12-21 17:51:01.223777979 -0700
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/pexpert/DEBUG/pexpert.filelist 2916 2026-12-21 18:31:32.100732023 -0700
+=== WRAPPER_RUN ===
+make_exit=0
+BUILD97_LOUD_FAIL: missing-tool/failure lines found in /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/xnu-build-old-broken.log:
+-- Error 127:
+6457:make[6]: [Makefile:284: pe_apq8064_mako.o] Error 127 (ignored)
+8149:make[3]: [/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:655: version.o] Error 127 (ignored)
+8184:make[2]: [/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:607: /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/./mach_kernel] Error 127 (ignored)
+8188:make[2]: [/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:611: /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/./mach_kernel] Error 127 (ignored)
+8220:make[3]: *** [/home/alacrity/mako-toolchain/src/xnu-hd2/xnu//config/Makefile:100: /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/BSDKernel.symbolset] Error 127
+-- not found / missing file:
+2:make: /usr/bin/xcrun: No such file or directory
+3:make: /usr/bin/xcrun: No such file or directory
+4:make: /usr/bin/xcrun: No such file or directory
+5:make: /usr/bin/xcrun: No such file or directory
+6:make: /usr/bin/xcrun: No such file or directory
+7:make: /usr/bin/xcrun: No such file or directory
+8:make: /usr/bin/xcrun: No such file or directory
+9:make: /usr/bin/xcrun: No such file or directory
+10:make: /usr/bin/xcrun: No such file or directory
+11:make: /usr/bin/xcrun: No such file or directory
+12:make: /usr/bin/xcrun: No such file or directory
+13:make: /usr/bin/xcrun: No such file or directory
+14:make: /usr/bin/xcrun: No such file or directory
+15:make: /usr/bin/xcrun: No such file or directory
+16:make: /usr/bin/xcrun: No such file or directory
+18:make[1]: /usr/bin/xcrun: No such file or directory
+19:make[1]: /usr/bin/xcrun: No such file or directory
+20:make[1]: /usr/bin/xcrun: No such file or directory
+21:make[1]: /usr/bin/xcrun: No such file or directory
+22:make[1]: /usr/bin/xcrun: No such file or directory
+wrapper_exit=97
+WRAPPER_EXIT=97
+5cb01f9ea80713ced74190759da81d40d9e9581772d352ea3be517729dca9fca  /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel.sys 9671080 2026-12-21 17:54:08.830639149 -0700
+
+=== STDERR ===
+
