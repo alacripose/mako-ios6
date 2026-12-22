@@ -1,0 +1,499 @@
+=== STDOUT ===
+=== CMD_HEAD ===
+#
+# Commands for the build environment
+#
+
+# Host OS type
+UNAME_S := $(shell uname -s)
+
+##
+# Verbosity
+##
+ifeq ($(RC_XBS),YES)
+VERBOSE = YES
+else
+VERBOSE = NO
+endif
+ifeq ($(VERBOSE),YES)
+_v =
+_vstdout =
+else
+_v = @
+_vstdout = > /dev/null
+endif
+
+##
+# SDK paths
+##
+SDKROOT ?= /
+HOST_SDKROOT ?= /
+HOST_SPARSE_SDKROOT ?= /
+
+# Standard UNIX/BSD tools
+RM = /bin/rm -f
+CP = /bin/cp
+MV = /bin/mv
+LN = /bin/ln -fs
+CAT = /bin/cat
+MKDIR = /bin/mkdir -p
+FIND = /usr/bin/find
+XARGS = /usr/bin/xargs
+=== TOOL_DEFS_MAKEDEFS ===
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:251:KC++ := $(CXX)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:466:LD	= $(KC++) -nostdlib
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:49:		XCRUN = /usr/bin/xcrun -verbose -log
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:51:		XCRUN = /usr/bin/xcrun
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:86:			export CC := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:88:			export CC := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:93:			export CXX := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang++)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:95:			export CXX := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang++)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:103:		export MIG := $(shell $(XCRUN) -sdk $(SDKROOT) -find mig)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:109:		export STRIP := $(shell $(XCRUN) -sdk $(SDKROOT) -find strip)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:112:		export LIPO := $(shell $(XCRUN) -sdk $(SDKROOT) -find lipo)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:115:		export LIBTOOL := $(shell $(XCRUN) -sdk $(SDKROOT) -find libtool)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:118:		export NM := $(shell $(XCRUN) -sdk $(SDKROOT) -find nm)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:121:		export UNIFDEF := $(shell $(XCRUN) -sdk $(SDKROOT) -find unifdef)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:183:		export HOST_CC := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find cc)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:186:		export HOST_FLEX := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find flex)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:189:		export HOST_BISON := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find bison)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:207:	export XCRUN := /usr/bin/xcrun
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:230:		export CC := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:233:		export CXX := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang++)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:240:		export LD := $(shell $(XCRUN) -sdk $(SDKROOT) -find ld)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:246:		export STRIP := $(shell $(XCRUN) -sdk $(SDKROOT) -find strip)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:249:		export LIPO := $(shell $(XCRUN) -sdk $(SDKROOT) -find lipo)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:252:		export LIBTOOL := $(shell $(XCRUN) -sdk $(SDKROOT) -find libtool)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:255:		export NM := $(shell $(XCRUN) -sdk $(SDKROOT) -find nm)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:268:		export MIG := $(shell $(XCRUN) -sdk $(SDKROOT) -find mig)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:274:		export UNIFDEF := $(shell $(XCRUN) -sdk $(SDKROOT) -find unifdef)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:302:		export HOST_CC := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find clang)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:305:		export HOST_FLEX := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find flex)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:308:		export HOST_BISON := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find bison)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:524:C_RULE_1A=$(_v)${KCC} -c ${filter-out ${$@_CFLAGS_RM}, ${CFLAGS} ${CWARNFLAGS}} -MD ${$@_CFLAGS_ADD} ${$@_CWARNFLAGS_ADD} ${INCFLAGS} ${$@_INCFLAGS} 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:525:C_RULE_1B=$*.c
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:526:C_RULE_2=@echo CC $@
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:528:C_RULE_3=
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:530:C_RULE_3=
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:532:C_RULE_3=$(_v)${CTFCONVERT} -l xnu -v -o $@.ctf $@ > /dev/null && $(CTFSCRUB) `cat $(SRCROOT)/config/DtraceIgnored.symbols` $@.ctf || true;
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:534:C_RULE_3=
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:536:C_RULE_4=
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:540:C_RULE_3=
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:545:C_RULE_3=
+=== PEXPERT_MAKEFILE_TOP ===
+SOURCE_DIR=/home/alacrity/mako-toolchain/src/xnu-hd2/xnu
+IDENT=-DPEXPERT -DMACH_PE -DMACH_KERNEL -DDEBUG -DCONFIG_EMBEDDED
+#
+# Mach Operating System
+# Copyright (c) 1986 Carnegie-Mellon University
+# All rights reserved.  The CMU software License Agreement specifies
+# the terms and conditions for use and redistribution.
+#
+
+#
+# Export IDENT for sub-makefiles
+#
+export IDENT
+
+#
+# INCFLAGS 
+#
+INCFLAGS_MAKEFILE=  $(INCFLAGS_POSIX)
+
+export MakeInc_cmd=${SRCROOT}/makedefs/MakeInc.cmd
+export MakeInc_def=${SRCROOT}/makedefs/MakeInc.def
+export MakeInc_rule=${SRCROOT}/makedefs/MakeInc.rule
+export MakeInc_dir=${SRCROOT}/makedefs/MakeInc.dir
+
+include $(MakeInc_cmd)
+include $(MakeInc_def)
+
+#
+# CFLAGS
+#
+#
+CFLAGS+= -include meta_features.h -DPEXPERT_KERNEL_PRIVATE	\
+	$(CFLAGS_INLINE_CONFIG)
+
+#
+# Directories for mig generated files
+#
+COMP_SUBDIRS = 
+
+#
+#  Make sure we don't remove this by accident if interrupted at the wrong
+#  time.
+#
+.PRECIOUS: Makefile
+
+#
+#  Theses macros are filled in by the config program depending on the
+#  current configuration.  The MACHDEP macro is replaced by the
+#  contents of the machine dependent makefile template and the others
+#  are replaced by the corresponding symbol definitions for the
+#  configuration.
+#
+
+OBJS=device_tree.o bootargs.o pe_gen.o pe_bringup.o pe_semihost.o \
+	pe_serial.o pe_kprintf.o pe_init.o pe_bootargs.o pe_socsupport.o \
+	pe_armsupport.o pe_identify_machine.o pe_realview.o \
+	pe_qsd8250_leo.o leo_qsd8250_timer.o pe_omap3430.o pe_omap3530.o \
+	pe_omap335x.o pe_bcm2835.o pe_bcm2836.o pe_sun4i.o pe_s5l8720x.o \
+	pe_s5l8900x.o pe_s5l8930x.o pe_apq8060.o pe_apq8064_mako.o \
+	pe_imx53.o 
+
+CFILES=\
+	$(SOURCE_DIR)/pexpert/gen/device_tree.c \
+	$(SOURCE_DIR)/pexpert/gen/bootargs.c \
+	$(SOURCE_DIR)/pexpert/gen/pe_gen.c \
+	$(SOURCE_DIR)/pexpert/arm/common/pe_bringup.c \
+	$(SOURCE_DIR)/pexpert/arm/common/pe_serial.c \
+	$(SOURCE_DIR)/pexpert/arm/common/pe_kprintf.c \
+	$(SOURCE_DIR)/pexpert/arm/common/pe_init.c \
+	$(SOURCE_DIR)/pexpert/arm/common/pe_bootargs.c \
+	$(SOURCE_DIR)/pexpert/arm/common/pe_socsupport.c \
+	$(SOURCE_DIR)/pexpert/arm/common/pe_armsupport.c \
+	$(SOURCE_DIR)/pexpert/arm/common/pe_identify_machine.c \
+	$(SOURCE_DIR)/pexpert/arm/pe_realview.c \
+	$(SOURCE_DIR)/pexpert/arm/pe_qsd8250_leo.c \
+	$(SOURCE_DIR)/pexpert/arm/leo_qsd8250_timer.c \
+	$(SOURCE_DIR)/pexpert/arm/pe_omap3430.c \
+	$(SOURCE_DIR)/pexpert/arm/pe_omap3530.c \
+	$(SOURCE_DIR)/pexpert/arm/pe_omap335x.c \
+	$(SOURCE_DIR)/pexpert/arm/pe_bcm2835.c \
+=== PEXPERT_MAKEFILE_260_290 ===
+	${C_RULE_1A}$(SOURCE_DIR)/pexpert/arm/${C_RULE_1B}
+	${C_RULE_2}
+	${C_RULE_3}
+	${C_RULE_4}
+
+pe_s5l8900x.o: $(SOURCE_DIR)/pexpert/arm/pe_s5l8900x.c
+	${C_RULE_1A}$(SOURCE_DIR)/pexpert/arm/${C_RULE_1B}
+	${C_RULE_2}
+	${C_RULE_3}
+	${C_RULE_4}
+
+pe_s5l8930x.o: $(SOURCE_DIR)/pexpert/arm/pe_s5l8930x.c
+	${C_RULE_1A}$(SOURCE_DIR)/pexpert/arm/${C_RULE_1B}
+	${C_RULE_2}
+	${C_RULE_3}
+	${C_RULE_4}
+
+pe_apq8060.o: $(SOURCE_DIR)/pexpert/arm/pe_apq8060.c
+	${C_RULE_1A}$(SOURCE_DIR)/pexpert/arm/${C_RULE_1B}
+	${C_RULE_2}
+	${C_RULE_3}
+	${C_RULE_4}
+
+pe_apq8064_mako.o: $(SOURCE_DIR)/pexpert/arm/pe_apq8064_mako.c
+	${C_RULE_1A}$(SOURCE_DIR)/pexpert/arm/${C_RULE_1B}
+	${C_RULE_2}
+	${C_RULE_3}
+	${C_RULE_4}
+
+pe_imx53.o: $(SOURCE_DIR)/pexpert/arm/pe_imx53.c
+	${C_RULE_1A}$(SOURCE_DIR)/pexpert/arm/${C_RULE_1B}
+=== RULE_STRIP ===
+59:INSTALL_MI_GEN_FILES = $(addprefix $(DSTROOT)/$(INCDIR)/$(INSTALL_MI_DIR)/, $(INSTALL_MI_GEN_LIST))
+65:	filename_strip=$(addsuffix .strip,$${filename});	\
+68:	echo garbage > ./incmidir/$${filename_strip};		\
+72:		./incmidir/$${filename_strip};			\
+73:	if [ -s ./incmidir/$${filename_strip} ];			\
+81:INSTALL_KF_MI_GEN_FILES = $(addprefix  $(DSTROOT)/$(KINCDIR)/$(EXPORT_MI_DIR)/, $(INSTALL_KF_MI_GEN_LIST))
+87:	filename_strip=$(addsuffix .strip,$${filename});	\
+90:	echo garbage > ./kincmidir/$${filename_strip};		\
+94:		./kincmidir/$${filename_strip};			\
+95:	if [ -s ./kincmidir/$${filename_strip} ];			\
+103:INSTALL_MI_GEN_LCL_FILES = $(addprefix $(DSTROOT)/$(LCLDIR)/$(INSTALL_MI_DIR)/, $(INSTALL_MI_LCL_GEN_LIST))
+109:	filename_strip=$(addsuffix .strip,$${filename});	\
+112:	echo garbage > ./pincmidir/$${filename_strip};		\
+116:		./pincmidir/$${filename_strip};			\
+117:	if [ -s ./pincmidir/$${filename_strip} ];			\
+125:INSTALL_KF_MI_LCL_GEN_FILES = $(addprefix  $(DSTROOT)/$(KPINCDIR)/$(EXPORT_MI_DIR)/, $(INSTALL_KF_MI_LCL_GEN_LIST))
+131:	filename_strip=$(addsuffix .strip,$${filename});	\
+134:	echo garbage > ./kpincmidir/$${filename_strip};		\
+138:		./kpincmidir/$${filename_strip};			\
+139:	if [ -s ./kpincmidir/$${filename_strip} ];			\
+147:INSTALL_MD_GEN_INC_FILES = $(addprefix $(DSTROOT)/$(INCDIR)/$(INSTALL_MD_DIR)/, $(INSTALL_MD_GEN_LIST))
+153:	filename_strip=$(addsuffix .strip,$${filename});	\
+156:	echo garbage > ./incdir/$${filename_strip};		\
+160:		./incdir/$${filename_strip};			\
+161:	if [ -s ./incdir/$${filename_strip} ];			\
+169:INSTALL_KF_MD_GEN_FILES = $(addprefix $(DSTROOT)/$(KINCDIR)/$(EXPORT_MD_DIR)/, $(INSTALL_KF_MD_GEN_LIST))
+175:	filename_strip=$(addsuffix .strip,$${filename});	\
+178:	echo garbage > ./kincdir/$${filename_strip};		\
+182:		./kincdir/$${filename_strip};			\
+183:	if [ -s ./kincdir/$${filename_strip} ];			\
+191:INSTALL_MD_LCL_FILES = $(addprefix $(SOURCE), $(INSTALL_MD_LCL_LIST))
+192:INSTALL_MD_GEN_LCL_FILES = $(addprefix $(DSTROOT)/$(LCLDIR)/$(INSTALL_MD_DIR)/, $(INSTALL_MD_LCL_GEN_LIST))
+198:	filename_strip=$(addsuffix .strip,$${filename});	\
+201:	echo garbage > ./pincdir/$${filename_strip};		\
+205:		./pincdir/$${filename_strip};			\
+206:	if [ -s ./pincdir/$${filename_strip} ];			\
+214:INSTALL_KF_MD_LCL_FILES = $(addprefix $(SOURCE), $(INSTALL_KF_MD_LCL_LIST))
+215:INSTALL_KF_MD_LCL_GEN_FILES = $(addprefix $(DSTROOT)/$(KPINCDIR)/$(EXPORT_MD_DIR)/, $(INSTALL_KF_MD_LCL_GEN_LIST))
+221:	filename_strip=$(addsuffix .strip,$${filename});	\
+224:	echo garbage > ./kpincdir/$${filename_strip};		\
+=== MAKEFILE_CONFIG_VARS2 ===
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:466:LD	= $(KC++) -nostdlib
+=== WHICH_XCRUN_ENV ===
+ls: cannot access '/usr/bin/xcrun': No such file or directory
+-rwxr-xr-x 1 root root 1295 Dec 17 18:30 /home/alacrity/mako-toolchain/bin/xcrun
+=== TOOLCHAIN_WRAPPERS ===
+--- 
+#!/bin/sh
+exec /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -Wno-error=register "$@"--- 
+#!/bin/sh
+exec /usr/bin/clang-19 -target armv7-apple-darwin "$@" -Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=return-type -Wno-error=int-conversion -Wno-error=cast-align -std=gnu99
+--- 
+#!/bin/sh
+exec /usr/bin/clang-19 -std=gnu89 -Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=return-type -Wno-error=int-conversion "$@"--- 
+#!/bin/bash
+args=()
+for a in "$@"; do
+  case "$a" in
+    -Wl,-pie|-pie) continue;;
+  esac
+  args+=("$a")
+done
+exec /usr/bin/clang-19 -target armv7-apple-darwin --ld-path=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld "${args[@]}"
+=== PREFIX_MIG ===
+#!/bin/bash
+#
+# Copyright (c) 1999-2008 Apple Inc. All rights reserved.
+#
+# @APPLE_LICENSE_HEADER_START@
+#
+# "Portions Copyright (c) 1999, 2008 Apple Inc.  All Rights
+# Reserved.  This file contains Original Code and/or Modifications of
+# Original Code as defined in and that are subject to the Apple Public
+# Source License Version 1.0 (the 'License').  You may not use this file
+# except in compliance with the License.  Please obtain a copy of the
+# License at http://www.apple.com/publicsource and read it before using
+# this file.
+#
+# The Original Code and all software distributed under the License are
+# distributed on an 'AS IS' basis, WITHOUT WARRANTY OF ANY KIND, EITHER
+# EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
+# INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT.  Please see the
+# License for the specific language governing rights and limitations
+# under the License."
+#
+# @APPLE_LICENSE_HEADER_END@
+#
+# Mach Operating System
+# Copyright (c) 1991,1990 Carnegie Mellon University
+# All Rights Reserved.
+#
+# Permission to use, copy, modify and distribute this software and its
+# documentation is hereby granted, provided that both the copyright
+# notice and this permission notice appear in all copies of the
+# software, derivative works or modified versions, and any portions
+# thereof, and that both notices appear in supporting documentation.
+#
+# CARNEGIE MELLON ALLOWS FREE USE OF THIS SOFTWARE IN ITS "AS IS"
+# CONDITION.  CARNEGIE MELLON DISCLAIMS ANY LIABILITY OF ANY KIND FOR
+# ANY DAMAGES WHATSOEVER RESULTING FROM THE USE OF THIS SOFTWARE.
+#
+# Carnegie Mellon requests users of this software to return to
+#
+#  Software Distribution Coordinator  or  Software.Distribution@CS.CMU.EDU
+#  School of Computer Science
+#  Carnegie Mellon University
+#  Pittsburgh PA 15213-3890
+#
+# any improvements or extensions that they make and grant Carnegie Mellon
+# the rights to redistribute these changes.
+#
+
+realpath()
+{
+	local FILE="$1"
+	local PARENT=$(dirname "$FILE")
+	local BASE=$(basename "$FILE")
+	pushd "$PARENT" >/dev/null 2>&1 || return 0
+	local DIR=$(pwd -P)
+	popd >/dev/null
+	if [ "$DIR" == "/" ]; then
+		echo "/$BASE"
+	else
+		echo "$DIR/$BASE"
+	fi
+	return 1
+}
+
+scriptPath=$(realpath "$0")
+scriptRoot=$(dirname "$scriptPath")
+migcomPath=$(realpath "${scriptRoot}/../libexec/migcom")
+
+if [ -n "${SDKROOT}" ]; then
+	sdkRoot="${SDKROOT}";
+fi
+
+if [ -z "${MIGCC}" ]; then
+  xcrunPath="/usr/bin/xcrun"
+  if [ -x "${xcrunPath}" ]; then
+    MIGCC=`"${xcrunPath}" -sdk "$sdkRoot" -find cc`
+  else
+    MIGCC=$(realpath "${scriptRoot}/cc")
+  fi
+fi
+
+C=${MIGCC}
+M=${MIGCOM-${migcomPath}}
+
+cppflags="-D__MACH30__"
+
+files=
+arch=`/usr/bin/arch`
+
+MKTEMP=`which mktemp`
+
+WORKTMP=`${MKTEMP} -d "${TMPDIR:-/tmp}/mig.XXXXXX"`
+if [ $? -ne 0 ]; then
+      echo "Failure creating temporary work directory: ${WORKTMP}"
+      echo "Exiting..."
+      exit 1
+fi
+
+# parse out the arguments until we hit plain file name(s)
+
+until [ $# -eq 0 ]
+do
+    case "$1" in
+	-[dtqkKQvVtTrRsSlLxXnN] ) migflags=( "${migflags[@]}" "$1" ); shift;;
+	-i	) sawI=1; migflags=( "${migflags[@]}" "$1" "$2" ); shift; shift;;
+	-user   )  user="$2"; if [ ! "${sawI-}" ]; then migflags=( "${migflags[@]}" "$1" "$2" ); fi; shift; shift;;
+	-server )  server="$2";  migflags=( "${migflags[@]}" "$1" "$2" ); shift; shift;;
+	-header )  header="$2";  migflags=( "${migflags[@]}" "$1" "$2"); shift; shift;;
+	-sheader ) sheader="$2"; migflags=( "${migflags[@]}" "$1" "$2"); shift; shift;;
+	-iheader ) iheader="$2"; migflags=( "${migflags[@]}" "$1" "$2"); shift; shift;;
+	-dheader ) dheader="$2"; migflags=( "${migflags[@]}" "$1" "$2"); shift; shift;;
+	-arch ) arch="$2"; shift; shift;;
+	-maxonstack ) migflags=( "${migflags[@]}" "$1" "$2"); shift; shift;;
+	-split ) migflags=( "${migflags[@]}" "$1" ); shift;;
+	-MD ) sawMD=1; cppflags="$cppflags $1"; shift;;
+	-cpp) shift; shift;;
+	-cc) C="$2"; shift; shift;;
+	-migcom) M="$2"; shift; shift;;
+	-isysroot) sdkRoot=$(realpath "$2"); shift; shift;;
+	-* ) cppflags="$cppflags $1"; shift;;
+	* ) break;;
+    esac
+done
+
+# process the rest as files
+until [ $# -eq 0 ]
+do
+    case "$1" in
+	-[dtqkKQvVtTrRsSlLxXnN] ) echo "warning: option \"$1\" after filename(s) ignored"; shift; continue;;
+	-i	) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-user   ) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-server ) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-header ) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-sheader ) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-iheader ) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-dheader ) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-arch ) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift ; shift; continue;;
+	-maxonstack ) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-split ) echo "warning: option \"$1\" after filename(s) ignored"; shift; continue;;
+	-MD ) echo "warning: option \"$1\" after filename(s) ignored"; shift; continue;;
+	-cpp) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-cc) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-migcom) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-isysroot) echo "warning: option \"$1 $2\" after filename(s) ignored"; shift; shift; continue;;
+	-* ) echo "warning: option \"$1\" after filename(s) ignored"; shift; continue;;
+        * ) file="$1"; shift;;
+    esac
+    base="$(basename "${file}" .defs)"
+    temp="${WORKTMP}/${base}.$$"
+    sourcedir="$(dirname "${file}")"
+    if [ -n "${sdkRoot}" ]
+    then
+      iSysRootParm=( "-isysroot" "${sdkRoot}" )
+    fi
+    if [ ! -r "${file}" ]
+    then
+      echo "error: cannot read file ${file}"
+      rm -rf ${WORKTMP}
+      exit 1
+    fi
+    rm -f "${temp}.c" "${temp}.d"
+    (echo '#line 1 '\"${file}\" ; cat "${file}" ) > "${temp}.c"
+    "$C" -E -arch ${arch} ${cppflags} -I "${sourcedir}" "${iSysRootParm[@]}" "${temp}.c" | "$M" "${migflags[@]}"
+    if [ $? -ne 0 ]
+    then
+      rm -rf "${temp}.c" "${temp}.d" "${WORKTMP}"
+      exit 1
+    fi
+    if [ "${sawMD}" -a -f "${temp}.d" ]
+    then
+	deps=
+	s=
+	rheader="${header-${base}.h}"
+	if [ "${rheader}" != /dev/null ]; then
+		deps="${deps}${s}${rheader}"; s=" "
+	fi
+	ruser="${user-${base}User.c}"
+	if [ "${ruser}" != /dev/null ]; then
+		deps="${deps}${s}${ruser}"; s=" "
+	fi
+	rserver="${server-${base}Server.c}"
+	if [ "${rserver}" != /dev/null ]; then
+		deps="${deps}${s}${rserver}"; s=" "
+	fi
+	rsheader="${sheader-/dev/null}"
+	if [ "${rsheader}" != /dev/null ]; then
+		deps="${deps}${s}${rsheader}"; s=" "
+	fi
+	riheader="${iheader-/dev/null}"
+	if [ "${riheader}" != /dev/null ]; then
+		deps="${deps}${s}${riheader}"; s=" "
+	fi
+	rdheader="${dheader-/dev/null}"
+	if [ "${rdheader}" != /dev/null ]; then
+		deps="${deps}${s}${rdheader}"; s=" "
+	fi
+	for target in "${deps}"
+	do
+		sed -e 's;^'"${temp}"'.o[ 	]*:;'"${target}"':;' \
+		    -e 's;: '"${temp}"'.c;: '"$file"';' \
+		< "${temp}.d" > "${target}.d"
+	done
+	rm -f "${temp}.d"
+    fi
+    rm -f "${temp}.c"
+done
+
+/bin/rmdir "${WORKTMP}"
+exit 0
+
+=== HOST_TOOLS ===
+-rwxr-xr-x 1 root root  22512 Dec 17 18:32 /home/alacrity/mako-toolchain/prefix/bin/setsegname
+-rwxr-xr-x 1 root root 242504 Dec 17 18:06 /home/alacrity/mako-toolchain/xnu-deps-linux/bootstrap_cmds-60/migcom.tproj/migcom
+=== GIT_STATUS_TREE ===
+ M ../SOURCE-AUDIT.md
+ M ../network-port/headers/IOKit/network/IOBasicOutputQueue.h
+ M ../network-port/headers/IOKit/network/IOEthernetController.h
+ M ../network-port/headers/IOKit/network/IOEthernetInterface.h
+ M ../network-port/headers/IOKit/network/IOEthernetStats.h
+ M ../network-port/headers/IOKit/network/IOGatedOutputQueue.h
+ M ../network-port/headers/IOKit/network/IOKernelDebugger.h
+ M ../network-port/headers/IOKit/network/IOMbufMemoryCursor.h
+ M ../network-port/headers/IOKit/network/IOMbufQueue.h
+ M ../network-port/headers/IOKit/network/IONetworkController.h
+ M ../network-port/headers/IOKit/network/IONetworkControllerPrivate.h
+ M ../network-port/headers/IOKit/network/IONetworkData.h
+ M ../network-port/headers/IOKit/network/IONetworkDebug.h
+ M ../network-port/headers/IOKit/network/IONetworkInterface.h
+ M ../network-port/headers/IOKit/network/IONetworkMedium.h
+ M ../network-port/headers/IOKit/network/IONetworkStack.h
+ M ../network-port/headers/IOKit/network/IONetworkStats.h
+ M ../network-port/headers/IOKit/network/IONetworkUserClient.h
+ M ../network-port/headers/IOKit/network/IOOutputQueue.h
+ M ../network-port/headers/IOKit/network/IOPacketQueue.h
+8137aa2 Align HD2 touch observer source with 070 plan
+
+=== STDERR ===
+

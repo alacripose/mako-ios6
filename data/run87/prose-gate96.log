@@ -1,0 +1,14 @@
+{
+  "ticket": {
+    "findings_count": 0,
+    "findings": [],
+    "copy_strings": 0,
+    "strings": 257
+  },
+  "pr_body": {
+    "findings_count": 0,
+    "findings": [],
+    "copy_strings": 0,
+    "strings": 133
+  }
+}

@@ -1,0 +1,12 @@
+import { readFileSync } from "node:fs";
+import { remoteWrite, rrun, ROOT, REMOTE } from "./run96.mjs";
+const rs = readFileSync(ROOT + "/data/run87/stat96.sh", "utf8");
+const rp = REMOTE + "/run87tools/stat96.sh";
+const w = remoteWrite(rp, rs);
+console.log("write", JSON.stringify({ held: w.held, refusal: w.refusal || null, detail: w.detail || null }));
+if (!w.held) process.exit(0);
+const r = rrun("/bin/bash", [rp]);
+console.log("exit", r.exit, "held", r.held, "refusal", r.refusal || null);
+console.log(r.stdout || "");
+console.log("STDERR:", (r.stderr || "").slice(0, 800));
+process.exit(0);

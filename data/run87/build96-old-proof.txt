@@ -1,0 +1,26 @@
+make_exit=0
+BUILD96_LOUD_FAIL: missing-tool/failure lines found in /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/run87tools/old-broken.log:
+-- Error 127:
+8162:make[3]: *** [/home/alacrity/mako-toolchain/src/xnu-hd2/xnu//config/Makefile:100: /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/BSDKernel.symbolset] Error 127
+-- not found / missing file:
+2:make: /usr/bin/xcrun: No such file or directory
+3:make: /usr/bin/xcrun: No such file or directory
+4:make: /usr/bin/xcrun: No such file or directory
+5:make: /usr/bin/xcrun: No such file or directory
+6:make: /usr/bin/xcrun: No such file or directory
+7:make: /usr/bin/xcrun: No such file or directory
+8:make: /usr/bin/xcrun: No such file or directory
+9:make: /usr/bin/xcrun: No such file or directory
+10:make: /usr/bin/xcrun: No such file or directory
+11:make: /usr/bin/xcrun: No such file or directory
+12:make: /usr/bin/xcrun: No such file or directory
+13:make: /usr/bin/xcrun: No such file or directory
+14:make: /usr/bin/xcrun: No such file or directory
+15:make: /usr/bin/xcrun: No such file or directory
+16:make: /usr/bin/xcrun: No such file or directory
+18:make[1]: /usr/bin/xcrun: No such file or directory
+19:make[1]: /usr/bin/xcrun: No such file or directory
+20:make[1]: /usr/bin/xcrun: No such file or directory
+21:make[1]: /usr/bin/xcrun: No such file or directory
+22:make[1]: /usr/bin/xcrun: No such file or directory
+WRAPPER_EXIT=97

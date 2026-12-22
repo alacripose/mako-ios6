@@ -1,0 +1,269 @@
+=== STDOUT ===
+=== TOOL_PROOF ===
+--- CC=/home/alacrity/mako-toolchain/bin/clang-armv7
+/home/alacrity/mako-toolchain/bin/clang-armv7
+cv_rc=0
+--version =>
+Debian clang version 19.1.7 (3+b1)
+Target: armv7-apple-darwin
+Thread model: posix
+InstalledDir: /usr/lib/llvm-19/bin
+ver_rc=0
+--- CXX=/home/alacrity/mako-toolchain/bin/clang++-armv7
+/home/alacrity/mako-toolchain/bin/clang++-armv7
+cv_rc=0
+--version =>
+Debian clang version 19.1.7 (3+b1)
+Target: armv7-apple-darwin
+Thread model: posix
+InstalledDir: /usr/lib/llvm-19/bin
+ver_rc=0
+--- LD=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld
+cv_rc=0
+--version =>
+ld: warning: directory not found for option '-F/System/Library/Frameworks/'
+ld: unknown option: --version
+ver_rc=1
+--- STRIP=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip
+cv_rc=0
+--version =>
+error: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip: unrecognized option: --version
+Usage: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip [-AnuSXx] [-] [-d filename] [-s filename] [-R filename] [-o output] file [...] 
+ver_rc=1
+--- NM=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm
+cv_rc=0
+--version =>
+error: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm: invalid argument --
+Usage: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm [-agnopruUmxjlfAP[s segname sectname] [-] [-t format] [[-arch <arch_flag>] ...] [file ...]
+ver_rc=1
+--- AR=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ar
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ar
+cv_rc=0
+--version =>
+usage:  ar -d [-TLsv] archive file ...
+	ar -m [-TLsv] archive file ...
+	ar -m [-abiTLsv] position archive file ...
+	ar -p [-TLsv] archive [file ...]
+ver_rc=1
+--- RANLIB=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ranlib
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ranlib
+cv_rc=0
+--version =>
+error: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ranlib: unknown option character `-' in: --version
+Usage: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ranlib [-sactfqLT] [-] archive [...]
+ver_rc=1
+--- LIBTOOL=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool
+cv_rc=0
+--version =>
+error: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool: unknown option character `-' in: --version
+Usage: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool -static [-] file [...] [-filelist listfile[,dirname]] [-arch_only arch] [-sacLT] [-no_warning_for_no_symbols]
+Usage: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool -dynamic [-] file [...] [-filelist listfile[,dirname]] [-arch_only arch] [-o output] [-install_name name] [-compatibility_version #] [-current_version #] [-seg1addr 0x#] [-segs_read_only_addr 0x#] [-segs_read_write_addr 0x#] [-seg_addr_table <filename>] [-seg_addr_table_filename <file_system_path>] [-all_load] [-noall_load]
+ver_rc=1
+--- LIPO=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-lipo
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-lipo
+cv_rc=0
+--version =>
+fatal error: /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-lipo: unknown flag: --version
+ver_rc=1
+--- OTOOL=/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-otool
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-otool
+cv_rc=0
+--version =>
+otool(1): Apple Inc. version cctools-1035.1.102
+ver_rc=0
+--- MIG=/home/alacrity/mako-toolchain/prefix/bin/mig
+/home/alacrity/mako-toolchain/prefix/bin/mig
+cv_rc=0
+--version =>
+ver_rc=0
+--- MIGCOM=/home/alacrity/mako-toolchain/prefix/libexec/migcom
+/home/alacrity/mako-toolchain/prefix/libexec/migcom
+cv_rc=0
+--version =>
+mig: fatal: "(null)", line -1: unknown/unsupported flag: '--version'
+ver_rc=1
+--- UNIFDEF=/usr/bin/unifdef
+/usr/bin/unifdef
+cv_rc=0
+--version =>
+/usr/bin/unifdef: invalid option -- '-'
+usage:	unifdef [-bBcdehKkmnsStV] [-x{012}] [-Mext] [-opath] \
+		[-[i]Dsym[=val]] [-[i]Usym] [-fpath] ... [file] ...
+ver_rc=2
+--- HOST_CC=/usr/bin/clang-19
+/usr/bin/clang-19
+cv_rc=0
+--version =>
+Debian clang version 19.1.7 (3+b1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/lib/llvm-19/bin
+ver_rc=0
+--- HOST_FLEX=/usr/bin/flex
+/usr/bin/flex
+cv_rc=0
+--version =>
+flex 2.6.4
+ver_rc=0
+--- HOST_BISON=/usr/bin/bison
+/usr/bin/bison
+cv_rc=0
+--version =>
+bison (GNU Bison) 3.8.2
+Written by Robert Corbett and Richard Stallman.
+
+Copyright (C) 2021 Free Software Foundation, Inc.
+ver_rc=0
+--- HOST_GM4=/usr/bin/m4
+/usr/bin/m4
+cv_rc=0
+--version =>
+m4 (GNU M4) 1.4.19
+Copyright (C) 2021 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+This is free software: you are free to change and redistribute it.
+ver_rc=0
+=== XCRUN ===
+/home/alacrity/mako-toolchain/bin/xcrun
+cv_rc=0
+/bin/true
+ver_rc=0
+=== WHICH_GM4_M4 ====
+gm4_rc=1
+/usr/bin/m4
+m4_rc=0
+=== WRAPPERS ===
+--- clang-armv7
+#!/bin/sh
+exec /usr/bin/clang-19 -target armv7-apple-darwin "$@" -Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=return-type -Wno-error=int-conversion -Wno-error=cast-align -std=gnu99
+--- clang++-armv7
+#!/bin/sh
+exec /usr/bin/clang++-19 -target armv7-apple-darwin -std=gnu++98 -Wno-error=register "$@"--- hostcc
+#!/bin/sh
+exec /usr/bin/clang-19 -std=gnu89 -Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=return-type -Wno-error=int-conversion "$@"=== STRIP_RECIPE_RULE_615_665 ===
+	fi; \
+	fi;
+	$(_v)if [ $(MACHINE_CONFIG) != DEFAULT ] ; then     \
+		kernel_file_name=mach.`printf "%s" "$(KERNEL_CONFIG)" | $(TR) A-Z a-z`.`printf "%s" "$(MACHINE_CONFIG)" | $(TR) A-Z a-z`; \
+		echo  kernel_file_name $${kernel_file_name}; \
+		[ -h  ${OBJROOT}/$${kernel_file_name} ] || $(LN) $(TARGET)/mach_kernel ${OBJROOT}/$${kernel_file_name};	\
+	fi;
+	@echo STRIP mach_kernel
+	$(_v)$(STRIP) $(STRIP_FLAGS) $(TARGET)/mach_kernel.sys -o $(TARGET)/mach_kernel
+
+	$(_v)kernel_config=$(KERNEL_CONFIG);				   \
+	onearch=$(ARCH_CONFIG);								   \
+	skip_ctf=FALSE;										   \
+	if [ $${kernel_config} = RELEASE ]; then          	   \
+	    if [ $${onearch} = ARM ]; then	\
+            skip_ctf=TRUE;                                 \
+            echo "Skipping CTF processing"; 			   \
+		fi	;											   \
+    fi;													   \
+	if [ $(UNAME) = Linux ]; then \
+		echo "Skipping CTF processing."; \
+		skip_ctf=TRUE; \
+	fi; \
+    if [ $${skip_ctf} = FALSE ]; then					   \
+	if [ $(BUILD_MACHO_OBJ) -eq 1 -a $(BUILD_DWARF) -eq 1 ]; then	   \
+		echo CTFMERGE mach_kernel;   		     	\
+		$(FIND) $(OBJPATH)/ -name \*.ctf -size 0	\
+			-exec $(RM) -rf {} \;	;		\
+		$(FIND) $(OBJPATH)/ -name \*.ctf |		\
+			$(XARGS) $(CTFMERGE) -l xnu -o $(TARGET)/mach_kernel \
+			    -Z $(TARGET)/mach_kernel.ctfdata || true; 	\
+		echo CTFINSERT mach_kernel;   		     	\
+		$(CTFINSERT) $(TARGET)/mach_kernel		\
+			 $($(addsuffix $(ARCH_CONFIG),ARCH_FLAGS_)) $(TARGET)/mach_kernel.ctfdata \
+			 -o $(TARGET)/mach_kernel || true;	\
+			 $(RM) -f $(TARGET)/mach_kernel.ctfdata > /dev/null || true; \
+	fi;							\
+	fi;							\
+
+version.o: $(OBJPATH)/version.c
+	${C_RULE_1A}$<
+	${C_RULE_2}
+	${C_RULE_4}
+
+.PHONY: $(OBJPATH)/version.c
+$(OBJPATH)/version.c: $(SRCROOT)/config/version.c $(NEWVERS) $(SRCROOT)/config/MasterVersion
+	$(_v)$(CP) $< $@
+	$(_v)$(NEWVERS) $(OBJPATH)/version.c > /dev/null;
+
+# "/libsa" needed because TARGET ends in "/."
+lastkernelconstructor.o: COMP_OBJ_DIR=/libsa
+=== STRIP_RECIPE_MAKEDEFS_GREP ===
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:152:	export TARGET_CONFIGS_UC := $(strip $(shell printf "%s" "$(TARGET_CONFIGS)" | $(TR) a-z A-Z))
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:161:		export TARGET_CONFIGS = $(strip $(foreach my_arch_config, $(ARCH_CONFIGS), $(foreach my_kern_config, $(KERNEL_CONFIGS), $(my_kern_config) $(my_arch_config) $(MACHINE_CONFIG))))
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:164:		export TARGET_CONFIGS = $(strip $(foreach my_arch_config, $(ARCH_CONFIGS), $(foreach my_kern_config, $(KERNEL_CONFIGS), $(my_kern_config) $(my_arch_config) $(MACHINE_CONFIG))))
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:212:export INSTALL_ARCHS 	= $(strip $(foreach my_config, $(SUPPORTED_ARCH_CONFIGS), $(filter $(TARGET_CONFIGS_UC),$(my_config))))
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:651:export VPATH_IMPORT 	= $(subst $(space),:,$(patsubst %,$(OBJROOT)/EXPORT_HDRS/%,$(strip $(COMPONENT_IMPORT_LIST)))):
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:714:export STRIP_FLAGS_RELEASE	= -S -x 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:715:export STRIP_FLAGS_DEVELOPMENT	= -S -x 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:716:export STRIP_FLAGS_DEBUG	= -S 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:717:export STRIP_FLAGS_PROFILE	= -S -x
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:719:export STRIP_FLAGS 	= $($(addsuffix $(KERNEL_CONFIG),STRIP_FLAGS_)) 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.dir:833:	$(_v)if [ -n "$(strip $(INSTALL_MAN_LIST))" ]; then \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:108:	ifeq ($(STRIP),)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:109:		export STRIP := $(shell $(XCRUN) -sdk $(SDKROOT) -find strip)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:245:	ifeq ($(STRIP),)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:246:		export STRIP := $(shell $(XCRUN) -sdk $(SDKROOT) -find strip)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:242:	if [ -n "$(strip $(INSTALL_MI_LIST))" ]; then			\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:255:		if [ -s ./incmidir/$$j.strip ];				\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:264:	if [ -n "$(strip $(INSTALL_MI_LCL_LIST))" ]; then			\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:277:		if [ -s ./pincmidir/$$j.strip ];				\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:286:	if [ -n "$(strip $(INSTALL_KF_MI_LIST))" ]; then			\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:299:		if [ -s ./kincmidir/$$j.strip ];				\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:308:	if [ -n "$(strip $(INSTALL_KF_MI_LCL_LIST))" ]; then			\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:321:		if [ -s ./kpincmidir/$$j.strip ];				\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:337:	if [ -n "$(strip $(INSTALL_MD_LIST))" ]; then			\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:350:		if [ -s ./incdir/$$j.strip ];				\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:359:	if [ -n "$(strip $(INSTALL_MD_LCL_LIST))" ]; then			\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:372:		if [ -s ./pincdir/$$j.strip ];				\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:381:	if [ -n "$(strip $(INSTALL_KF_MD_LIST))" ]; then			\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:394:		if [ -s ./kincdir/$$j.strip ];				\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:403:	if [ -n "$(strip $(INSTALL_KF_MD_LCL_LIST))" ]; then			\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:416:		if [ -s ./kpincdir/$$j.strip ];				\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:483:	$(_v)if [ -n "$(strip $(EXPORT_MI_LIST))" ]; then					\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:496:	$(_v)if [ -n "$(strip $(EXPORT_MD_LIST))" ]; then					\
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:622:	@echo STRIP mach_kernel
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:623:	$(_v)$(STRIP) $(STRIP_FLAGS) $(TARGET)/mach_kernel.sys -o $(TARGET)/mach_kernel
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:783:	$(_v)if [ -n "$(strip $(INSTALL_MAN_LIST))" ]; then \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:793:		if [ -n "$(strip $(INSTALL_MAN_LINKS))" ]; then \
+=== XCRUN_SCRIPT ===
+#!/bin/sh
+tool=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --show-sdk-path) echo /home/alacrity/mako-toolchain/sdk; exit 0;;
+    -show-sdk-version) echo 6.0; exit 0;;
+    -find) shift; tool="$1";;
+    -sdk) shift;;
+    ctf_insert) tool=ctf_insert;;
+  esac
+  shift
+done
+case "$tool" in
+  clang|cc) echo /home/alacrity/mako-toolchain/bin/clang-armv7;;
+  clang++) echo /home/alacrity/mako-toolchain/bin/clang++-armv7;;
+  ld) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld;;
+  as) echo /home/alacrity/mako-toolchain/bin/clang-armv7;;
+  strip) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip;;
+  lipo) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-lipo;;
+  libtool) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool;;
+  nm) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm;;
+  nmedit) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nmedit;;
+  otool) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-otool;;
+  mig) echo /home/alacrity/mako-toolchain/prefix/bin/mig;;
+  unifdef) echo /usr/bin/unifdef;;
+  flex) echo /usr/bin/flex;;
+  bison) echo /usr/bin/bison;;
+  setsegname) echo /home/alacrity/mako-toolchain/prefix/bin/setsegname;;
+  *) echo /bin/true;;
+esac
+=== STDERR ===
+

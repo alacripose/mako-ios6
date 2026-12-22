@@ -1,0 +1,144 @@
+=== STDOUT ===
+=== ENV ===
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/0/bus
+HOME=/root
+LANG=en_US.UTF-8
+LOGNAME=root
+MOTD_SHOWN=pam
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PWD=/root
+SHELL=/bin/bash
+SHLVL=1
+SSH_CLIENT=192.168.0.2 56940 22
+SSH_CONNECTION=192.168.0.2 56940 192.168.0.15 22
+USER=root
+XDG_RUNTIME_DIR=/run/user/0
+XDG_SESSION_CLASS=user
+XDG_SESSION_ID=6489
+XDG_SESSION_TYPE=tty
+_=/usr/bin/env
+=== ROOT_BASHRC ===
+/root/.bashrc:10:# export LS_OPTIONS='--color=auto'
+/etc/profile:9:export PATH
+=== MAKE_QP_VARS ===
+KC++ := 
+AR = ar
+SDKROOT := 
+HOST_CC := 
+MIG := 
+CAT = /bin/cat
+HOST_BISON := 
+LIPO := 
+XCRUN := /usr/bin/xcrun
+MIGCC := 
+LIBTOOL := 
+HOST_FLEX := 
+KCC := 
+UNIFDEF := 
+NM := 
+LD = $(KC++) -nostdlib
+STRIP := 
+CXX = 
+CC = 
+KC++ := 
+AR = ar
+SDKROOT := 
+HOST_CC := 
+MIG := 
+CAT = /bin/cat
+HOST_BISON := 
+LIPO := 
+XCRUN := /usr/bin/xcrun
+MIGCC := 
+LIBTOOL := 
+HOST_FLEX := 
+KCC := 
+UNIFDEF := 
+NM := 
+LD = $(KC++) -nostdlib
+STRIP := 
+CXX = 
+CC = 
+KC++ := 
+AR = ar
+SDKROOT := 
+HOST_CC := 
+MIG := 
+CAT = /bin/cat
+HOST_BISON := 
+LIPO := 
+KC++ := 
+AR = ar
+SDKROOT := 
+HOST_CC := 
+MIG := 
+CAT = /bin/cat
+HOST_BISON := 
+LIPO := 
+XCRUN := /usr/bin/xcrun
+MIGCC := 
+LIBTOOL := 
+HOST_FLEX := 
+KCC := 
+UNIFDEF := 
+=== MAKE_QP_ORIGIN ===
+=== MAKE_QP_VARS_FULL ===
+# environment
+CC = 
+# makefile (from '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def', line 691)
+KINCFRAME = $(FRAMEDIR)/Kernel.framework
+# environment
+--
+# environment
+CC = 
+# makefile (from '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def', line 691)
+KINCFRAME = $(FRAMEDIR)/Kernel.framework
+# environment
+--
+		arch_config=$${my_config};		\
+CC = 
+VPATH_EXTERN = $(OBJROOT)/EXTERN_HDRS:
+		if [ $${arch_config} = DEFAULT ] ; then	\
+			arch_config=`arch | $(TR) a-z A-Z`;		\
+--
+#  recipe to execute (built-in):
+CC = 
+
+	$(COMPILE.f) $(OUTPUT_OPTION) $<
+do_installhdrs_md:
+--
+# environment
+CC = 
+# makefile (from '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def', line 691)
+KINCFRAME = $(FRAMEDIR)/Kernel.framework
+# environment
+--
+# environment
+CC = 
+# makefile (from '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def', line 691)
+KINCFRAME = $(FRAMEDIR)/Kernel.framework
+# environment
+--
+# environment
+CC = 
+# makefile (from '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def', line 691)
+KINCFRAME = $(FRAMEDIR)/Kernel.framework
+=== MAKE_DATABASE_VARS ===
+# make: Entering directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu'
+# GNU Make 4.4.1
+# Built for x86_64-pc-linux-gnu
+# Copyright (C) 1988-2023 Free Software Foundation, Inc.
+# License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
+=== WHICH_C ===
+ls: cannot access '/usr/bin/c': No such file or directory
+ls: cannot access '/usr/bin/S': No such file or directory
+=== TOOLCHAIN_ENVSH ===
+ls: cannot access '/home/alacrity/mako-toolchain/*.sh': No such file or directory
+/home/alacrity/mako-toolchain/mako-ios6/shim:
+mako_boot.S
+
+/home/alacrity/mako-toolchain/mako-ios6/tools:
+build_boot_image.py
+
+=== STDERR ===
+
