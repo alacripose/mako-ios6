@@ -1,0 +1,752 @@
+=== STDOUT ===
+=== MAKEINC_CMD_FULL ===
+     1	#
+     2	# Commands for the build environment
+     3	#
+     4	
+     5	# Host OS type
+     6	UNAME_S := $(shell uname -s)
+     7	
+     8	##
+     9	# Verbosity
+    10	##
+    11	ifeq ($(RC_XBS),YES)
+    12	VERBOSE = YES
+    13	else
+    14	VERBOSE = NO
+    15	endif
+    16	ifeq ($(VERBOSE),YES)
+    17	_v =
+    18	_vstdout =
+    19	else
+    20	_v = @
+    21	_vstdout = > /dev/null
+    22	endif
+    23	
+    24	##
+    25	# SDK paths
+    26	##
+    27	SDKROOT ?= /
+    28	HOST_SDKROOT ?= /
+    29	HOST_SPARSE_SDKROOT ?= /
+    30	
+    31	# Standard UNIX/BSD tools
+    32	RM = /bin/rm -f
+    33	CP = /bin/cp
+    34	MV = /bin/mv
+    35	LN = /bin/ln -fs
+    36	CAT = /bin/cat
+    37	MKDIR = /bin/mkdir -p
+    38	FIND = /usr/bin/find
+    39	XARGS = /usr/bin/xargs
+    40	INSTALL = /usr/bin/install
+    41	TAR = /usr/bin/gnutar
+    42	BASENAME = /usr/bin/basename
+    43	TR = /usr/bin/tr
+    44	
+    45	ifeq ($(UNAME_S),Darwin)
+    46	
+    47		# Host-specific verbosity
+    48		ifeq ($(VERBOSE),YES)
+    49			XCRUN = /usr/bin/xcrun -verbose -log
+    50		else
+    51			XCRUN = /usr/bin/xcrun
+    52		endif
+    53	
+    54		# SDKROOT may be passed as a shorthand like "iphoneos.internal". We
+    55		# must resolve these to a full path and override SDKROOT.
+    56		ifeq ($(SDKROOT_RESOLVED),)
+    57			ifeq ($(SDKROOT),/)
+    58				export SDKROOT_RESOLVED	:= /
+    59			else
+    60				export SDKROOT_RESOLVED := $(shell xcodebuild -sdk $(SDKROOT) -version Path | head -1)
+    61			endif
+    62		endif
+    63	
+    64		# Override SDKROOT if it was set by the user
+    65		override SDKROOT = $(SDKROOT_RESOLVED)
+    66	
+    67		# Find out our platform target
+    68		ifeq ($(PLATFORM),)
+    69			export PLATFORM := $(shell xcodebuild -sdk $(SDKROOT) -version PlatformPath | head -1 | sed 's,^.*/\([^/]*\)\.platform$$,\1,')
+    70			ifeq ($(PLATFORM),)
+    71				export PLATFORM := MacOSX
+    72			endif
+    73		endif
+    74	
+    75		ifeq ($(PLATFORM),iPhoneOS)
+    76			DEVELOPER_DIR ?= $(shell xcode-select -print-path)
+    77			export HOST_SPARSE_SDKROOT := $(DEVELOPER_DIR)/SDKs/iPhoneHostSideTools.sparse.sdk
+    78		endif
+    79	
+    80		##
+    81		# CC/CXX get defined by make(1) by default, so we can't check them
+    82		# against the empty string to see if they haven't been set
+    83		##
+    84		ifeq ($(origin CC),default)
+    85			ifneq ($(findstring iPhone,$(PLATFORM)),)
+    86				export CC := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang)
+    87			else
+    88				export CC := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang)
+    89			endif
+    90		endif
+    91		ifeq ($(origin CXX),default)
+    92			ifneq ($(findstring iPhone,$(PLATFORM)),)
+    93				export CXX := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang++)
+    94			else
+    95				export CXX := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang++)
+    96			endif
+    97		endif
+    98	
+    99		##
+   100		# Misc. tools for native/cross building
+   101		##
+   102		ifeq ($(MIG),)
+   103			export MIG := $(shell $(XCRUN) -sdk $(SDKROOT) -find mig)
+   104		endif
+   105		ifeq ($(MIGCC),)
+   106			export MIGCC := $(CC)
+   107		endif
+   108		ifeq ($(STRIP),)
+   109			export STRIP := $(shell $(XCRUN) -sdk $(SDKROOT) -find strip)
+   110		endif
+   111		ifeq ($(LIPO),)
+   112			export LIPO := $(shell $(XCRUN) -sdk $(SDKROOT) -find lipo)
+   113		endif
+   114		ifeq ($(LIBTOOL),)
+   115			export LIBTOOL := $(shell $(XCRUN) -sdk $(SDKROOT) -find libtool)
+   116		endif
+   117		ifeq ($(NM),)
+   118			export NM := $(shell $(XCRUN) -sdk $(SDKROOT) -find nm)
+   119		endif
+   120		ifeq ($(UNIFDEF),)
+   121			export UNIFDEF := $(shell $(XCRUN) -sdk $(SDKROOT) -find unifdef)
+   122		endif
+   123	
+   124		# NO_DTRACE_SYMS is a workaround for later versions of OSX (10.10 on) that
+   125		# apparently break the dtrace tools used in this version of xnu.
+   126		# We really need to eventually fix this.
+   127		ifneq ($(NO_DTRACE_SYMS),YES)
+   128		ifeq ($(DSYMUTIL),)
+   129			export DSYMUTIL := $(shell $(XCRUN) -sdk $(SDKROOT) -find dsymutil)
+   130		endif
+   131		ifeq ($(CTFCONVERT),)
+   132			export CTFCONVERT := $(shell $(XCRUN) -sdk $(SDKROOT) -find ctfconvert)
+   133		endif
+   134		ifeq ($(CTFMERGE),)
+   135			export CTFMERGE :=  $(shell $(XCRUN) -sdk $(SDKROOT) -find ctfmerge)
+   136		endif
+   137		ifeq ($(CTFSCRUB),)
+   138			export CTFSCRUB := $(shell $(XCRUN) -sdk $(SDKROOT) -find ctfdump) -r
+   139		endif
+   140		else
+   141			export DSYMUTIL := /usr/bin/true
+   142			export CTFCONVERT := /usr/bin/true
+   143			export CTFMERGE := /usr/bin/true
+   144			export CTFSCRUB := /usr/bin/true -r
+   145		endif
+   146	
+   147		ifeq ($(NMEDIT),)
+   148			export NMEDIT := $(shell $(XCRUN) -sdk $(SDKROOT) -find nmedit)
+   149		endif
+   150	
+   151		# Platform-specific tools
+   152		ifneq ($(findstring iPhone,$(PRODUCT)),)
+   153			#ifeq ($(EMBEDDED_DEVICE_MAP),)
+   154			#	export EMBEDDED_DEVICE_MAP := $(shell $(XCRUN) -sdk $(SDKROOT) -find embedded_device_map || echo /usr/bin/true)
+   155			#endif
+   156			ifeq ($(IPHONEOS_OPTIMIZE),)
+   157				export IPHONEOS_OPTIMIZE := $(shell $(XCRUN) -sdk $(SDKROOT) -find iphoneos-optimize || echo /usr/bin/true)
+   158			endif
+   159		endif
+   160	
+   161		ifneq ($(NO_DTRACE_SYMS),YES)
+   162			CTFINSERT = $(XCRUN) -sdk $(SDKROOT) ctf_insert
+   163		else
+   164			CTFINSERT = /usr/bin/true
+   165		endif
+   166	
+   167		# Scripts or tools we build ourselves
+   168		SEG_HACK := $(OBJROOT)/SETUP/setsegname/setsegname
+   169		KEXT_CREATE_SYMBOL_SET := $(OBJROOT)/SETUP/kextsymboltool/kextsymboltool
+   170		DECOMMENT := $(OBJROOT)/SETUP/decomment/decomment
+   171		NEWVERS = $(SRCROOT)/config/newvers.pl
+   172		MD := $(OBJROOT)/SETUP/md/md
+   173	
+   174		###
+   175		# Commands to generate host binaries. HOST_CC intentionally not
+   176		# $(CC), which controls the target compiler
+   177		###
+   178	
+   179		# We need this due to changes in later Xcode versions
+   180		HOST_SDKROOT = $(shell $(XCRUN) --show-sdk-path)
+   181	
+   182		ifeq ($(HOST_CC),)
+   183			export HOST_CC := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find cc)
+   184		endif
+   185		ifeq ($(HOST_FLEX),)
+   186			export HOST_FLEX := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find flex)
+   187		endif
+   188		ifeq ($(HOST_BISON),)
+   189			export HOST_BISON := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find bison)
+   190		endif
+   191		ifeq ($(HOST_CODESIGN),)
+   192			export HOST_CODESIGN := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find codesign)
+   193		endif	
+   194	
+   195		##
+   196		# Command to build libkmod.a/libkmodc++.a, which are
+   197		# linked into kext binaries, and should be built as if
+   198		# they followed system-wide policies
+   199		##
+   200		ifeq ($(LIBKMOD_CC),)
+   201			export LIBKMOD_CC := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang)
+   202		endif
+   203	
+   204	else ifeq ($(UNAME_S),Linux)
+   205	
+   206		# Locate our xcrun tool
+   207		export XCRUN := /usr/bin/xcrun
+   208	
+   209		# If applicable, use the default sdk path given by xcrun. We don't want to use any local tools
+   210		# when building things that aren't meant to be used or ran on the host.
+   211		ifeq ($(SDKROOT_RESOLVED),)
+   212			ifeq ($(SDKROOT),/)
+   213				export SDKROOT_RESOLVED := $(shell $(XCRUN) --show-sdk-path)
+   214			else
+   215				export SDKROOT_RESOLVED := $(SDKROOT)
+   216			endif
+   217		endif
+   218	
+   219		# Override SDKROOT if it was set by the user
+   220		override SDKROOT := $(SDKROOT_RESOLVED)
+   221	
+   222		# Just assume a MacOSX target
+   223		export PLATFORM := MacOSX
+   224	
+   225		##
+   226		# CC/CXX get defined by make(1) by default, so we can't check them
+   227		# against the empty string to see if they haven't been set
+   228		##
+   229		ifeq ($(origin CC),default)
+   230			export CC := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang)
+   231		endif
+   232		ifeq ($(origin CXX),default)
+   233			export CXX := $(shell $(XCRUN) -sdk $(SDKROOT) -find clang++)
+   234		endif
+   235	
+   236		##
+   237		# Toolchain tools for cross building
+   238		##
+   239		ifeq ($(LD),)
+   240			export LD := $(shell $(XCRUN) -sdk $(SDKROOT) -find ld)
+   241		endif
+   242		ifeq ($(AS),)
+   243			export AS := $(shell $(XCRUN) -sdk $(SDKROOT) -find as)
+   244		endif
+   245		ifeq ($(STRIP),)
+   246			export STRIP := $(shell $(XCRUN) -sdk $(SDKROOT) -find strip)
+   247		endif
+   248		ifeq ($(LIPO),)
+   249			export LIPO := $(shell $(XCRUN) -sdk $(SDKROOT) -find lipo)
+   250		endif
+   251		ifeq ($(LIBTOOL),)
+   252			export LIBTOOL := $(shell $(XCRUN) -sdk $(SDKROOT) -find libtool)
+   253		endif
+   254		ifeq ($(NM),)
+   255			export NM := $(shell $(XCRUN) -sdk $(SDKROOT) -find nm)
+   256		endif
+   257		ifeq ($(NMEDIT),)
+   258			export NMEDIT := $(shell $(XCRUN) -sdk $(SDKROOT) -find nmedit)
+   259		endif
+   260	
+   261		# XXX May need this later
+   262		CTFINSERT := /bin/true
+   263	
+   264		##
+   265		# Misc. tools for building
+   266		##
+   267		ifeq ($(MIG),)
+   268			export MIG := $(shell $(XCRUN) -sdk $(SDKROOT) -find mig)
+   269		endif
+   270		ifeq ($(MIGCC),)
+   271			export MIGCC := $(CC)
+   272		endif
+   273		ifeq ($(UNIFDEF),)
+   274			export UNIFDEF := $(shell $(XCRUN) -sdk $(SDKROOT) -find unifdef)
+   275		endif
+   276		ifeq ($(DSYMUTIL),)
+   277			export DSYMUTIL := /bin/true
+   278		endif
+   279		ifeq ($(CTFCONVERT),)
+   280			export CTFCONVERT := /bin/true
+   281		endif
+   282		ifeq ($(CTFMERGE),)
+   283			export CTFMERGE :=  /bin/true
+   284		endif
+   285		ifeq ($(CTFSCRUB),)
+   286			export CTFSCRUB := /bin/true -r
+   287		endif
+   288	
+   289		##
+   290		# Other special tools
+   291		##
+   292		SEG_HACK := $(shell $(XCRUN) -sdk $(SDKROOT) -find setsegname)
+   293		KEXT_CREATE_SYMBOL_SET := $(shell $(XCRUN) -sdk $(SDKROOT) -find kextsymboltool)
+   294		DECOMMENT := $(OBJROOT)/SETUP/decomment/decomment
+   295		NEWVERS = $(SRCROOT)/config/newvers.pl
+   296		MD := $(OBJROOT)/SETUP/md/md
+   297	
+   298		###
+   299		# Commands to generate host binaries.
+   300		###
+   301		ifeq ($(HOST_CC),)
+   302			export HOST_CC := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find clang)
+   303		endif
+   304		ifeq ($(HOST_FLEX),)
+   305			export HOST_FLEX := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find flex)
+   306		endif
+   307		ifeq ($(HOST_BISON),)
+   308			export HOST_BISON := $(shell $(XCRUN) -sdk $(HOST_SDKROOT) -find bison)
+   309		endif
+   310		ifeq ($(HOST_CODESIGN),)
+   311			export HOST_CODESIGN := /bin/true
+   312		endif
+   313	
+   314		##
+   315		# Command to build libkmod.a/libkmodc++.a, which are
+   316		# linked into kext binaries, and should be built as if
+   317		# they followed system-wide policies
+   318		##
+   319		ifeq ($(LIBKMOD_CC),)
+   320			export LIBKMOD_CC := $(CC)
+   321		endif
+   322	
+   323	else
+   324		echo "Error: Unsupported build host: $(UNAME_S)"
+   325		exit 1
+   326	endif
+   327	
+   328	# vim: set ft=make:
+=== TOOLCHAIN_BIN ===
+/home/alacrity/mako-toolchain/bin:
+total 36
+drwxr-xr-x  2 root root  4096 Dec 17 18:50 .
+drwxr-xr-x 11 root root 12288 Dec 20 05:32 ..
+-rwxr-xr-x  1 root root    99 Dec 17 18:24 clang++-armv7
+-rwxr-xr-x  1 root root   212 Dec 17 18:35 clang-armv7
+-rwxr-xr-x  1 root root   162 Dec 17 18:21 hostcc
+-rwxr-xr-x  1 root root   246 Dec 17 18:59 ld64-driver
+-rwxr-xr-x  1 root root  1295 Dec 17 18:30 xcrun
+
+/home/alacrity/mako-toolchain/prefix/bin:
+total 10748
+drwxr-xr-x 2 root root    4096 Dec 17 18:32 .
+drwxr-xr-x 7 root root    4096 Dec 17 18:06 ..
+-rwxr-xr-x 1 root root 1234808 Dec 17 18:01 arm-apple-darwin11-ObjectDump
+-rwxr-xr-x 1 root root   43456 Dec 17 18:01 arm-apple-darwin11-ar
+-rwxr-xr-x 1 root root   16352 Dec 17 18:01 arm-apple-darwin11-as
+-rwxr-xr-x 1 root root  197096 Dec 17 18:01 arm-apple-darwin11-bitcode_strip
+-rwxr-xr-x 1 root root  149656 Dec 17 18:01 arm-apple-darwin11-check_dylib
+-rwxr-xr-x 1 root root  154104 Dec 17 18:01 arm-apple-darwin11-checksyms
+-rwxr-xr-x 1 root root  153880 Dec 17 18:01 arm-apple-darwin11-cmpdylib
+-rwxr-xr-x 1 root root  188376 Dec 17 18:01 arm-apple-darwin11-codesign_allocate
+-rwxr-xr-x 1 root root  184040 Dec 17 18:01 arm-apple-darwin11-ctf_insert
+-rwxr-xr-x 1 root root  179576 Dec 17 18:01 arm-apple-darwin11-inout
+-rwxr-xr-x 1 root root  188328 Dec 17 18:01 arm-apple-darwin11-install_name_tool
+-rwxr-xr-x 1 root root 4670552 Dec 17 18:01 arm-apple-darwin11-ld
+-rwxr-xr-x 1 root root  198160 Dec 17 18:01 arm-apple-darwin11-libtool
+-rwxr-xr-x 1 root root   96336 Dec 17 18:01 arm-apple-darwin11-lipo
+-rwxr-xr-x 1 root root  154472 Dec 17 18:01 arm-apple-darwin11-makerelocs
+-rwxr-xr-x 1 root root  185592 Dec 17 18:01 arm-apple-darwin11-mtoc
+-rwxr-xr-x 1 root root  171152 Dec 17 18:01 arm-apple-darwin11-mtor
+-rwxr-xr-x 1 root root  166616 Dec 17 18:01 arm-apple-darwin11-nm
+-rwxr-xr-x 1 root root  210736 Dec 17 18:01 arm-apple-darwin11-nmedit
+-rwxr-xr-x 1 root root  639000 Dec 17 18:01 arm-apple-darwin11-otool
+-rwxr-xr-x 1 root root  166728 Dec 17 18:01 arm-apple-darwin11-pagestuff
+-rwxr-xr-x 1 root root  189904 Dec 17 18:01 arm-apple-darwin11-ranlib
+-rwxr-xr-x 1 root root  241600 Dec 17 18:01 arm-apple-darwin11-redo_prebinding
+-rwxr-xr-x 1 root root  184472 Dec 17 18:01 arm-apple-darwin11-seg_addr_table
+-rwxr-xr-x 1 root root  171392 Dec 17 18:01 arm-apple-darwin11-seg_hack
+-rwxr-xr-x 1 root root   69832 Dec 17 18:01 arm-apple-darwin11-segedit
+-rwxr-xr-x 1 root root  149560 Dec 17 18:01 arm-apple-darwin11-size
+-rwxr-xr-x 1 root root  154200 Dec 17 18:01 arm-apple-darwin11-strings
+-rwxr-xr-x 1 root root  224592 Dec 17 18:01 arm-apple-darwin11-strip
+-rwxr-xr-x 1 root root   84792 Dec 17 18:01 arm-apple-darwin11-unwinddump
+-rwxr-xr-x 1 root root   94112 Dec 17 18:01 arm-apple-darwin11-vtool
+-rwxr-xr-x 1 root root    7449 Dec 17 18:06 mig
+-rwxr-xr-x 1 root root   22512 Dec 17 18:32 setsegname
+
+/home/alacrity/mako-toolchain/prefix/libexec:
+total 248
+drwxr-xr-x 2 root root   4096 Dec 17 18:06 .
+drwxr-xr-x 7 root root   4096 Dec 17 18:06 ..
+-rwxr-xr-x 1 root root 242504 Dec 17 18:06 migcom
+
+/home/alacrity/mako-toolchain/xnu-deps-linux/prebuilt:
+total 128
+drwxr-xr-x 2 root root   4096 Dec 17 18:04 .
+drwxr-xr-x 8 root root   4096 Dec 17 18:04 ..
+-rw-r--r-- 1 root root 122712 Dec 17 18:04 libclang_rt.cc_kext.a
+
+/usr/local/bin:
+total 83232
+drwxr-xr-x  2 root root     4096 Dec 12 12:48 .
+drwxr-xr-x 11 root root     4096 Nov  6 08:50 ..
+-rwxr-xr-x  1 root root     4914 Dec 12 22:28 basement-desk
+-rwxr-xr-x  1 root root 40334417 Nov 29 13:16 cloudflared
+-rwxr-xr-x  1 root root 44872336 Nov 20 20:27 ollama
+lrwxrwxrwx  1 root root       35 Nov 30 03:22 popit-call -> /home/alacrity/popit-driver/call.sh
+=== EXISTING_XCRUN ===
+#!/bin/sh
+tool=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --show-sdk-path) echo /home/alacrity/mako-toolchain/sdk; exit 0;;
+    -show-sdk-version) echo 6.0; exit 0;;
+    -find) shift; tool="$1";;
+    -sdk) shift;;
+    ctf_insert) tool=ctf_insert;;
+  esac
+  shift
+done
+case "$tool" in
+  clang|cc) echo /home/alacrity/mako-toolchain/bin/clang-armv7;;
+  clang++) echo /home/alacrity/mako-toolchain/bin/clang++-armv7;;
+  ld) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld;;
+  as) echo /home/alacrity/mako-toolchain/bin/clang-armv7;;
+  strip) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip;;
+  lipo) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-lipo;;
+  libtool) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool;;
+  nm) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm;;
+  nmedit) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nmedit;;
+  otool) echo /home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-otool;;
+  mig) echo /home/alacrity/mako-toolchain/prefix/bin/mig;;
+  unifdef) echo /usr/bin/unifdef;;
+  flex) echo /usr/bin/flex;;
+  bison) echo /usr/bin/bison;;
+  setsegname) echo /home/alacrity/mako-toolchain/prefix/bin/setsegname;;
+  *) echo /bin/true;;
+esac=== EXISTING_CLANG_ARM ===
+#!/bin/sh
+exec /usr/bin/clang-19 -target armv7-apple-darwin "$@" -Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=return-type -Wno-error=int-conversion -Wno-error=cast-align -std=gnu99
+=== CCTOOLS_BUILT ===
+/home/alacrity/mako-toolchain/cctools-port/cctools/misc/lipo
+/home/alacrity/mako-toolchain/cctools-port/cctools/misc/strip
+/home/alacrity/mako-toolchain/cctools-port/cctools/misc/ranlib
+/home/alacrity/mako-toolchain/cctools-port/cctools/misc/nm
+/home/alacrity/mako-toolchain/cctools-port/cctools/misc/libtool
+/home/alacrity/mako-toolchain/cctools-port/cctools/otool/otool
+/home/alacrity/mako-toolchain/cctools-port/cctools/ld64/src/ld/ld
+/home/alacrity/mako-toolchain/cctools-port/cctools/libtool
+/home/alacrity/mako-toolchain/cctools-port/cctools/ar/ar
+=== EXEC_FILES_TOOLCHAIN ===
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-as
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-unwinddump
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nm
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-segedit
+/home/alacrity/mako-toolchain/prefix/bin/setsegname
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-seg_hack
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strings
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-seg_addr_table
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-vtool
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-redo_prebinding
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-inout
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-bitcode_strip
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-checksyms
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-libtool
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-mtor
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-install_name_tool
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-check_dylib
+/home/alacrity/mako-toolchain/prefix/bin/mig
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-mtoc
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ObjectDump
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-lipo
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-cmpdylib
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ar
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-nmedit
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ctf_insert
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-pagestuff
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-size
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-makerelocs
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-codesign_allocate
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ranlib
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-otool
+/home/alacrity/mako-toolchain/prefix/libexec/migcom
+/home/alacrity/mako-toolchain/probe-armv7/tiny-static
+/home/alacrity/mako-toolchain/xnu-deps-linux/bootstrap_cmds-60/migcom.tproj/migcom
+/home/alacrity/mako-toolchain/xnu-deps-linux/cctools-836/config.status
+/home/alacrity/mako-toolchain/xnu-deps-linux/cctools-836/autogen.sh
+/home/alacrity/mako-toolchain/xnu-deps-linux/cctools-836/compile
+/home/alacrity/mako-toolchain/xnu-deps-linux/cctools-836/depcomp
+/home/alacrity/mako-toolchain/xnu-deps-linux/cctools-836/ld64/compile_stubs
+/home/alacrity/mako-toolchain/xnu-deps-linux/cctools-836/config.sub
+/home/alacrity/mako-toolchain/xnu-deps-linux/cctools-836/missing
+/home/alacrity/mako-toolchain/xnu-deps-linux/cctools-836/config.guess
+/home/alacrity/mako-toolchain/xnu-deps-linux/cctools-836/configure
+/home/alacrity/mako-toolchain/xnu-deps-linux/cctools-836/install-sh
+/home/alacrity/mako-toolchain/ltest2-arm.macho
+/home/alacrity/mako-toolchain/bin/ld64-driver
+/home/alacrity/mako-toolchain/bin/xcrun
+/home/alacrity/mako-toolchain/bin/clang-armv7
+/home/alacrity/mako-toolchain/bin/clang++-armv7
+/home/alacrity/mako-toolchain/bin/hostcc
+/home/alacrity/mako-toolchain/mako-ios6/build/mako_boot.bin
+/home/alacrity/mako-toolchain/mako-ios6/build/mako_boot.elf
+/home/alacrity/mako-toolchain/ltest2-thumb.macho
+/home/alacrity/mako-toolchain/apple-libdispatch/build/bsdtestharness
+/home/alacrity/mako-toolchain/apple-libdispatch/build/libdispatch.so
+/home/alacrity/mako-toolchain/apple-libdispatch/build/dispatch_apply
+/home/alacrity/mako-toolchain/apple-libdispatch/build/libBlocksRuntime.so
+/home/alacrity/mako-toolchain/apple-libdispatch/build/dispatch_queue_finalizer
+/home/alacrity/mako-toolchain/apple-libdispatch/build/CMakeFiles/3.31.6/CMakeDetermineCompilerABI_C.bin
+/home/alacrity/mako-toolchain/apple-libdispatch/build/CMakeFiles/3.31.6/CMakeDetermineCompilerABI_CXX.bin
+/home/alacrity/mako-toolchain/apple-libdispatch/build/dispatch_debug
+/home/alacrity/mako-toolchain/apple-libdispatch/build/dispatch_api
+/home/alacrity/mako-toolchain/apple-libdispatch/tools/dispatch_timers.d
+/home/alacrity/mako-toolchain/apple-libdispatch/tools/dispatch_trace.d
+/home/alacrity/mako-toolchain/apple-libdispatch/tools/voucher_trace.d
+/home/alacrity/mako-toolchain/apple-libdispatch/xcodescripts/install-headers.sh
+/home/alacrity/mako-toolchain/apple-libdispatch/xcodescripts/postprocess-headers.sh
+/home/alacrity/mako-toolchain/apple-libdispatch/xcodescripts/mig-headers.sh
+/home/alacrity/mako-toolchain/apple-libdispatch/xcodescripts/install-manpages.sh
+/home/alacrity/mako-toolchain/apple-libdispatch/tests/leaks-wrapper.sh
+/home/alacrity/mako-toolchain/cctools-port/usage_examples/ios_toolchain/build.sh
+/home/alacrity/mako-toolchain/cctools-port/tools/compare-upstream.sh
+/home/alacrity/mako-toolchain/cctools-port/tools/fix_liblto.sh
+/home/alacrity/mako-toolchain/cctools-port/tools/create_cctools_merge_patch.sh
+/home/alacrity/mako-toolchain/cctools-port/tools/create_ld64_merge_patch.sh
+/home/alacrity/mako-toolchain/cctools-port/cctools/misc/checksyms
+/home/alacrity/mako-toolchain/cctools-port/cctools/misc/install_name_tool
+/home/alacrity/mako-toolchain/cctools-port/cctools/misc/seg_addr_table
+=== USR_LIST ===
+ls: cannot access '/usr/bin/gm4': No such file or directory
+ls: cannot access '/usr/bin/libtool': No such file or directory
+ls: cannot access '/usr/bin/lipo': No such file or directory
+ls: cannot access '/usr/bin/otool': No such file or directory
+ls: cannot access '/usr/bin/mig': No such file or directory
+ls: cannot access '/usr/bin/migcom': No such file or directory
+ls: cannot access '/usr/bin/xcrun': No such file or directory
+lrwxrwxrwx 1 root root     19 Mar  3  2025 /usr/bin/ar -> x86_64-linux-gnu-ar
+-rwxr-xr-x 1 root root 557856 Oct 16  2024 /usr/bin/bison
+lrwxrwxrwx 1 root root     26 Jun 14  2025 /usr/bin/clang++-19 -> ../lib/llvm-19/bin/clang++
+lrwxrwxrwx 1 root root     24 Jun 14  2025 /usr/bin/clang-19 -> ../lib/llvm-19/bin/clang
+lrwxrwxrwx 1 root root     28 Jun 14  2025 /usr/bin/clang-cpp-19 -> ../lib/llvm-19/bin/clang-cpp
+-rwxr-xr-x 1 root root 439120 Jan  4  2025 /usr/bin/flex
+lrwxrwxrwx 1 root root     19 Mar  3  2025 /usr/bin/ld -> x86_64-linux-gnu-ld
+lrwxrwxrwx 1 root root     23 Mar  3  2025 /usr/bin/ld.bfd -> x86_64-linux-gnu-ld.bfd
+lrwxrwxrwx 1 root root     25 Jun 14  2025 /usr/bin/ld.lld-19 -> ../lib/llvm-19/bin/ld.lld
+lrwxrwxrwx 1 root root     29 Dec  6 04:27 /usr/bin/ld.so -> ../lib64/ld-linux-x86-64.so.2
+lrwxrwxrwx 1 root root     27 Jun 14  2025 /usr/bin/ld64.lld-19 -> ../lib/llvm-19/bin/ld64.lld
+lrwxrwxrwx 1 root root     27 Jun 14  2025 /usr/bin/ld64.lld-19 -> ../lib/llvm-19/bin/ld64.lld
+-rwxr-xr-x 1 root root   5356 Dec  6 04:27 /usr/bin/ldd
+lrwxrwxrwx 1 root root     26 Jun 14  2025 /usr/bin/llvm-ar-19 -> ../lib/llvm-19/bin/llvm-ar
+lrwxrwxrwx 1 root root     38 Jun 14  2025 /usr/bin/llvm-libtool-darwin-19 -> ../lib/llvm-19/bin/llvm-libtool-darwin
+lrwxrwxrwx 1 root root     28 Jun 14  2025 /usr/bin/llvm-lipo-19 -> ../lib/llvm-19/bin/llvm-lipo
+lrwxrwxrwx 1 root root     26 Jun 14  2025 /usr/bin/llvm-nm-19 -> ../lib/llvm-19/bin/llvm-nm
+lrwxrwxrwx 1 root root     29 Jun 14  2025 /usr/bin/llvm-otool-19 -> ../lib/llvm-19/bin/llvm-otool
+lrwxrwxrwx 1 root root     30 Jun 14  2025 /usr/bin/llvm-ranlib-19 -> ../lib/llvm-19/bin/llvm-ranlib
+lrwxrwxrwx 1 root root     29 Jun 14  2025 /usr/bin/llvm-strip-19 -> ../lib/llvm-19/bin/llvm-strip
+-rwxr-xr-x 1 root root 286232 Apr 20  2025 /usr/bin/m4
+lrwxrwxrwx 1 root root     19 Mar  3  2025 /usr/bin/nm -> x86_64-linux-gnu-nm
+lrwxrwxrwx 1 root root     23 Mar  3  2025 /usr/bin/ranlib -> x86_64-linux-gnu-ranlib
+lrwxrwxrwx 1 root root     22 Mar  3  2025 /usr/bin/strip -> x86_64-linux-gnu-strip
+-rwxr-xr-x 1 root root  43552 Oct 24  2023 /usr/bin/unifdef
+=== COMPILER_DIRS ===
+/usr/lib/llvm-19
+/usr/lib/llvm-19/bin
+FileCheck
+UnicodeNameMappingGenerator
+bugpoint
+clang
+clang++
+clang-19
+clang-cpp
+count
+dsymutil
+ld.lld
+ld64.lld
+llc
+lld
+lld-link
+lli
+lli-child-target
+llvm-PerfectShuffle
+llvm-addr2line
+llvm-ar
+llvm-as
+llvm-bcanalyzer
+llvm-bitcode-strip
+llvm-c-test
+llvm-cat
+llvm-cfi-verify
+llvm-config
+llvm-cov
+llvm-cvtres
+llvm-cxxdump
+llvm-cxxfilt
+llvm-cxxmap
+llvm-debuginfo-analyzer
+llvm-debuginfod
+llvm-debuginfod-find
+llvm-diff
+llvm-dis
+llvm-dlltool
+llvm-dwarfdump
+llvm-dwarfutil
+llvm-dwp
+llvm-exegesis
+llvm-extract
+llvm-gsymutil
+llvm-ifs
+llvm-install-name-tool
+llvm-jitlink
+llvm-jitlink-executor
+llvm-lib
+llvm-libtool-darwin
+llvm-link
+llvm-lipo
+llvm-lto
+llvm-lto2
+llvm-mc
+llvm-mca
+llvm-ml
+llvm-modextract
+llvm-mt
+llvm-nm
+llvm-objcopy
+=== TOOLCHECK ===
+clang -> clang-19 -> /usr/bin/clang-19
+clang++ -> clang++-19 -> /usr/bin/clang++-19
+ld -> /usr/bin/ld
+ld.lld-19 -> /usr/bin/ld.lld-19
+ld64.lld-19 -> /usr/bin/ld64.lld-19
+strip -> /usr/bin/strip
+llvm-strip-19 -> /usr/bin/llvm-strip-19
+nm -> /usr/bin/nm
+llvm-nm-19 -> /usr/bin/llvm-nm-19
+ar -> /usr/bin/ar
+llvm-ar-19 -> /usr/bin/llvm-ar-19
+ranlib -> /usr/bin/ranlib
+llvm-ranlib-19 -> /usr/bin/llvm-ranlib-19
+libtool -> llvm-libtool-darwin-19 -> /usr/bin/llvm-libtool-darwin-19
+lipo -> llvm-lipo-19 -> /usr/bin/llvm-lipo-19
+otool -> llvm-otool-19 -> /usr/bin/llvm-otool-19
+mig -> migcom -> unifdef -> /usr/bin/unifdef
+flex -> /usr/bin/flex
+bison -> /usr/bin/bison
+gm4 -> m4 -> /usr/bin/m4
+dsymutil-19 -> /usr/bin/dsymutil-19
+=== VERSION_PROOF ===
+--- clang-19 (/usr/bin/clang-19)
+Debian clang version 19.1.7 (3+b1)
+Target: x86_64-pc-linux-gnu
+--- clang++-19 (/usr/bin/clang++-19)
+Debian clang version 19.1.7 (3+b1)
+Target: x86_64-pc-linux-gnu
+--- ld.lld-19 (/usr/bin/ld.lld-19)
+Debian LLD 19.1.7 (compatible with GNU linkers)
+--- ld64.lld-19 (/usr/bin/ld64.lld-19)
+Debian LLD 19.1.7
+--- llvm-strip-19 (/usr/bin/llvm-strip-19)
+llvm-strip, compatible with GNU strip
+Debian LLVM version 19.1.7
+--- llvm-nm-19 (/usr/bin/llvm-nm-19)
+llvm-nm, compatible with GNU nm
+Debian LLVM version 19.1.7
+--- llvm-ar-19 (/usr/bin/llvm-ar-19)
+Debian LLVM version 19.1.7
+  Optimized build.
+--- llvm-ranlib-19 (/usr/bin/llvm-ranlib-19)
+Debian LLVM version 19.1.7
+  Optimized build.
+--- llvm-libtool-darwin-19 (/usr/bin/llvm-libtool-darwin-19)
+Debian LLVM version 19.1.7
+  Optimized build.
+--- llvm-lipo-19 (/usr/bin/llvm-lipo-19)
+llvm-lipo
+Debian LLVM version 19.1.7
+--- llvm-otool-19 (/usr/bin/llvm-otool-19)
+Debian LLVM version 19.1.7
+  Optimized build.
+--- dsymutil-19 (/usr/bin/dsymutil-19)
+Debian LLVM version 19.1.7
+  Optimized build.
+--- bison (/usr/bin/bison)
+bison (GNU Bison) 3.8.2
+Written by Robert Corbett and Richard Stallman.
+--- flex (/usr/bin/flex)
+flex 2.6.4
+--- m4 (/usr/bin/m4)
+m4 (GNU M4) 1.4.19
+Copyright (C) 2021 Free Software Foundation, Inc.
+--- arm-linux-gnueabihf-ld (/usr/bin/arm-linux-gnueabihf-ld)
+GNU ld (GNU Binutils for Debian) 2.44
+Copyright (C) 2025 Free Software Foundation, Inc.
+--- arm-linux-gnueabihf-strip (/usr/bin/arm-linux-gnueabihf-strip)
+GNU strip (GNU Binutils for Debian) 2.44
+Copyright (C) 2025 Free Software Foundation, Inc.
+=== MAKEFILE_CONFIG_VARS ===
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:52:export ARCH_CONFIGS 	:= $(shell printf "%s" "$(RC_ARCHS)" | $(TR) a-z A-Z | sed -E 's/ARMV[0-9][A-Z]?/ARM/g')
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:63:export ARCH_CONFIG_LC 	:= $(shell printf "%s" "$(ARCH_CONFIG)" | $(TR) A-Z a-z)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:276:CXXWARNFLAGS_STD = \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:283:CXXWARNFLAGS_STD += -Wno-error=cast-align -Wno-error=overloaded-virtual
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:286:export CXXWARNFLAGS ?= $(CXXWARNFLAGS_STD)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:308:ARCH_FLAGS_I386		  = -arch i386
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:309:ARCH_FLAGS_X86_64	  = -arch x86_64
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:310:ARCH_FLAGS_ARM64	= -arch arm64
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:312:ARCH_FLAGS_ARM		  = $($(addsuffix $(MACHINE_CONFIG),ARCH_FLAGS_ARM_))
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:314:ARCH_FLAGS_ARM_S5L8930X	= -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:315:ARCH_FLAGS_ARM_S5L8922X	= -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:316:ARCH_FLAGS_ARM_S5L8920X	= -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:317:ARCH_FLAGS_ARM_S5L8720X	= -arch armv6
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:318:ARCH_FLAGS_ARM_S5L8900XRB	= -arch armv6
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:319:ARCH_FLAGS_ARM_OMAP3530	= -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:320:ARCH_FLAGS_ARM_OMAP3430_RX51 = -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:321:ARCH_FLAGS_ARM_OMAP335X	= -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:322:ARCH_FLAGS_ARM_ARMPBA8	= -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:323:ARCH_FLAGS_ARM_QSD8250_LEO = -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:324:ARCH_FLAGS_ARM_APQ8064_MAKO = -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:325:ARCH_FLAGS_ARM_MSM8960_TOUCHPAD	= -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:326:ARCH_FLAGS_ARM_RASPBERRYPI	= -arch armv6
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:327:ARCH_FLAGS_ARM_ARM_RVEB_V6	= -arch armv6
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:328:ARCH_FLAGS_ARM_IMX53		= -arch armv7
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:428:CXXFLAGS_GEN  = -fapple-kext $(OTHER_CXXFLAGS)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:430:CXXFLAGS      = $(CXXFLAGS_GEN) \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:466:LD	= $(KC++) -nostdlib
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:471:export LDFLAGS_KERNEL_GEN = \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:494:export LDFLAGS_KERNEL_GEN += \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:498:export LDFLAGS_KERNEL_RELEASE 	=
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:499:export LDFLAGS_KERNEL_DEVELOPMENT 	=
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:500:export LDFLAGS_KERNEL_DEBUG 	= 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:501:export LDFLAGS_KERNEL_PROFILE 	= 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:503:export LDFLAGS_KERNEL_RELEASEI386     = \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:511:export LDFLAGS_KERNEL_DEBUGI386 = $(LDFLAGS_KERNEL_RELEASEI386)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:512:export LDFLAGS_KERNEL_DEVELOPMENTI386 = $(LDFLAGS_KERNEL_RELEASEI386)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:513:export LDFLAGS_KERNEL_PROFILEI386 = $(LDFLAGS_KERNEL_RELEASEI386)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:530:export LDFLAGS_KERNEL_RELEASEX86_64 = \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:545:export LDFLAGS_KERNEL_RELEASEARM64 = \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:549:export LDFLAGS_KERNEL_DEBUGARM64 = $(LDFLAGS_KERNEL_RELEASEARM64)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:550:export LDFLAGS_KERNEL_DEVELOPMENTARM64 = $(LDFLAGS_KERNEL_RELEASEARM64)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:555:export LDFLAGS_KERNEL_DEBUGX86_64 = $(LDFLAGS_KERNEL_RELEASEX86_64)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:556:export LDFLAGS_KERNEL_DEVELOPMENTX86_64 = $(LDFLAGS_KERNEL_RELEASEX86_64)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:557:export LDFLAGS_KERNEL_PROFILEX86_64 = $(LDFLAGS_KERNEL_RELEASEX86_64)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:559:export LDFLAGS_KERNEL_RELEASEARM     = \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:569:export LDFLAGS_KERNEL_DEVELOPMENTARM     = \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:578:export LDFLAGS_KERNEL_DEBUGARM = $(LDFLAGS_KERNEL_DEVELOPMENTARM)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:583:export LDFLAGS_KERNEL	= $(LDFLAGS_KERNEL_GEN) \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:594:export LD_KERNEL_LIBS	= -lcc_kext
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:611:export MIGFLAGS	= $(DEFINES) $(INCFLAGS) $($(addsuffix $(ARCH_CONFIG),CFLAGS_)) \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:621:export CXXFLAGS_GEN	+= -flto
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:622:export LDFLAGS_KERNEL_GEN	+= -Wl,-object_path_lto,$(TARGET)/lto.o
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:638:export CXXFLAGS_GEN	+= -integrated-as
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:714:export STRIP_FLAGS_RELEASE	= -S -x 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:715:export STRIP_FLAGS_DEVELOPMENT	= -S -x 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:716:export STRIP_FLAGS_DEBUG	= -S 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:717:export STRIP_FLAGS_PROFILE	= -S -x
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:719:export STRIP_FLAGS 	= $($(addsuffix $(KERNEL_CONFIG),STRIP_FLAGS_)) 
+
+=== STDERR ===
+

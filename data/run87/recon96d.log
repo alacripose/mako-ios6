@@ -1,0 +1,242 @@
+=== STDOUT ===
+=== KCC_DEFS ===
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:250:KCC  := $(CC)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:251:KC++ := $(CXX)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:466:LD	= $(KC++) -nostdlib
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.def:473:	-nostdlib \
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:109:		export STRIP := $(shell $(XCRUN) -sdk $(SDKROOT) -find strip)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:246:		export STRIP := $(shell $(XCRUN) -sdk $(SDKROOT) -find strip)
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:524:C_RULE_1A=$(_v)${KCC} -c ${filter-out ${$@_CFLAGS_RM}, ${CFLAGS} ${CWARNFLAGS}} -MD ${$@_CFLAGS_ADD} ${$@_CWARNFLAGS_ADD} ${INCFLAGS} ${$@_INCFLAGS} 
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.rule:562:P_RULE_1A=$(_v)${KC++} -o $@ -c ${CXXFLAGS} ${filter-out ${$@_CFLAGS_RM}, ${CFLAGS} ${CXXWARNFLAGS}} -MD ${$@_CFLAGS_ADD} ${$@_CXXWARNFLAGS_ADD} ${INCFLAGS} ${$@_INCFLAGS} 
+=== MAKEINC_DEF_230_280 ===
+    export DEPLOYMENT_TARGET_FLAGS := -miphoneos-version-min=$(SDKVERSION)
+else ifeq ($(PLATFORM),iPhoneSimulator)
+    export DEPLOYMENT_TARGET_FLAGS := 
+else
+    export DEPLOYMENT_TARGET_FLAGS := 
+endif
+endif
+else
+	export DEPLOYMENT_TARGET_FLAGS :=
+endif
+
+#
+# Standard defines list
+#
+export DEFINES = -DAPPLE -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE \
+       -DPRIVATE -D__MACHO__=1 -Dvolatile=__volatile $(IDENT) -DBOARD_CONFIG_$(MACHINE_CONFIG)
+
+#
+# Compiler command
+#
+KCC  := $(CC)
+KC++ := $(CXX)
+
+#
+# Compiler warning flags
+#
+
+CWARNFLAGS_STD = \
+	-Wall -Wno-format-y2k -Wextra -Wstrict-prototypes \
+	-Wmissing-prototypes -Wpointer-arith -Wreturn-type -Wcast-qual \
+	-Wwrite-strings -Wswitch -Wshadow -Wcast-align -Wchar-subscripts \
+	-Winline -Wnested-externs -Wredundant-decls -Wextra-tokens \
+	-Wno-private-extern -Wno-cast-align
+
+# Certain warnings are non-fatal (8474835)
+CWARNFLAGS_STD += -Wno-error=cast-align -Wno-unused-parameter \
+	-Wno-missing-prototypes -Wno-unused-variable \
+	-Wno-incompatible-pointer-types
+
+# Can be overridden in Makefile.template or Makefile.$arch
+export CWARNFLAGS ?= $(CWARNFLAGS_STD)
+
+define add_perfile_cflags
+$(1)_CWARNFLAGS_ADD += $2
+endef
+
+CXXWARNFLAGS_STD = \
+	-Wall -Wno-format-y2k -Wextra -Wpointer-arith -Wreturn-type \
+	-Wcast-qual -Wwrite-strings -Wswitch -Wcast-align -Wchar-subscripts \
+	-Wredundant-decls -Wextra-tokens \
+	-Wno-private-extern -Wno-cast-align
+=== MAKEINC_DEF_440_475 ===
+#
+# Default SFLAGS
+#
+export SFLAGS_GEN = -D__ASSEMBLER__ $(OTHER_CFLAGS)
+
+export SFLAGS_RELEASE 	= 
+export SFLAGS_DEVELOPMENT 	= 
+export SFLAGS_DEBUG 	= 
+export SFLAGS_PROFILE 	= 
+
+export SFLAGS_I386	= $(CFLAGS_I386)
+export SFLAGS_X86_64 	= $(CFLAGS_X86_64)
+
+
+export SFLAGS 	= $(SFLAGS_GEN) \
+		  $($(addsuffix $(MACHINE_CONFIG),MACHINE_FLAGS_)) \
+		  $($(addsuffix $(ARCH_CONFIG),ARCH_FLAGS_)) \
+		  $($(addsuffix $(ARCH_CONFIG),SFLAGS_)) \
+		  $($(addsuffix $(KERNEL_CONFIG),SFLAGS_)) \
+		  $(DEPLOYMENT_TARGET_FLAGS) \
+		  $(DEFINES)
+
+
+#
+# Linker command
+#
+LD	= $(KC++) -nostdlib
+
+#
+# Default LDFLAGS
+#
+export LDFLAGS_KERNEL_GEN = \
+	$(RC_LDFLAGS) \
+	-nostdlib \
+	-fapple-kext \
+	-read_only_relocs suppress \
+=== MAKEINC_RULE_440_470 ===
+
+
+EXPORT_MD_INC_FILES = $(addprefix $(OBJROOT)/$(EXPDIR)/$(EXPORT_MD_DIR)/, $(EXPORT_MD_LIST))
+EXPORT_MD_GEN_INC_FILES = $(addprefix $(OBJROOT)/$(EXPDIR)/$(EXPORT_MD_DIR)/, $(EXPORT_MD_GEN_LIST))
+
+$(EXPORT_MD_INC_FILES) $(EXPORT_MD_GEN_INC_FILES): $(OBJROOT)/$(EXPDIR)/$(EXPORT_MD_DIR)/% : %
+	@true echo Exporting $< in $(dir $@)
+	$(_v)[ -d $(OBJROOT)/$(EXPDIR)/$(EXPORT_MD_DIR) ] ||$(MKDIR) $(OBJROOT)/$(EXPDIR)/$(EXPORT_MD_DIR);	\
+	${CP} -p $< $(dir $@);	\
+
+setup_exporthdrs_mi:
+
+do_exporthdrs_mi: $(EXPORT_MI_INC_FILES) $(EXPORT_MI_GEN_INC_FILES)
+	@true echo "[ $(SOURCE) ] make do_exporthdrs_mi $(KERNEL_CONFIG) $(ARCH_CONFIG) $(TARGET)"
+
+setup_exporthdrs_md:
+
+do_exporthdrs_md: $(EXPORT_MD_INC_FILES) $(EXPORT_MD_GEN_INC_FILES)
+	@true echo "[ $(SOURCE) ] make do_exporthdrs_md $(KERNEL_CONFIG) $(ARCH_CONFIG) $(TARGET)"
+
+else
+
+EXPORT_MI_INC_FILES = $(addprefix $(SOURCE), $(EXPORT_MI_LIST))
+EXPORT_MI_GEN_INC_FILES = $(addprefix $(OBJROOT)/$(EXPDIR)/$(EXPORT_MI_DIR)/, $(EXPORT_MI_GEN_LIST))
+
+$(EXPORT_MI_GEN_INC_FILES): $(OBJROOT)/$(EXPDIR)/$(EXPORT_MI_DIR)/% : %
+	@true echo Exporting $< in $(dir $@)
+	$(_v)[ -d $(OBJROOT)/$(EXPDIR)/$(EXPORT_MI_DIR) ] ||$(MKDIR) $(OBJROOT)/$(EXPDIR)/$(EXPORT_MI_DIR);	\
+	${CP} -p $< $(dir $@);	\
+
+
+=== MAKEINC_RULE_595_625 ===
+ifeq ($(COMPONENT), .)
+do_build_all: do_build_mach_kernel
+
+STATIC_KMODS =  $(SRCROOT)/kmods.a
+
+do_build_mach_kernel: $(TARGET)/kgmacros $(TARGET)/mach_kernel
+
+$(TARGET)/mach_kernel: $(addprefix $(TARGET)/,$(foreach component,$(COMPONENT_LIST), $(addprefix $(component)/$(firstword $($(addsuffix _KERNEL_CONFIG, $(shell printf $(component) | tr a-z A-Z))) $(KERNEL_CONFIG))/, $(addsuffix .filelist, $(component))))) lastkernelconstructor.o
+	$(_v)${MAKE} version.o
+	$(_v)${MAKE} build_mach_kernel_exports
+	@echo LD mach_kernel.sys
+	$(_v)$(CAT) $(addprefix $(TARGET)/,$(foreach component,$(COMPONENT_LIST), $(addprefix $(component)/$(firstword $($(addsuffix _KERNEL_CONFIG, $(shell printf $(component) | tr a-z A-Z))) $(KERNEL_CONFIG))/, $(addsuffix .filelist, $(component))))) < /dev/null > link.filelist
+	$(_v)$(LD) $(LDFLAGS_KERNEL) -filelist link.filelist version.o lastkernelconstructor.o `if [ -e $(STATIC_KMODS) ]; then echo $(STATIC_KMODS); fi` \
+		-o $(TARGET)/mach_kernel.sys $(LD_KERNEL_LIBS)
+	$(_v)if [ $(UNAME) != Linux ]; then \
+	if [ $(BUILD_DWARF)  -eq  1 ]; then \
+		echo DSYMUTIL mach_kernel.sys; \
+		$(DSYMUTIL) $(DSYMUTIL_FLAGS) $(TARGET)/mach_kernel.sys -o $(TARGET)/mach_kernel.sys.dSYM > /dev/null; \
+		$(MKDIR) $(TARGET)/mach_kernel.sys.dSYM/$(DSYMRESDIR); \
+		$(INSTALL) $(INSTALL_FLAGS) $(SRCROOT)/kgmacros $(TARGET)/mach_kernel.sys.dSYM/$(DSYMRESDIR)/kgmacros; \
+	fi; \
+	fi;
+	$(_v)if [ $(MACHINE_CONFIG) != DEFAULT ] ; then     \
+		kernel_file_name=mach.`printf "%s" "$(KERNEL_CONFIG)" | $(TR) A-Z a-z`.`printf "%s" "$(MACHINE_CONFIG)" | $(TR) A-Z a-z`; \
+		echo  kernel_file_name $${kernel_file_name}; \
+		[ -h  ${OBJROOT}/$${kernel_file_name} ] || $(LN) $(TARGET)/mach_kernel ${OBJROOT}/$${kernel_file_name};	\
+	fi;
+	@echo STRIP mach_kernel
+	$(_v)$(STRIP) $(STRIP_FLAGS) $(TARGET)/mach_kernel.sys -o $(TARGET)/mach_kernel
+
+	$(_v)kernel_config=$(KERNEL_CONFIG);				   \
+=== MAKEINC_RULE_515_550 ===
+
+S_RULE_1A=$(_v)${S_KCC} -c ${SFLAGS} -MD -DASSEMBLER ${$@_SFLAGS_ADD} ${INCFLAGS} ${$@_INCFLAGS}
+S_RULE_1B=$*.s
+S_RULE_2=@echo AS $@
+S_RULE_3=
+
+#
+# Compilation rules to generate .o from .c for normal files
+# 
+C_RULE_1A=$(_v)${KCC} -c ${filter-out ${$@_CFLAGS_RM}, ${CFLAGS} ${CWARNFLAGS}} -MD ${$@_CFLAGS_ADD} ${$@_CWARNFLAGS_ADD} ${INCFLAGS} ${$@_INCFLAGS} 
+C_RULE_1B=$*.c
+C_RULE_2=@echo CC $@
+ifeq ($(BUILD_MACHO_OBJ),0)
+C_RULE_3=
+else ifeq ($(BUILD_STABS),1)
+C_RULE_3=
+else ifeq ($(BUILD_DWARF),1)
+C_RULE_3=$(_v)${CTFCONVERT} -l xnu -v -o $@.ctf $@ > /dev/null && $(CTFSCRUB) `cat $(SRCROOT)/config/DtraceIgnored.symbols` $@.ctf || true;
+else
+C_RULE_3=
+endif
+C_RULE_4=
+
+UNAME := $(shell uname)
+ifeq ($(UNAME), Linux)
+C_RULE_3=
+endif
+
+ifeq ($(ARCH_CONFIG),ARM)
+ifeq ($(KERNEL_CONFIG),RELEASE)
+C_RULE_3=
+endif
+endif
+
+#
+# Compilation rules to generate .o from .c for driver files
+=== MAKEINC_DEF_TRACE_WHY ===
+=== LOCATE_XCRUN_AND_TOOLCHAIN_REF ===
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:49:		XCRUN = /usr/bin/xcrun -verbose -log
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:51:		XCRUN = /usr/bin/xcrun
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/makedefs/MakeInc.cmd:207:	export XCRUN := /usr/bin/xcrun
+=== XCRUN_TEST ===
+/home/alacrity/mako-toolchain/bin/clang-armv7
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-ld
+/home/alacrity/mako-toolchain/prefix/bin/arm-apple-darwin11-strip
+/home/alacrity/mako-toolchain/sdk
+=== LATEST_MAKE_LOG_TAIL ===
+/home/alacrity/mako-toolchain/xnu-make-run38b.log
+/home/alacrity/mako-toolchain/xnu-make-run38.log
+/home/alacrity/mako-toolchain/xnu-make-run37.log
+	LC_PAPER = (unset),
+	LC_TELEPHONE = (unset),
+	LC_NAME = (unset),
+	LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+clang-19: warning: optimization flag '-freorder-blocks' is not supported [-Wignored-optimization-argument]
+clang-19: warning: optimization flag '-fno-keep-inline-functions' is not supported [-Wignored-optimization-argument]
+CC version.o
+make[3]: Leaving directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO'
+make[3]: Entering directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO'
+make[4]: Entering directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO'
+make[4]: Leaving directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO'
+make[3]: Leaving directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO'
+LD mach_kernel.sys
+ld: warning: directory not found for option '-F/System/Library/Frameworks/'
+kernel_file_name mach.debug.apq8064_mako
+STRIP mach_kernel
+Skipping CTF processing.
+make[2]: Leaving directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO'
+make[2]: Entering directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/config'
+make[3]: Entering directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/config'
+make[3]: Leaving directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/config'
+make[2]: Leaving directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/config'
+make[1]: Leaving directory '/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO'
+
+=== STDERR ===
+
