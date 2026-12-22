@@ -1,0 +1,50 @@
+=== STDOUT ===
+=== LS_ABS_TRACE_PATHS ===
+-rwxr-xr-x 1 root root 7882660 Dec 20 19:44 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/./mach_kernel
+-rw-r--r-- 1 root root       0 Dec 17 18:59 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/BSDKernel.symbolset
+-rw-r--r-- 1 root root       0 Dec 17 18:59 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/System6.0.symbolset
+lrwxrwxrwx 1 root root      10 Dec 21 17:16 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/osfmk/DEBUG/platforms.h -> cputypes.h
+-rwxr-xr-x 1 root root    2342 Dec 21 17:16 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO/version.c
+=== LS_OBJ_ALIASES ===
+drwxr-xr-x 10 root root 4096 Dec 21 15:49 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj//DEBUG_ARM_APQ8064_MAKO
+drwxr-xr-x 10 root root 4096 Dec 21 15:49 /home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO
+/home/alacrity/mako-toolchain/src/xnu-hd2/xnu/BUILD/obj/DEBUG_ARM_APQ8064_MAKO/mach_kernel
+=== RULE_595_615 ===
+ifeq ($(COMPONENT), .)
+do_build_all: do_build_mach_kernel
+
+STATIC_KMODS =  $(SRCROOT)/kmods.a
+
+do_build_mach_kernel: $(TARGET)/kgmacros $(TARGET)/mach_kernel
+
+$(TARGET)/mach_kernel: $(addprefix $(TARGET)/,$(foreach component,$(COMPONENT_LIST), $(addprefix $(component)/$(firstword $($(addsuffix _KERNEL_CONFIG, $(shell printf $(component) | tr a-z A-Z))) $(KERNEL_CONFIG))/, $(addsuffix .filelist, $(component))))) lastkernelconstructor.o
+	$(_v)${MAKE} version.o
+	$(_v)${MAKE} build_mach_kernel_exports
+	@echo LD mach_kernel.sys
+	$(_v)$(CAT) $(addprefix $(TARGET)/,$(foreach component,$(COMPONENT_LIST), $(addprefix $(component)/$(firstword $($(addsuffix _KERNEL_CONFIG, $(shell printf $(component) | tr a-z A-Z))) $(KERNEL_CONFIG))/, $(addsuffix .filelist, $(component))))) < /dev/null > link.filelist
+	$(_v)$(LD) $(LDFLAGS_KERNEL) -filelist link.filelist version.o lastkernelconstructor.o `if [ -e $(STATIC_KMODS) ]; then echo $(STATIC_KMODS); fi` \
+		-o $(TARGET)/mach_kernel.sys $(LD_KERNEL_LIBS)
+	$(_v)if [ $(UNAME) != Linux ]; then \
+	if [ $(BUILD_DWARF)  -eq  1 ]; then \
+		echo DSYMUTIL mach_kernel.sys; \
+		$(DSYMUTIL) $(DSYMUTIL_FLAGS) $(TARGET)/mach_kernel.sys -o $(TARGET)/mach_kernel.sys.dSYM > /dev/null; \
+		$(MKDIR) $(TARGET)/mach_kernel.sys.dSYM/$(DSYMRESDIR); \
+		$(INSTALL) $(INSTALL_FLAGS) $(SRCROOT)/kgmacros $(TARGET)/mach_kernel.sys.dSYM/$(DSYMRESDIR)/kgmacros; \
+	fi; \
+=== PEXPERT_MAKEFILE_278_290 ===
+	${C_RULE_1A}$(SOURCE_DIR)/pexpert/arm/${C_RULE_1B}
+	${C_RULE_2}
+	${C_RULE_3}
+	${C_RULE_4}
+
+pe_apq8064_mako.o: $(SOURCE_DIR)/pexpert/arm/pe_apq8064_mako.c
+	${C_RULE_1A}$(SOURCE_DIR)/pexpert/arm/${C_RULE_1B}
+	${C_RULE_2}
+	${C_RULE_3}
+	${C_RULE_4}
+
+pe_imx53.o: $(SOURCE_DIR)/pexpert/arm/pe_imx53.c
+	${C_RULE_1A}$(SOURCE_DIR)/pexpert/arm/${C_RULE_1B}
+
+=== STDERR ===
+
